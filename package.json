@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test:videos": "node --import tsx --test tests/videos.test.ts",
     "generate:interactive-schemas": "tsx scripts/generate-interactive-schemas.ts",
     "validate:interactives": "tsx scripts/generate-interactive-schemas.ts --check && tsx scripts/validate-interactive-content.ts"
   },

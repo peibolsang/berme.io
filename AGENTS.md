@@ -80,3 +80,9 @@ There is no established commit convention yet (only the initial scaffold commit 
 ## Security & Configuration Tips
 Store secrets in environment files (e.g., `.env.local`) and avoid committing them. Update `next.config.ts` only when project-level behavior changes.
 Required env vars for production: `GITHUB_TOKEN`, `GITHUB_WEBHOOK_SECRET`. Optional: `GITHUB_OWNER`, `GITHUB_REPO`, `REVALIDATE_SECONDS`. Note: pinned posts require `GITHUB_TOKEN` (GraphQL).
+
+<!-- BEGIN BERME DESIGN SYSTEM -->
+## Design system — required for all UI work
+
+For any UI work (creating, editing, styling, or reviewing interfaces), follow the design system in this project’s `kit/` folder. Before starting, read `kit/AGENTS.md`, `kit/README.md`, and `kit/manifest.json`, then follow the applicable tokens, themes, design rules, brand guidelines, and reference examples. Use the kit’s semantic tokens and supplied assets; do not invent conflicting styles or edit generated kit files. If the kit is missing, distribute it from berme-brand-studio before proceeding with UI work.
+<!-- END BERME DESIGN SYSTEM -->

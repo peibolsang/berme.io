@@ -7,6 +7,7 @@ import { parseFrontmatter } from "../../../lib/frontmatter";
 import { slugify } from "../../../lib/slugify";
 import { toMarkdownUrl } from "../../../lib/markdown-exports";
 import { shouldShowIssueAsContent } from "../../../lib/content-status";
+import { config } from "../../../lib/config";
 
 const verifySignature = (body: string, signature: string | null) => {
   const secret = process.env.GITHUB_WEBHOOK_SECRET ?? "";
@@ -192,6 +193,19 @@ export async function POST(request: Request) {
 
   const event = request.headers.get("x-github-event") ?? "";
   const payload = JSON.parse(body);
+  if (
+    event === "push" &&
+    payload.repository?.full_name === `${config.github.owner}/${config.github.repo}` &&
+    payload.repository?.default_branch &&
+    payload.ref === `refs/heads/${payload.repository.default_branch}` &&
+    !payload.deleted
+  ) {
+    // Invalidate on every default-branch push, including force pushes and truncated
+    // commit lists where GitHub may omit changes to the videos directory.
+    revalidateTag("videos", { expire: 0 });
+    revalidatePath("/videos");
+    return Response.json({ revalidated: ["/videos"] });
+  }
   const revalidated: string[] = [];
   let posts: Awaited<ReturnType<typeof getAllPosts>> | null = null;
   let views: Awaited<ReturnType<typeof getAllViews>> | null = null;

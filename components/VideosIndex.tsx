@@ -1,4 +1,4 @@
-import videos from "../lib/videos.json";
+import { getVideos } from "../lib/videos";
 
 const publicationDate = new Intl.DateTimeFormat("en-GB", {
   weekday: "short",
@@ -8,12 +8,11 @@ const publicationDate = new Intl.DateTimeFormat("en-GB", {
   timeZone: "UTC",
 });
 
-export function VideosIndex() {
+export async function VideosIndex() {
+  const videos = await getVideos();
   return (
     <div id="panel-videos" className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-      {[...videos]
-        .sort((left, right) => right.publicationDate.localeCompare(left.publicationDate))
-        .map((video) => (
+      {videos.map((video) => (
           <article
             key={video.url}
             className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white dark:border-slate-700 dark:bg-slate-900"

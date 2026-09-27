@@ -52,7 +52,7 @@ type PinnedIssueResponse = {
   errors?: { message: string }[];
 };
 
-const githubFetch = async (url: string) => {
+const githubFetch = async (url: string, allowNotFound = false) => {
   const token = getGithubToken();
   const response = await fetch(url, {
     headers: {
@@ -62,12 +62,51 @@ const githubFetch = async (url: string) => {
     },
   });
 
+  if (allowNotFound && response.status === 404) {
+    return null;
+  }
+
   if (!response.ok) {
     const text = await response.text();
     throw new Error(`GitHub API error ${response.status}: ${text}`);
   }
 
   return response.json();
+};
+
+export const fetchVideoFiles = async (): Promise<
+  Array<{ path: string; data: unknown }>
+> => {
+  const { owner, repo } = config.github;
+  const baseUrl = `https://api.github.com/repos/${owner}/${repo}`;
+  // A removed videos directory represents an empty collection.
+  const entries = (await githubFetch(`${baseUrl}/contents/videos`, true)) as
+    | Array<{ type: string; name: string; path: string; sha: string }>
+    | null;
+  if (entries === null) return [];
+  if (!Array.isArray(entries)) {
+    throw new Error("GitHub videos path must be a directory");
+  }
+
+  return Promise.all(
+    entries
+      .filter((entry) => entry.type === "file" && entry.name.endsWith(".json"))
+      .map(async (entry) => {
+        // Read the listed blob so edits during a refresh cannot mix revisions.
+        const blob = await githubFetch(`${baseUrl}/git/blobs/${entry.sha}`);
+        if (blob.encoding !== "base64" || typeof blob.content !== "string") {
+          throw new Error(`Unsupported GitHub content encoding: ${entry.path}`);
+        }
+        try {
+          return {
+            path: entry.path,
+            data: JSON.parse(Buffer.from(blob.content, "base64").toString("utf8")) as unknown,
+          };
+        } catch {
+          throw new Error(`Invalid video JSON: ${entry.path}`);
+        }
+      }),
+  );
 };
 
 const fetchGithubUser = async (
