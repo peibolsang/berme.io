@@ -3,12 +3,19 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #ffffff;
+  --berme-color-accent: #a16207;
+  --berme-color-accent-strong: #854d0e;
+  --berme-color-canvas: #f4f1ea;
+  --berme-color-canvas-deep: #ffffff;
+  --berme-color-content-band: #faf8f4;
+  --background: var(--berme-color-canvas);
   --foreground: #171717;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @theme inline {
+  --color-brand-accent: var(--berme-color-accent);
+  --color-brand-accent-strong: var(--berme-color-accent-strong);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
@@ -16,7 +23,12 @@
 }
 
 .dark {
-  --background: #0f172a;
+  --berme-color-accent: #fcd34d;
+  --berme-color-accent-strong: #fbbf24;
+  --berme-color-canvas: #0f172a;
+  --berme-color-canvas-deep: #020617;
+  --berme-color-content-band: #1e293b;
+  --background: var(--berme-color-canvas);
   --foreground: #e2e8f0;
 }
 
@@ -71,7 +83,7 @@ main :is(p, li) {
 }
 
 .constraint-story {
-  --story-accent: #b45309;
+  --story-accent: var(--berme-color-accent);
   --story-accent-soft: #fef3c7;
   --story-ink: #172033;
   --story-muted: #687386;
@@ -2712,6 +2724,10 @@ main :is(p, li) {
 }
 
 .learning-paths__beat--combined {
+  --paths-beat-accent: var(--berme-color-accent);
+}
+
+.dark .learning-paths__beat--combined {
   --paths-beat-accent: var(--paths-combined);
 }
 

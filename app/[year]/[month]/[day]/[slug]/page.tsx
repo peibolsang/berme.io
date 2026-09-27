@@ -201,9 +201,9 @@ export default async function PostPage({ params }: PageProps) {
         ]}
       />
       <section
-        className={`bg-[#f4f1ea] bg-opacity-70 px-6 pb-6 ${
+        className={`bg-[var(--berme-color-canvas)] px-6 pb-6 ${
           post.image ? "pt-0" : "pt-12"
-        } dark:bg-slate-900`}
+        }`}
       >
         {post.image && (
             <div className={`${coverStyles.cover} -mx-6 -mb-[46px] h-[300px] overflow-hidden`}>
@@ -260,7 +260,7 @@ export default async function PostPage({ params }: PageProps) {
           )}
         </div>
       </section>
-      <section className="px-6 pb-16 pt-6 dark:bg-slate-800">
+      <section className="bg-[var(--berme-color-content-band)] px-6 pb-16 pt-6">
         <ReadingShell
           contentId="post-content"
           headings={outline.headings}

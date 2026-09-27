@@ -10,24 +10,24 @@ const publicationDate = new Intl.DateTimeFormat("en-GB", {
 
 export function VideosIndex() {
   return (
-    <div id="panel-videos" className="space-y-6">
+    <div id="panel-videos" className="grid grid-cols-1 gap-6 sm:grid-cols-2">
       {[...videos]
         .sort((left, right) => right.publicationDate.localeCompare(left.publicationDate))
         .map((video) => (
           <article
             key={video.url}
-            className="overflow-hidden rounded-2xl border border-zinc-200 bg-white dark:border-slate-700 dark:bg-slate-900"
+            className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white dark:border-slate-700 dark:bg-slate-900"
           >
             <iframe
               src={`https://www.youtube-nocookie.com/embed/${new URL(video.url).searchParams.get("v")}`}
               title={video.title}
-              className="aspect-video w-full border-0"
+              className="aspect-video w-full shrink-0 border-0"
               loading="lazy"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               referrerPolicy="strict-origin-when-cross-origin"
               allowFullScreen
             />
-            <div className="space-y-3 border-t border-zinc-200 bg-[#f4f1ea]/70 px-5 py-4 dark:border-slate-700 dark:bg-slate-800/60">
+            <div className="flex-1 space-y-3 border-t border-zinc-200 bg-[#f4f1ea]/70 p-4 dark:border-slate-700 dark:bg-slate-800/60">
               <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
                 <a href={video.url} className="hover:underline underline-offset-4">
                   {video.title}

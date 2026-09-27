@@ -1,10 +1,10 @@
 .page {
-  --index-canvas: #f5f6f7;
+  --index-canvas: var(--berme-color-canvas);
   --index-ink: #111827;
   --index-body: #52525b;
   --index-muted: #71717a;
   --index-border: #d4d4d8;
-  --index-accent: #a16207;
+  --index-accent: var(--berme-color-accent);
   --explore-ink: var(--index-ink);
   --explore-muted: var(--index-muted);
   --explore-border: var(--index-border);
@@ -16,12 +16,10 @@
 }
 
 :global(.dark) .page {
-  --index-canvas: #0f172a;
   --index-ink: #f4f4f5;
   --index-body: #d4d4d8;
   --index-muted: #a1a1aa;
   --index-border: #334155;
-  --index-accent: #fcd34d;
 }
 
 .page a,

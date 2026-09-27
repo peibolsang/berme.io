@@ -105,7 +105,7 @@ const MenubarCheckboxItem = React.forwardRef<
   >
     <span className="absolute left-2 flex h-3 w-3 items-center justify-center">
       <MenubarPrimitive.ItemIndicator>
-        <span className="h-2 w-2 rounded-full bg-zinc-900 dark:bg-amber-300" />
+        <span className="h-2 w-2 rounded-full bg-brand-accent dark:bg-amber-300" />
       </MenubarPrimitive.ItemIndicator>
     </span>
     {children}
@@ -127,7 +127,7 @@ const MenubarRadioItem = React.forwardRef<
   >
     <span className="absolute left-2 flex h-3 w-3 items-center justify-center">
       <MenubarPrimitive.ItemIndicator>
-        <span className="h-2 w-2 rounded-full bg-zinc-900 dark:bg-amber-300" />
+        <span className="h-2 w-2 rounded-full bg-brand-accent dark:bg-amber-300" />
       </MenubarPrimitive.ItemIndicator>
     </span>
     {children}

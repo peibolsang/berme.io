@@ -44,7 +44,7 @@
 .eyebrow,
 .beatLabel {
   margin: 0;
-  color: #a16207;
+  color: var(--berme-color-accent);
   font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -156,6 +156,8 @@
 }
 
 .manuscript {
+  /* This paper surface stays light inside the dark instrument. */
+  --berme-color-accent: #a16207;
   position: relative;
   min-width: 0;
   overflow: hidden;
@@ -179,12 +181,12 @@
   font-size: clamp(0.8rem, 1vw, 0.9rem);
   letter-spacing: 0.06em;
 }
-.paperChrome b { color: #a16207; }
+.paperChrome b { color: var(--berme-color-accent); }
 
 .paperBody { position: relative; height: calc(100% - 2.3rem); padding: clamp(0.8rem, 2vw, 1.3rem); color: #18181b; }
 .paperEyebrow {
   display: block;
-  color: #a16207;
+  color: var(--berme-color-accent);
   font-size: clamp(0.78rem, 1vw, 0.88rem);
   font-weight: 750;
   letter-spacing: 0.1em;
@@ -256,7 +258,7 @@
   left: 14%;
   width: 1px;
   height: 1rem;
-  background: #a16207;
+  background: var(--berme-color-accent);
   opacity: 0;
   transition: opacity 160ms var(--ease-out);
 }
@@ -298,7 +300,7 @@
   left: 0;
   width: 4rem;
   height: 2px;
-  background: var(--amber);
+  background: var(--berme-color-accent);
   content: "";
   opacity: 0;
   transform: scaleX(0.35);

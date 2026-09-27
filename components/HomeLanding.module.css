@@ -1,12 +1,12 @@
 .landing {
-  --landing-canvas: #f5f6f7;
+  --landing-canvas: var(--berme-color-canvas);
   --landing-panel: #ffffff;
   --landing-ink: #111827;
   --landing-body: #52525b;
   --landing-muted: #71717a;
   --landing-border: #d4d4d8;
-  --landing-accent: #a16207;
-  --landing-featured: #f7f3eb;
+  --landing-accent: var(--berme-color-accent);
+  --landing-featured: var(--berme-color-canvas-deep);
   --explore-ink: var(--landing-ink);
   --explore-muted: var(--landing-muted);
   --explore-border: var(--landing-border);
@@ -28,14 +28,11 @@
 }
 
 :global(.dark) .landing {
-  --landing-canvas: #0f172a;
   --landing-panel: #1e293b;
   --landing-ink: #f4f4f5;
   --landing-body: #d4d4d8;
   --landing-muted: #a1a1aa;
   --landing-border: #334155;
-  --landing-accent: #fcd34d;
-  --landing-featured: #020617;
 }
 
 .landing a,

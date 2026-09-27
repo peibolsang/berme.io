@@ -285,3 +285,13 @@ Treat these files as the implementation source of truth:
 - `components/ui/` — reusable popover, menu, tab, command, and calendar patterns
 
 When implementation and this document diverge, verify whether the code represents an intentional newer direction. Update both sources together once the change is accepted.
+
+
+### Shared page and article surfaces
+
+Use `--berme-color-canvas` for page backgrounds (including Home and content indexes) and article headers. Use `--berme-color-content-band` for article reading bodies. These existing roles are defined in `app/globals.css`: canvas is #0F172A in Dark and #F4F1EA in Light; content-band is #1E293B in Dark and #FAF8F4 in Light. No separate article-header token is required. Brand Studio is the canonical source for these theme values.
+
+
+### Theme-aware accents
+
+`--berme-color-accent` maps to ochre #A16207 in Light and amber #FCD34D in Dark; `--berme-color-accent-strong` maps to #854D0E / #FBBF24. Tailwind exposes the existing token roles as `brand-accent` and `brand-accent-strong`. Use the accent for selection, progress, focus, draft markers and graph highlights instead of hard-coded near-black or yellow light-mode values. Soft layers derive from the same color with opacity. Preserve existing Dark shades where components explicitly define them. Permanently dark instrument panels keep their own luminous amber palette; surrounding light-page labels and chapter markers use ochre. The manuscript embedded in the workbench stays light in both modes and keeps its ochre text.

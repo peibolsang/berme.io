@@ -1043,7 +1043,7 @@ export const CommandPalette = ({
                                     type="button"
                                     className={`rounded-lg px-2 py-2 text-center ${
                                       selected
-                                        ? "bg-zinc-900 text-white dark:bg-amber-300 dark:text-zinc-900"
+                                        ? "bg-brand-accent text-white dark:bg-amber-300 dark:text-zinc-900"
                                         : "text-zinc-600 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-slate-800"
                                     }`}
                                     onClick={() =>
@@ -1116,7 +1116,7 @@ export const CommandPalette = ({
                                 part.highlight ? (
                                   <mark
                                     key={`${entry.id}-title-h-${index}`}
-                                    className="rounded bg-amber-200/70 px-1 py-0.5 text-zinc-900 dark:bg-amber-400/25 dark:text-amber-100"
+                                    className="rounded bg-brand-accent/10 px-1 py-0.5 text-zinc-900 dark:bg-amber-400/25 dark:text-amber-100"
                                   >
                                     {part.text}
                                   </mark>
@@ -1176,14 +1176,14 @@ export const CommandPalette = ({
                               }}
                               className="flex items-start gap-2 pl-3"
                             >
-                              <span className="mt-1 inline-flex h-2 w-2 shrink-0 rounded-full bg-amber-300/80 dark:bg-amber-300/60" />
+                              <span className="mt-1 inline-flex h-2 w-2 shrink-0 rounded-full bg-brand-accent/80 dark:bg-amber-300/60" />
                               <span className="flex w-full items-start justify-between gap-3">
                                 <span className="text-xs text-zinc-600 dark:text-zinc-300">
                                   {parts.map((part, index) =>
                                     part.highlight ? (
                                       <mark
                                         key={`${entry.id}-h-${index}`}
-                                        className="rounded bg-amber-200/70 px-1 py-0.5 text-zinc-900 dark:bg-amber-400/25 dark:text-amber-100"
+                                        className="rounded bg-brand-accent/10 px-1 py-0.5 text-zinc-900 dark:bg-amber-400/25 dark:text-amber-100"
                                       >
                                         {part.text}
                                       </mark>

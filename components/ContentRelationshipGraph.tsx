@@ -420,7 +420,7 @@ export const ContentRelationshipGraph = ({
   const focusNode = layout.nodeById.get(graph.focusId);
 
   return (
-    <section className="space-y-5">
+    <section className="space-y-5 [--graph-accent:var(--berme-color-accent)] dark:[--graph-accent:#f59e0b]">
       <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
         <div className="space-y-3">
           {focusNode ? (
@@ -429,7 +429,7 @@ export const ContentRelationshipGraph = ({
                 <span
                   className={`h-2.5 w-2.5 rounded-full ${
                     focusNode.type === "conference"
-                      ? "bg-amber-400"
+                      ? "bg-brand-accent dark:bg-amber-400"
                       : "bg-zinc-500 dark:bg-zinc-300"
                   }`}
                 />
@@ -463,7 +463,7 @@ export const ContentRelationshipGraph = ({
                     onClick={() => toggleConnectingLabel(label)}
                     className={`shrink-0 rounded-full border px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] transition ${
                       isSelected
-                        ? "border-amber-300/80 bg-amber-50 text-amber-900 dark:border-amber-300/45 dark:bg-amber-300/10 dark:text-amber-100"
+                        ? "border-brand-accent/80 bg-brand-accent/10 text-brand-accent dark:border-amber-300/45 dark:bg-amber-300/10 dark:text-amber-100"
                         : "border-zinc-300/80 bg-white/75 text-zinc-600 hover:border-zinc-400 hover:text-zinc-900 dark:border-slate-700/80 dark:bg-slate-900/60 dark:text-zinc-300 dark:hover:border-slate-600 dark:hover:text-zinc-100"
                     }`}
                   >
@@ -481,8 +481,8 @@ export const ContentRelationshipGraph = ({
           </span>
           <span className="inline-flex items-center gap-2">
             <span className="relative inline-flex h-3 w-3 items-center justify-center">
-              <span className="h-3 w-3 rounded-full bg-amber-400" />
-              <span className="absolute inset-[-3px] rounded-full border border-amber-400/70" />
+              <span className="h-3 w-3 rounded-full bg-brand-accent dark:bg-amber-400" />
+              <span className="absolute inset-[-3px] rounded-full border border-brand-accent/70 dark:border-amber-400/70" />
             </span>
             <span>Conference</span>
           </span>
@@ -568,7 +568,7 @@ export const ContentRelationshipGraph = ({
                     y2={targetNode.y}
                     stroke={
                       isActive || visuallyMatchedEdgeIds.has(edge.id)
-                        ? "rgba(245,158,11,0.62)"
+                        ? "color-mix(in srgb, var(--graph-accent) 62%, transparent)"
                         : "rgba(100,116,139,0.28)"
                     }
                     strokeWidth={
@@ -631,7 +631,7 @@ export const ContentRelationshipGraph = ({
                 selectedConnectingLabelSet.size === 0 || visuallyMatchedNodeIds.has(node.id);
               const fill =
                 node.type === "conference"
-                  ? "rgba(245,158,11,0.82)"
+                  ? "color-mix(in srgb, var(--graph-accent) 82%, transparent)"
                   : "rgba(15,23,42,0.82)";
               const darkFill =
                 node.type === "conference"
@@ -651,14 +651,14 @@ export const ContentRelationshipGraph = ({
                   {isFocus ? (
                     <circle
                       r={(node.radius + 9) / transform.scale}
-                      fill="rgba(245,158,11,0.16)"
+                      fill="color-mix(in srgb, var(--graph-accent) 16%, transparent)"
                     />
                   ) : null}
                   <circle
                     r={node.radius / transform.scale}
                     fill={fill}
                     className="dark:hidden"
-                    stroke={isFocus ? "rgba(245,158,11,0.95)" : "rgba(255,255,255,0.85)"}
+                    stroke={isFocus ? "color-mix(in srgb, var(--graph-accent) 95%, transparent)" : "rgba(255,255,255,0.85)"}
                     strokeWidth={isFocus ? 3 / transform.scale : 1.5 / transform.scale}
                     onPointerDown={(event) => event.stopPropagation()}
                     onPointerEnter={(event) => {
@@ -738,7 +738,7 @@ export const ContentRelationshipGraph = ({
                     <circle
                       r={(node.radius + 4) / transform.scale}
                       fill="none"
-                      stroke="rgba(245,158,11,0.55)"
+                      stroke="color-mix(in srgb, var(--graph-accent) 55%, transparent)"
                       strokeWidth={1.4 / transform.scale}
                     />
                   ) : null}
@@ -776,7 +776,7 @@ export const ContentRelationshipGraph = ({
                         {ownLabels.map((label) => (
                           <span
                             key={label}
-                            className="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-amber-900 dark:border-amber-300/35 dark:bg-amber-300/10 dark:text-amber-100"
+                            className="rounded-full border border-brand-accent bg-brand-accent/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-accent dark:border-amber-300/35 dark:bg-amber-300/10 dark:text-amber-100"
                           >
                             {label}
                           </span>
@@ -801,7 +801,7 @@ export const ContentRelationshipGraph = ({
                       {sharedLabels.map((label) => (
                         <span
                           key={label}
-                          className="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-amber-900 dark:border-amber-300/35 dark:bg-amber-300/10 dark:text-amber-100"
+                          className="rounded-full border border-brand-accent bg-brand-accent/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-accent dark:border-amber-300/35 dark:bg-amber-300/10 dark:text-amber-100"
                         >
                           {label}
                         </span>
@@ -822,7 +822,7 @@ export const ContentRelationshipGraph = ({
                   ).map((label) => (
                     <span
                       key={label}
-                      className="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-amber-900 dark:border-amber-300/35 dark:bg-amber-300/10 dark:text-amber-100"
+                      className="rounded-full border border-brand-accent bg-brand-accent/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-accent dark:border-amber-300/35 dark:bg-amber-300/10 dark:text-amber-100"
                     >
                       {label}
                     </span>

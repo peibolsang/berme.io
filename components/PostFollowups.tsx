@@ -32,10 +32,10 @@ export function PostFollowups({ comments, author }: PostFollowupsProps) {
           >
             <span
               aria-hidden="true"
-              className="absolute top-1.5 -left-1 size-[7px] rounded-full bg-amber-800 dark:bg-amber-300"
+              className="absolute top-1.5 -left-1 size-[7px] rounded-full bg-brand-accent dark:bg-amber-300"
             />
             <div className="flex flex-wrap items-center gap-3 text-xs text-zinc-600 dark:text-zinc-400">
-              <span className="text-[10px] font-semibold tracking-[0.16em] text-amber-800 uppercase dark:text-amber-300">
+              <span className="text-[10px] font-semibold tracking-[0.16em] text-brand-accent uppercase dark:text-amber-300">
                 Followup {String(index + 1).padStart(2, "0")}
               </span>
               <span>
@@ -56,7 +56,7 @@ export function PostFollowups({ comments, author }: PostFollowupsProps) {
               </div>
               <a
                 href={`#followup-${followup.id}`}
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-sm text-xs text-zinc-600 hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-800 dark:text-zinc-400 dark:focus-visible:outline-amber-300"
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-sm text-xs text-zinc-600 hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent dark:text-zinc-400 dark:focus-visible:outline-amber-300"
               >
                 <span aria-hidden="true">↗</span> Link to followup
               </a>

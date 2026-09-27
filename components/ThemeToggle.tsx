@@ -56,7 +56,7 @@ export const ThemeToggle = () => {
         <span className="relative block h-4 w-4" aria-hidden="true">
           <SunIcon
             data-active={theme === "dark"}
-            className={`${motionStyles.themeIcon} h-4 w-4 text-amber-400`}
+            className={`${motionStyles.themeIcon} h-4 w-4 text-brand-accent dark:text-amber-400`}
           />
           <MoonIcon
             data-active={theme === "light"}

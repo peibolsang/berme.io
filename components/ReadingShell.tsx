@@ -158,7 +158,7 @@ export const ReadingShell = ({
           aria-label="Close reading map"
           title="Close reading map"
           onClick={() => setIsMapDismissed(true)}
-          className="-mr-2 -mt-2 flex size-9 shrink-0 items-center justify-center rounded-full text-zinc-500 transition-colors duration-150 hover:bg-zinc-100 hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-700 dark:text-zinc-400 dark:hover:bg-slate-800 dark:hover:text-zinc-100 dark:focus-visible:ring-amber-300"
+          className="-mr-2 -mt-2 flex size-9 shrink-0 items-center justify-center rounded-full text-zinc-500 transition-colors duration-150 hover:bg-zinc-100 hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent dark:text-zinc-400 dark:hover:bg-slate-800 dark:hover:text-zinc-100 dark:focus-visible:ring-amber-300"
         >
           <svg
             aria-hidden="true"
@@ -177,7 +177,7 @@ export const ReadingShell = ({
       </div>
       <div className="mt-4 h-px overflow-hidden bg-zinc-200/90 dark:bg-slate-700/90">
         <div
-          className="h-full bg-zinc-950/90 transition-[width] duration-150 dark:bg-amber-300/80"
+          className="h-full bg-brand-accent/90 transition-[width] duration-150 dark:bg-amber-300/80"
           style={{ width: `${progress}%` }}
         />
       </div>
@@ -199,7 +199,7 @@ export const ReadingShell = ({
                   }}
                   className={`block border-l-2 px-3 py-2 no-underline transition ${
                     selected
-                      ? "border-zinc-950 text-zinc-900 dark:border-amber-300 dark:text-zinc-100"
+                      ? "border-brand-accent text-zinc-900 dark:border-amber-300 dark:text-zinc-100"
                       : "border-transparent text-zinc-500 hover:border-zinc-300 hover:text-zinc-800 dark:text-zinc-400 dark:hover:border-slate-600 dark:hover:text-zinc-100"
                   }`}
                 >
@@ -222,7 +222,7 @@ export const ReadingShell = ({
     <div className="relative">
       <div className="pointer-events-none fixed inset-x-0 top-0 z-40 h-px bg-transparent xl:hidden">
         <div
-          className="h-full bg-zinc-950 transition-[width] duration-150 dark:bg-amber-300/85"
+          className="h-full bg-brand-accent transition-[width] duration-150 dark:bg-amber-300/85"
           style={{ width: `${progress}%` }}
         />
       </div>
