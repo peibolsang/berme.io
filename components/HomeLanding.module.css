@@ -176,13 +176,55 @@
 }
 
 .copy h1 {
-  max-width: 12ch;
+  max-width: 16ch;
   margin: 1.2rem 0 0;
   font-family: var(--font-geist-sans), sans-serif;
-  font-size: clamp(3.3rem, 7.6vw, 8.2rem);
+  font-size: clamp(3rem, 6.3vw, 6.2rem);
   font-weight: 560;
   letter-spacing: -0.068em;
-  line-height: 0.9;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.headlineWord {
+  display: inline-grid;
+  color: var(--landing-accent);
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+
+.headlineSizer,
+.headlineTyped,
+.headlineStatic {
+  grid-area: 1 / 1;
+  justify-self: start;
+}
+
+.headlineSizer {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.headlineStatic {
+  display: none;
+}
+
+.headlineCursor {
+  display: inline-block;
+  width: 0.035em;
+  height: 0.76em;
+  margin-left: 0.09em;
+  background: currentColor;
+  vertical-align: -0.035em;
+}
+
+.headlineTyped[data-resting="true"] .headlineCursor {
+  animation: cursorBlink 1s step-end infinite;
+}
+
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
 }
 
 .lead {
@@ -399,7 +441,7 @@
   }
 
   .copy h1 {
-    max-width: 10ch;
+    max-width: 16ch;
   }
 
   .featuredCard {
@@ -451,8 +493,7 @@
   }
 
   .copy h1 {
-    font-size: clamp(3.2rem, 16vw, 5.2rem);
-    line-height: 0.91;
+    font-size: clamp(2.8rem, 12.8vw, 3.9rem);
   }
 
   .lead {
@@ -462,6 +503,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .headlineTyped {
+    display: none;
+  }
+
+  .headlineStatic {
+    display: block;
+  }
+
   .copy,
   .featuredStack {
     animation: none;

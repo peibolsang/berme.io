@@ -32,24 +32,23 @@ export default function AboutPage() {
         <p className={styles.greeting}>Hi, I’m Pablo.</p>
 
         <p>
-          Fifteen years leading platform products in vertical SaaS have shaped my
-          curiosity about how technology works and how it can help people work
-          better.
+          I make sense of technological change and explain what it means
+          for people and the way we work. Fifteen years leading platform products
+          in vertical SaaS have shaped how I approach those questions.
         </p>
 
         <p>
-          My interest in technology always takes me beyond the software itself.
-          Software architecture
-          leads me into organizational design, and a new AI capability sends me
-          back to the economics of building products. I study the foundations,
-          connect ideas, and put them to work.
+          Curiosity, rigor, and the pursuit of excellence guide my work. I study
+          new technologies from first principles, connect ideas, and test them in
+          practice. Software architecture leads me into organizational design, and
+          AI sends me back to the economics of building products.
         </p>
 
         <p>
-          Writing helps me figure out what I think. Here, I{" "}
-          <Link href="/posts">share what I’m learning</Link>, the connections
-          I’m making, and the questions I’m still working through. I hope you find
-          something you can bring into your own work, challenge, or build on.
+          Writing helps me develop my own perspective and explain it in my own words.
+          Here I <Link href="/posts">share what I’m learning</Link> and the
+          questions I’m still working through, looking for ideas that remain
+          useful as the technology changes.
         </p>
 
         <p>

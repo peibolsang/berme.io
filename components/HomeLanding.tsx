@@ -5,6 +5,7 @@ import {
   type FeaturedWriting,
 } from "./FeaturedWritingStack";
 import { ExploreNav } from "./ExploreNav";
+import { HomeHeadline } from "./HomeHeadline";
 import styles from "./HomeLanding.module.css";
 
 const Mark = () => (
@@ -59,12 +60,13 @@ export function HomeLanding({ featuredPosts }: { featuredPosts: FeaturedWriting[
       <section className={styles.hero}>
         <div className={styles.copy}>
           <p className={styles.kicker}>Product leader · writer · builder</p>
-          <h1>What are you curious about?</h1>
+          <HomeHeadline />
           <p className={styles.lead}>
-            Fifteen years leading platform products in vertical SaaS. I study new
-            technology from first principles, connect ideas, and test them in
-            practice. Here I share what I learn in service of something
-            greater.
+            I make sense of technological change in the software industry by
+            starting from first principles, connecting ideas, and testing them in
+            practice. Here I
+            share what I learn and what it means for people building new software
+            products.
           </p>
         </div>
         <div className={styles.featureColumn}>
