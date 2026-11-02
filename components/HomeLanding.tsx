@@ -64,9 +64,8 @@ export function HomeLanding({ featuredPosts }: { featuredPosts: FeaturedWriting[
           <p className={styles.lead}>
             I make sense of technological change in the software industry by
             starting from first principles, connecting ideas, and testing them in
-            practice. Here I
-            share what I learn and what it means for people building new software
-            products.
+            practice. Here I share what I learn and what it means for teams
+            building impactful products.
           </p>
         </div>
         <div className={styles.featureColumn}>
