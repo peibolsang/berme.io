@@ -59,7 +59,7 @@ export function HomeLanding({ featuredPosts }: { featuredPosts: FeaturedWriting[
 
       <section className={styles.hero}>
         <div className={styles.copy}>
-          <p className={styles.kicker}>Product leader · writer · builder</p>
+          <p className={styles.kicker}>Product Leader and Builder</p>
           <HomeHeadline />
           <p className={styles.lead}>
             I make sense of technological change in the software industry by
