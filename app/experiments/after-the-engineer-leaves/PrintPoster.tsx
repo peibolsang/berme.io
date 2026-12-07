@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { deskInset } from "./shared-desk";
-import styles from "./essay.module.css";
+import styles from "@/components/illustrated-story/reader.module.css";
 
 export function PrintPoster({
   id,

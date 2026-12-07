@@ -17,6 +17,7 @@ import {
 import { ReadingShell } from "../../../../../components/ReadingShell";
 import { PostFollowups } from "@/components/PostFollowups";
 import { DraftBadge } from "../../../../../components/DraftBadge";
+import { illustratedStories } from "@/lib/illustrated-stories";
 
 type PageProps = {
   params: Promise<{
@@ -179,6 +180,7 @@ export default async function PostPage({ params }: PageProps) {
   }
 
   const { post, outline, readingTimeLabel, comments, relatedPosts } = pageData;
+  const companion = illustratedStories.find((story) => story.originalArticle === post.url);
   return (
     <div className="min-h-screen">
       <CommandActionsPalette
@@ -257,6 +259,11 @@ export default async function PostPage({ params }: PageProps) {
                 </span>
               ))}
             </div>
+          )}
+          {companion && (
+            <Link href={companion.href} className="mt-5 inline-block text-sm underline underline-offset-4">
+              Illustrated story · {companion.title}
+            </Link>
           )}
         </div>
       </section>

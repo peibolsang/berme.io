@@ -1,29 +1,36 @@
 "use client";
 
 import { useEffect, useRef, useState, type RefObject } from "react";
-import { plates } from "./essay";
-import { between, clamp, loadShot, type Shot } from "./gestures";
-import { connections, createProjection } from "./projection";
+import { between, clamp } from "./progress";
+import { mountPrintMovies } from "./printMovies";
+
+export type FilmShot = { index: number; portrait: boolean };
+type Viewport = { w: number; h: number };
+export type StoryFilm<Shot extends FilmShot> = {
+  connections: readonly string[];
+  loadShot: (index: number, portrait: boolean) => Promise<Shot>;
+  createProjection: (canvas: HTMLCanvasElement) => {
+    maxSize: ArrayLike<number>;
+    paint(view: Viewport, a: Shot, b: Shot, join: number, clock: number, ending: number, gesture: number): void;
+    forget(shot: Shot): void;
+    dispose(): void;
+  } | null;
+};
 
 const portraitQuery = "(max-aspect-ratio: 1/1)";
 type Reader = RefObject<HTMLElement | null>;
-const lastScene = plates.length - 1;
+type Captions = readonly { text: string; body?: string }[];
 const transitionStart = 0.28;
 const transitionMs = 3200;
-const readingMs = plates.map(({ text, body }) =>
-  Math.max(4000, 1000 + [text, body].filter(Boolean).join(" ").split(/\s+/).length * 300),
-);
-function visibleScene(position: number) {
-  const scene = Math.floor(position);
-  return Math.min(lastScene, scene + Number(position - scene > 0.61));
-}
 
-export function useReaderFilm(
+export function useReaderFilm<Shot extends FilmShot>(
   reader: Reader,
   canvas: RefObject<HTMLCanvasElement | null>,
   reducedMotion: boolean,
   pinned: boolean,
   select: (index: number) => void,
+  plates: Captions,
+  source: StoryFilm<Shot>,
 ) {
   const [playing, setPlaying] = useState(false);
   const transport = useRef<ReturnType<typeof mountFilm> | null>(null);
@@ -32,25 +39,41 @@ export function useReaderFilm(
     const root = reader.current,
       screen = canvas.current;
     if (!root || !screen) return;
-    const film = mountFilm(root, screen, pinned, reducedMotion, select, setPlaying);
+    const film = mountFilm(root, screen, pinned, reducedMotion, select, setPlaying, plates, source);
     transport.current = film;
     return () => {
       transport.current = null;
       film.dispose();
     };
-  }, [reader, canvas, pinned, reducedMotion, select]);
+  }, [reader, canvas, pinned, reducedMotion, select, plates, source]);
   return { playing, togglePlayback: () => transport.current?.toggle() };
 }
 
-function mountFilm(
+function mountFilm<Shot extends FilmShot>(
   root: HTMLElement,
   screen: HTMLCanvasElement,
   pinned: boolean,
   reducedMotion: boolean,
   select: (index: number) => void,
   playbackChanged: (playing: boolean) => void,
+  plates: Captions,
+  { loadShot, createProjection, connections }: StoryFilm<Shot>,
 ) {
+  const lastScene = plates.length - 1;
+  const readingMs = plates.map(({ text, body }) =>
+    Math.max(4000, 1000 + [text, body].filter(Boolean).join(" ").split(/\s+/).length * 300),
+  );
+  function visibleScene(position: number) {
+    const scene = Math.floor(position);
+    return Math.min(lastScene, scene + Number(position - scene > 0.61));
+  }
   const sections = Array.from(root.querySelectorAll<HTMLElement>("section[data-print]"));
+  const movies = mountPrintMovies(sections, wake);
+  const ambientOnly = Boolean(movies && !pinned && !reducedMotion);
+  if (ambientOnly) {
+    root.dataset.ambient = "true";
+    playbackChanged(true);
+  }
   const media = matchMedia(portraitQuery);
   const loaded = new Map<string, Shot>();
   const pending = new Set<string>();
@@ -89,7 +112,7 @@ function mountFilm(
     const id = key(index);
     if (loaded.has(id) || pending.has(id) || failed.has(id)) return;
     pending.add(id);
-    loadShot(plates[index].art, index, media.matches)
+    loadShot(index, media.matches)
       .then((shot) => {
         if (!destroyed && key(index) === id && Math.abs(index - target) < 3.1) loaded.set(id, shot);
       })
@@ -160,8 +183,15 @@ function mountFilm(
     halt(false);
   }
   function toggle() {
+    if (ambientOnly) {
+      frozen = !frozen;
+      playbackChanged(!frozen);
+      wake();
+      return;
+    }
     if (!pinned) return;
     if (playing) return halt(true);
+    movies?.retryPlayback();
     track();
     if (target >= lastScene - 0.001) {
       playhead = 0;
@@ -224,6 +254,11 @@ function mountFilm(
       select(active);
     }
     if (position !== displayed) root.style.setProperty("--progress", String(position / (plates.length - 1)));
+    const join = clamp((local - transitionStart) / 0.65);
+    // Let a held shot keep moving through the time given to reading its words.
+    // Register the original paper briefly on either side of the ink morph.
+    const hold = join === 0 ? 1 - between(local, 0.25, transitionStart) : between(local, 0.93, 0.975);
+    const presented = !reducedMotion && movies?.present(selected, showPoster ? 1 : hold, !frozen);
     if (showPoster) {
       filmReady(false);
       displayed = position;
@@ -233,6 +268,7 @@ function mountFilm(
       projection = createProjection(screen);
       if (!projection) {
         unavailable = true;
+        if (movies) wake();
         return;
       }
       measureBuffer();
@@ -241,7 +277,6 @@ function mountFilm(
     fetchShot(next);
     const a = loaded.get(key(i)),
       b = loaded.get(key(next));
-    const join = clamp((local - transitionStart) / 0.65);
     if (!a || (join > 0 && !b)) {
       // Hold the last presented frame while a neighbouring print decodes. A failed asset has a complete poster.
       if (failed.has(key(i)) || (join > 0 && failed.has(key(next)))) filmReady(false);
@@ -259,7 +294,11 @@ function mountFilm(
       between(finalDwell, 0.25, 4.2) * between(position, plates.length - 1.2, plates.length - 1);
     // Settle the loose detail back onto the print before its object changes scenes.
     const breezeStrength = join === 0 ? 1 - between(local, 0.18, 0.28) : between(local, 0.93, 1);
-    projection.paint({ w, h }, a, b ?? a, join, clock, farewell, breezeStrength);
+    // The full-screen movie has its own compositor clock. Keep rendering the
+    // paper during a dissolve and when the browser declines native playback.
+    if (!presented || hold < 1 || !ready || !Number.isFinite(displayed)) {
+      projection.paint({ w, h }, a, b ?? a, join, clock, farewell, presented ? 0 : movies ? hold : breezeStrength);
+    }
     if (displayed !== position || !ready) {
       for (let k = 0; k < sections.length; k++) {
         const opacity = k === i ? 1 - between(local, 0.3, 0.48) : k === next ? between(local, 0.71, 0.94) : 0;
@@ -280,7 +319,8 @@ function mountFilm(
     }
     displayed = position;
     filmReady(true);
-    if (!frozen || position !== target) wake();
+    if (position !== target || (!frozen && !(presented && hold === 1))) wake();
+    else if (!playing) previous = 0;
   }
   function contextLost(event: Event) {
     event.preventDefault();
@@ -300,6 +340,7 @@ function mountFilm(
     previous = 0;
     if (document.hidden) {
       interrupt();
+      movies?.suspend();
       cancelAnimationFrame(raf);
       raf = 0;
     } else wake();
@@ -337,6 +378,11 @@ function mountFilm(
       interrupt();
       cancelAnimationFrame(raf);
       dimensions.disconnect();
+      movies?.dispose();
+      if (ambientOnly) {
+        delete root.dataset.ambient;
+        playbackChanged(false);
+      }
       projection?.dispose();
       screen.removeEventListener("webglcontextlost", contextLost);
       screen.removeEventListener("webglcontextrestored", contextRestored);

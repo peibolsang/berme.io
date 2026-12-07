@@ -1,0 +1,110 @@
+/* Each passage sits on its own piece of the painting. The shared reader owns
+   the type, full-bleed frames, playback controls and timed text transitions. */
+.river [data-print="cover"] { --measure: 36%; }
+
+.motionPrint {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  opacity: 0;
+}
+.motionPrint[data-presented="true"] { opacity: var(--hold-opacity, 0); }
+:global(.dark) .motionPrint { filter: brightness(.87) saturate(.92); }
+@media (prefers-reduced-motion: reduce) {
+  .motionPrint { display: none; }
+}
+
+@media (min-aspect-ratio: 1.001/1) {
+  .river [data-print="notebook"] {
+    --left: 11.5%; --measure: 33%; --v-align: flex-end; --footroom: 17svh;
+    --wash: radial-gradient(ellipse at 23% 68%, rgb(251 227 184 / .96), rgb(251 227 184 / .80) 22%, transparent 52%);
+  }
+  .river [data-print="measure"] {
+    --left: 73%; --measure: 24%;
+    --wash: linear-gradient(265deg, rgb(251 228 191 / .93) 6%, rgb(251 228 191 / .72) 33%, transparent 60%);
+  }
+  .river [data-print="low-water"] {
+    --measure: 40%; --v-align: flex-start; --headroom: 14svh;
+  }
+  .river [data-print="second-reader"] {
+    --left: 57%; --measure: 37%; --v-align: flex-end; --footroom: 13svh;
+    --wash: radial-gradient(ellipse at 80% 75%, rgb(248 222 182 / .88), transparent 49%);
+  }
+  .river [data-print="november"] {
+    --left: 47%; --measure: 47%; --v-align: flex-end; --footroom: 17svh; --letterpress: var(--cream);
+    --wash: linear-gradient(270deg, rgb(16 28 63 / .74), rgb(16 28 63 / .44) 48%, transparent 75%);
+  }
+  .river [data-print="memory"] {
+    --left: 76%; --measure: 21.5%; --v-align: flex-end; --footroom: 11svh;
+    --wash: radial-gradient(ellipse at 88% 75%, rgb(250 228 190 / .94), rgb(250 228 190 / .80) 13%, transparent 38%);
+  }
+  .river [data-print="next-crossing"] {
+    --left: 45%; --measure: 47%; --footroom: 27svh; --letterpress: var(--cream);
+    --wash: linear-gradient(260deg, rgb(25 37 66 / .80), rgb(25 37 66 / .52) 41%, transparent 69%);
+  }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .river [data-print][id] {
+    --left: var(--gutter); --measure: calc(100% - var(--gutter) * 2);
+    --v-align: flex-end; --footroom: calc(var(--foot) + 3.8svh);
+    --letterpress: var(--charcoal);
+  }
+  .river [data-print="cover"][id] {
+    --letterpress: var(--cream);
+    --wash: linear-gradient(to top, rgb(18 27 51 / .86) 5%, rgb(18 27 51 / .65) 34%, transparent 61%);
+  }
+  .river [data-print="november"][id], .river [data-print="next-crossing"][id] {
+    --v-align: flex-start; --headroom: calc(var(--mast) + 3.7svh);
+    --wash: linear-gradient(to bottom, rgb(250 228 190 / .93) 12%, rgb(250 228 190 / .80) 38%, transparent 57%);
+  }
+  .river [data-print="notebook"][id], .river [data-print="low-water"][id], .river [data-print="second-reader"][id] {
+    --wash: linear-gradient(to top, rgb(250 228 190 / .97) 13%, rgb(250 228 190 / .85) 35%, transparent 59%);
+  }
+  .river [data-print="memory"][id] {
+    --footroom: calc(var(--foot) - .375rem);
+    --wash: linear-gradient(to top, rgb(250 228 190 / .95) 5%, rgb(250 228 190 / .82) 20%, transparent 42%);
+    text-align: center;
+  }
+  .river [data-print="memory"] h2 { font-size: clamp(1.5rem, min(6.6vw, 4.4svh), 3.7rem); }
+  .river [data-print="memory"] p { max-width: 60ch; margin-inline: auto; }
+  /* Leave the adult's head and the open map clear of the closing link. */
+  .river [data-print="next-crossing"][id] { --headroom: calc(var(--mast) + 1.4svh); }
+  .river [data-print="next-crossing"] h2 { font-size: clamp(1.7rem, min(8.15vw, 4.8svh), 4rem); }
+  .river [data-print="next-crossing"] a { margin-top: .75rem; }
+}
+
+/* On narrower frames the river below the compass leaves room for the passage. */
+@media (max-aspect-ratio: 1.48/1) {
+  .river [data-print="measure"][id] {
+    --left: var(--gutter); --measure: calc(100% - var(--gutter) * 2);
+    --v-align: flex-end; --footroom: var(--foot); --letterpress: var(--cream);
+    --wash: linear-gradient(to top, rgb(18 27 51 / .86) 5%, rgb(18 27 51 / .65) 34%, transparent 61%);
+  }
+  .river [data-print="measure"] p { max-width: 62ch; }
+}
+
+@media (min-aspect-ratio: 1.001/1) and (max-height: 480px) {
+  .river [data-print][id] { --headroom: var(--mast); --footroom: var(--foot); }
+  .river [data-print="memory"][id] { --left: 79%; --measure: 19%; }
+  .river [data-print="next-crossing"][id] {
+    --left: 34%; --measure: 43%;
+    --wash: linear-gradient(90deg, transparent 15%, rgb(25 37 66 / .80) 34%, rgb(25 37 66 / .68) 68%, rgb(25 37 66 / .36));
+  }
+  .river [data-print="next-crossing"] p { max-width: 24ch; }
+  .river [data-print] h2 { font-size: clamp(1.35rem, min(3.75vw, 6.7svh), 2.15rem); }
+  .river [data-print] p { margin-top: .6rem; font-size: 1rem; }
+  .river [data-print] a { margin-top: .5rem; }
+}
+
+@media (max-aspect-ratio: 1/1) and (max-height: 740px) {
+  .river [data-print="next-crossing"] a {
+    position: absolute;
+    left: var(--left);
+    bottom: calc(var(--foot) + 2svh);
+  }
+}
