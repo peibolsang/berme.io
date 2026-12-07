@@ -1,0 +1,114 @@
+.book {
+  --cream: #f3f4f8;
+  --charcoal: #1b2534;
+}
+
+.book [data-print] {
+  --left: 5.6%;
+  --measure: 32%;
+  --focal: 44% 50%;
+}
+.book [data-kind="cover"] { --measure: 34%; }
+.book [data-copy] h1 {
+  max-width: 9ch;
+  font-size: clamp(2.8rem, min(6.6vw, 10.5svh), 7.6rem);
+  line-height: .99;
+  letter-spacing: -.052em;
+}
+.book [data-copy] h2 {
+  max-width: 23ch;
+  font-size: clamp(1.55rem, min(2.85vw, 5.2svh), 3.65rem);
+  font-weight: 550;
+  line-height: 1.15;
+  letter-spacing: -.025em;
+  text-wrap: pretty;
+}
+.book [data-copy] p {
+  max-width: 35ch;
+  font-size: clamp(1.04rem, 1.38vw, 1.45rem);
+  font-weight: 450;
+  line-height: 1.5;
+}
+.book [data-kind="cover"] [data-copy] p { max-width: 29ch; }
+.book [data-kind="cover"] [data-copy] div { font-family: var(--font-geist-sans), sans-serif; }
+.book [data-copy] a { color: var(--cream); background: var(--charcoal); }
+.book header {
+  padding-inline-end: calc(var(--gutter) + 44px + .35rem);
+  background: linear-gradient(to bottom, rgb(27 37 52 / .89), rgb(27 37 52 / .58) 54%, transparent);
+}
+.book footer {
+  background: linear-gradient(to top, rgb(27 37 52 / .89), rgb(27 37 52 / .58) 54%, transparent);
+}
+.book header :is(a, button) { white-space: nowrap; }
+.book footer nav { align-items: center; }
+.book footer nav::before, .book footer nav::after { display: none; }
+.book footer nav a { justify-items: center; }
+.book footer nav a::after {
+  content: "";
+  width: 3px;
+  height: .55rem;
+  background: currentColor;
+  opacity: .63;
+}
+.book footer nav a[aria-current="step"]::after {
+  width: 7px;
+  height: .85rem;
+  opacity: 1;
+}
+
+/* Leave a light impression of the paper beneath the type on the wide prints. */
+@media (min-aspect-ratio: 1.001/1) {
+  .book [data-print] {
+    --wash: linear-gradient(90deg, rgb(235 237 244 / .22), rgb(235 237 244 / .16) 36%, transparent 48%);
+  }
+  .book :is([data-print="breakfast"], [data-print="another-hall"]) {
+    --wash: linear-gradient(90deg, rgb(235 237 244 / .38), rgb(235 237 244 / .34) 38%, transparent 50%);
+  }
+  .book :is([data-print="cover"], [data-print="the-first-lesson"]) {
+    --wash: linear-gradient(90deg, rgb(235 237 244 / .65), rgb(235 237 244 / .62) 38%, transparent 51%);
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .book [data-print][id] {
+    --v-align: flex-start;
+    --headroom: max(calc(var(--mast) + 1rem), 11svh);
+    --footroom: var(--foot);
+    --left: var(--gutter);
+    --measure: calc(100% - var(--gutter) * 2);
+    --focal: 50% 77%;
+    --letterpress: var(--charcoal);
+  }
+  .book [data-copy] h1 { max-width: 12ch; font-size: clamp(2.9rem, min(13.7vw, 8svh), 6.6rem); }
+  .book [data-copy] h2 { max-width: 30ch; font-size: clamp(1.4rem, min(6.1vw, 3.5svh), 2.45rem); }
+  .book [data-copy] p { margin-top: .75rem; font-size: clamp(1rem, 2.55vw, 1.36rem); line-height: 1.44; }
+  .book [data-kind="cover"] [data-copy] p { max-width: 34ch; }
+  .book [data-copy] a { margin-top: .85rem; }
+}
+@media (max-aspect-ratio: 1/1) and (max-height: 730px) {
+  .book [data-print][id] { --headroom: calc(var(--mast) + .4rem); }
+  .book :is([data-print="cover"], [data-print="nine-seconds"], [data-print="breakfast"], [data-print="the-first-lesson"], [data-print="another-hall"])[id] {
+    --wash: linear-gradient(to bottom, rgb(235 237 244 / .62) 0% 54%, transparent 65%);
+  }
+  .book [data-copy] h1 { max-width: 14ch; font-size: clamp(2.25rem, 9.5vw, 3.2rem); }
+  .book [data-copy] h2 { font-size: 1.32rem; }
+  .book [data-copy] p { margin-top: .55rem; }
+  .book [data-kind="cover"] [data-copy] div { margin-top: .7rem; }
+}
+@media (min-aspect-ratio: 1.001/1) and (max-height: 540px) {
+  .book [data-print] { --measure: clamp(32%, 16rem, 42%); }
+  .book [data-print="nine-seconds"] { --measure: clamp(32%, 17.5rem, 42%); }
+  .book [data-copy] h1 { font-size: clamp(2rem, 9svh, 3.3rem); }
+  .book [data-copy] h2 { font-size: clamp(1.15rem, 4.8svh, 1.7rem); }
+  .book [data-copy] p { margin-top: .5rem; font-size: 1rem; line-height: 1.35; }
+  .book [data-print="another-hall"] {
+    --left: 4%;
+    --measure: clamp(46%, 21rem, 49%);
+    --wash: linear-gradient(90deg, rgb(235 237 244 / .65) 0% 49%, transparent 58%);
+  }
+  .book [data-print="another-hall"] [data-copy] :is(h2, p) { max-width: none; }
+  .book [data-print="another-hall"] [data-copy] a { margin-top: .5rem; padding-inline: .85rem; }
+}
+@media (max-width: 365px) {
+  .book header > a { min-width: 44px; }
+  .book header > a > span { display: none; }
+}

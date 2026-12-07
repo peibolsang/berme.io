@@ -1,24 +1,9 @@
+import { line, sheet, type Camera, type Edition, type Grid, type MeshEdition, type Point, type PrintMatch, type Row, type Segment } from "@/components/illustrated-story/printRegistration";
+
 // Landmarks measured on the two editions, in thousandths of the uncropped print.
 // Each row follows the same physical edge on the outgoing and incoming prints.
-type Point = readonly [number, number];
-type Row = readonly Point[];
-type Grid = readonly Row[];
-type Camera = [number, number, number];
-type MeshEdition = { from: Grid; to: Grid; camera: Camera };
-type Segment = readonly [Point, Point];
-type Edition = MeshEdition | { marks: { from: Segment; to: Segment }; camera: Camera };
-type Match = { name: string; material: number; wide: Edition; tall: Edition };
-
 // These numbers also select the pigment and paper treatments in the shader.
 const trace = 0, rows = 1, fold = 2, gap = 3, rays = 4;
-
-function interpolate(a: Point, b: Point, fraction: number): Point {
-  return [a[0] + (b[0] - a[0]) * fraction, a[1] + (b[1] - a[1]) * fraction];
-}
-
-function sheet(top: Row, bottom: Row): Grid {
-  return [0, .25, .5, .75, 1].map(v => top.map((p, i) => interpolate(p, bottom[i], v)));
-}
 
 // Each band has two edges; the gap to the next band is a separate piece of paper.
 function rules(centres: Row[], halfWidths: number[]): Grid {
@@ -44,10 +29,6 @@ function engravedArc(curve: Row, aspect: number, width: number): Grid {
     const distance = Math.hypot(dx, dy);
     return [x - dy / distance * width * offset / aspect, y + dx / distance * width * offset] as Point;
   }));
-}
-
-function line(start: Point, end: Point): Row {
-  return [0, .25, .5, .75, 1].map(t => interpolate(start, end, t));
 }
 
 function circleEdge(centre: Point, radius: Point): Row {
@@ -83,7 +64,7 @@ const tallRules = rules([
   [[200,862],[515,841],[899,816]],
 ], [8,15,7,9,7]);
 
-export const matches: Match[] = [
+export const matches: PrintMatch[] = [
   {
     name: "telescope-to-sighting-arm", material: trace,
     wide: edition(engravedArc(line([738,430],[920,289]), 1.5, 14), engravedArc(line([532,362],[1000,636]), 1.5, 12), [.74,.40,.25]),
@@ -122,62 +103,3 @@ export const matches: Match[] = [
     tall: edition(wedge([297,624],[253,794],[740,734],5), wedge([396,781],[540,848],[723,511],1), [.52,.71,.16]),
   },
 ];
-
-type Vertex = { a: Point; b: Point; u: number; v: number; focus: number };
-const border = 1120;
-
-// Extend each guide out to the paper edges. Corner registration keeps the
-// frame covered while the grain beside a moving object follows its contour.
-function lattice(a: Grid, b: Grid): Vertex[][] {
-  const rows = a.map((row, j) => {
-    const v = j / (a.length - 1);
-    const inner: Vertex[] = row.map((point, i) => ({
-      a: point, b: b[j][i], u: i / (row.length - 1), v, focus: 1,
-    }));
-    function margin(point: Vertex, x: number): Vertex {
-      return { ...point, a: [x, point.a[1]], b: [x, point.b[1]], focus: 0 };
-    }
-    return [margin(inner[0], 1000 - border), ...inner, margin(inner[inner.length - 1], border)];
-  });
-  function edge(row: Vertex[], y: number) {
-    return row.map((point): Vertex => ({
-      ...point, a: [point.a[0], y], b: [point.b[0], y], focus: 0,
-    }));
-  }
-  return [edge(rows[0], 1000 - border), ...rows, edge(rows[rows.length - 1], border)];
-}
-
-function mixVertex(a: Vertex, b: Vertex, t: number): Vertex {
-  return {
-    a: interpolate(a.a, b.a, t), b: interpolate(a.b, b.b, t),
-    u: a.u + (b.u - a.u) * t, v: a.v + (b.v - a.v) * t,
-    focus: a.focus + (b.focus - a.focus) * t,
-  };
-}
-
-export function registration({ from, to }: MeshEdition): Float32Array {
-  const grid = lattice(from, to);
-  const vertices: number[] = [];
-  function emit({ a, b, u, v, focus }: Vertex) {
-    vertices.push(a[0]/1000, a[1]/1000, b[0]/1000, b[1]/1000, u, v, focus);
-  }
-  // Subdivide the four-sided patches before drawing them. This preserves
-  // perspective across a crease and keeps the printed grain continuous.
-  const across = 5, down = 4;
-  for (let j = 0; j < grid.length - 1; j++) {
-    for (let i = 0; i < grid[j].length - 1; i++) {
-      for (let y = 0; y < down; y++) {
-        const l0 = mixVertex(grid[j][i], grid[j+1][i], y/down);
-        const r0 = mixVertex(grid[j][i+1], grid[j+1][i+1], y/down);
-        const l1 = mixVertex(grid[j][i], grid[j+1][i], (y+1)/down);
-        const r1 = mixVertex(grid[j][i+1], grid[j+1][i+1], (y+1)/down);
-        for (let x = 0; x < across; x++) {
-          const nw = mixVertex(l0,r0,x/across), ne = mixVertex(l0,r0,(x+1)/across);
-          const sw = mixVertex(l1,r1,x/across), se = mixVertex(l1,r1,(x+1)/across);
-          emit(nw); emit(ne); emit(sw); emit(sw); emit(ne); emit(se);
-        }
-      }
-    }
-  }
-  return new Float32Array(vertices);
-}

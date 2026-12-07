@@ -156,7 +156,9 @@ export function IllustratedReader<Plate extends ReaderPlate, Shot extends FilmSh
                     {plate.text}
                   </h2>
                 )}
-                {plate.body && <p className={styles.body}>{plate.body}</p>}
+                {plate.body && plate.body.split("\n\n").map((paragraph, paragraphIndex) => (
+                  <p key={paragraphIndex} className={styles.body}>{paragraph}</p>
+                ))}
                 {index === plates.length - 1 && (
                   <Link href={originalArticle} className={styles.fullEssay}>
                     {essayLinkLabel} <ArrowRightIcon aria-hidden="true" />

@@ -2,6 +2,7 @@ import { originalArticle, plates } from "../app/experiments/after-the-engineer-l
 import doorway from "../app/stories/after-the-engineer-leaves/cover.webp";
 import { scenes } from "../app/stories/the-weight-of-a-line/scenes";
 import { coverScene as solarCover, solarDisc } from "../app/stories/a-spot-on-the-sun/scenes";
+import { pianoCover } from "../app/stories/the-other-end-of-the-room/scenes";
 
 const cover = plates[0];
 export const afterTheEngineerLeaves = {
@@ -31,4 +32,13 @@ export const aSpotOnTheSun = {
   originalArticle: "/2026/08/07/own-the-deterministic-core",
 };
 
-export const illustratedStories = [aSpotOnTheSun, theWeightOfALine, afterTheEngineerLeaves];
+export const theOtherEndOfTheRoom = {
+  href: "/stories/the-other-end-of-the-room",
+  title: pianoCover.text,
+  subtitle: "On writing a first piece before a first piano lesson",
+  cover: pianoCover.image,
+  coverAlt: pianoCover.alt,
+  originalArticle: "/2026/04/16/hacking-the-learning-curve-with-coding-agents",
+};
+
+export const illustratedStories = [theOtherEndOfTheRoom, aSpotOnTheSun, theWeightOfALine, afterTheEngineerLeaves];

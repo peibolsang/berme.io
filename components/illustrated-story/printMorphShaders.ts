@@ -23,6 +23,10 @@ void main() {
     p.y -= .065 * ridge * subject * excursion;
     p.x += .032 * (1. - v) * ridge * subject * excursion;
   }
+  if (material == 5.) {
+    // Let the wet edges gather around the centre of the felt before it lands.
+    p.y += .012 * sin(3.14159265 * u) * (1. - 2. * v) * subject * excursion;
+  }
   float zoom = 1. + camera.z * excursion;
   vec2 reach = .5 * crop * (1. - 1. / zoom);
   vec2 aim = clamp((camera.xy - centre) * excursion, -reach, reach);
@@ -77,6 +81,8 @@ void main() {
   } else if (material == 4.) {
     // The marks settle onto the slips before the steel tapers into the far point.
     at = mix(.38 + .06 * uvB.y, .36 + .36 * u, subject);
+  } else if (material == 5.) {
+    at = mix(.36 + .10 * uvB.y, .70 - .26 * abs(2. * v - 1.) - .09 * u, subject);
   } else {
     // Carry the eye along the tube, the quadrant or the orbit.
     at = mix(.34 + .11 * uvB.x, .69 - .30 * u + .07 * v, subject);
