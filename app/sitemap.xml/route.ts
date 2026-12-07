@@ -3,6 +3,7 @@ import { getNowPost } from "../../lib/now";
 import { getAllPosts } from "../../lib/posts";
 import { getBaseUrl } from "../../lib/site";
 import { getAllViews } from "../../lib/views";
+import { illustratedStories } from "../../lib/illustrated-stories";
 
 export const revalidate = 3600;
 
@@ -72,7 +73,8 @@ export async function GET() {
   ]);
 
   const entries: SitemapEntry[] = [
-    ...["posts", "views", "books", "talks", "videos"].map((section) => ({ loc: `${baseUrl}/${section}` })),
+    ...["posts", "stories", "views", "books", "talks", "videos"].map((section) => ({ loc: `${baseUrl}/${section}` })),
+    ...illustratedStories.map((story) => ({ loc: `${baseUrl}${story.href}` })),
     { loc: `${baseUrl}/about` },
     {
       loc: `${baseUrl}/`,

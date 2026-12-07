@@ -1,4 +1,5 @@
 import { getContentIndex } from "../../lib/content-index";
+import { illustratedStories } from "../../lib/illustrated-stories";
 
 export const revalidate = 3600;
 
@@ -53,6 +54,8 @@ export async function GET() {
   const { baseUrl, items } = await getContentIndex();
   const entries: UrlEntry[] = [
     ...["posts", "views", "books", "talks", "videos"].map((section) => ({ url: `${baseUrl}/${section}`, kind: "page" as const, title: section })),
+    { url: `${baseUrl}/stories`, kind: "page", title: "Illustrated Stories" },
+    ...illustratedStories.map((story) => ({ url: `${baseUrl}${story.href}`, kind: "page" as const, title: story.title })),
     { url: `${baseUrl}/`, kind: "page", title: "Home" },
     { url: `${baseUrl}/about`, kind: "page", title: "About me" },
   ];

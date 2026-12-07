@@ -6,6 +6,7 @@ import styles from "./ContentIndexShell.module.css";
 
 const titles: Record<ExploreView, string> = {
   posts: "Writing",
+  stories: "Illustrated Stories",
   views: "Views",
   books: "Books",
   videos: "Videos",

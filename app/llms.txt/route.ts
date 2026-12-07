@@ -9,6 +9,7 @@ export async function GET() {
 ## Core Resources
 - [About me](${baseUrl}/about): Pablo’s background, interests, and an invitation to connect.
 - [Posts](${baseUrl}/posts): Latest articles and writing.
+- [Illustrated Stories](${baseUrl}/stories): Scroll through illustrated stories.
 - [Views](${baseUrl}/views): Post view collections.
 - [Books](${baseUrl}/books): Reading list and recommendations.
 - [Videos](${baseUrl}/videos): Videos and companion articles.

@@ -1,20 +1,11 @@
 import type { Metadata } from "next";
-import { Playfair_Display } from "next/font/google";
-import { IllustratedEssay } from "./IllustratedEssay";
-import { originalArticle, plates } from "./essay";
-
-const display = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-essay-display",
-});
+import { afterTheEngineerLeaves as story } from "../../../lib/illustrated-stories";
 
 export const metadata: Metadata = {
-  title: plates[0].text,
-  description: plates[0].body,
-  alternates: { canonical: originalArticle },
+  title: story.title,
+  description: story.subtitle,
+  alternates: { canonical: story.href },
   robots: { index: false, follow: true },
 };
 
-export default function IllustratedEditionPage() {
-  return <IllustratedEssay fontClass={display.variable} />;
-}
+export { default } from "../../stories/after-the-engineer-leaves/page";

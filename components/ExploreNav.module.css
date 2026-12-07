@@ -46,14 +46,14 @@
   text-decoration: none;
 }
 
-.bar nav a[aria-current="page"] {
+.bar nav a[aria-current="page"] .label {
   text-decoration: underline;
   text-decoration-color: var(--index-accent);
   text-decoration-thickness: 2px;
   text-underline-offset: 0.5rem;
 }
 
-.bar nav a span {
+.arrow {
   color: var(--explore-muted);
   transition: transform 150ms ease-out;
 }
@@ -105,13 +105,13 @@
     font-size: 0.8rem;
   }
 
-  .bar nav a span {
+  .arrow {
     display: none;
   }
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .bar nav a:hover span {
+  .bar nav a:hover .arrow {
     transform: translate(2px, -2px);
   }
 }
@@ -121,7 +121,7 @@
     animation: none;
   }
 
-  .bar nav a span {
+  .arrow {
     transition: none;
   }
 }
