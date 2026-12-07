@@ -191,6 +191,16 @@
 }
 .reader[data-pinned="false"]:not([data-ambient="true"]) .motionControl { visibility: hidden; }
 .motionControl svg { width: 1.1rem; height: 1.1rem; }
+.artControl {
+  min-height: 44px;
+  padding-inline: .35rem;
+  font-size: .8rem;
+  font-weight: 550;
+  cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) {
+  .artControl:hover { text-decoration: underline; text-underline-offset: .25em; }
+}
 :global(body):has(.reader) :global(.theme-toggle) {
   top: calc((clamp(3.5rem, 7.5svh, 5rem) - 44px) / 2);
   right: clamp(1.25rem, 4.7vw, 6rem);

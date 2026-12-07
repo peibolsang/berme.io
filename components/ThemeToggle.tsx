@@ -8,6 +8,7 @@ const STORAGE_KEY = "theme";
 
 const applyTheme = (theme: "light" | "dark") => {
   const root = document.documentElement;
+  root.dataset.theme = theme;
   if (theme === "dark") {
     root.classList.add("dark");
   } else {

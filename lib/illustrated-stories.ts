@@ -1,6 +1,7 @@
 import { originalArticle, plates } from "../app/experiments/after-the-engineer-leaves/essay";
 import doorway from "../app/stories/after-the-engineer-leaves/cover.webp";
 import { scenes } from "../app/stories/the-weight-of-a-line/scenes";
+import { coverScene as solarCover, solarDisc } from "../app/stories/a-spot-on-the-sun/scenes";
 
 const cover = plates[0];
 export const afterTheEngineerLeaves = {
@@ -21,4 +22,13 @@ export const theWeightOfALine = {
   originalArticle: "/2026/09/10/the-discipline-behind-good-agents",
 };
 
-export const illustratedStories = [theWeightOfALine, afterTheEngineerLeaves];
+export const aSpotOnTheSun = {
+  href: "/stories/a-spot-on-the-sun",
+  title: solarCover.text,
+  subtitle: solarCover.body,
+  cover: solarDisc.image,
+  coverAlt: solarDisc.alt,
+  originalArticle: "/2026/08/07/own-the-deterministic-core",
+};
+
+export const illustratedStories = [aSpotOnTheSun, theWeightOfALine, afterTheEngineerLeaves];

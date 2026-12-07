@@ -46,6 +46,9 @@ const playfairDisplay = Playfair_Display({
 const formatLabels = (labels: string[]) =>
   labels.filter((label) => label.toLowerCase() !== "published");
 
+const metadataLinkClassName =
+  "text-zinc-600 underline underline-offset-4 hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-zinc-400 dark:hover:text-white";
+
 export const generateMetadata = async ({
   params,
 }: PageProps): Promise<Metadata> => {
@@ -231,23 +234,30 @@ export default async function PostPage({ params }: PageProps) {
           >
             {post.title}
           </h1>
-          <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-zinc-500 dark:text-zinc-400">
-            <span>{post.author?.name ?? post.author?.login ?? "Author"}</span>
-            <span aria-hidden="true">·</span>
-            <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
-            {comments.length > 0 && (
-              <>
+          <ul className="mt-4 flex flex-wrap items-center gap-x-[0.25em] gap-y-1 text-xs text-zinc-500 sm:gap-x-2 dark:text-zinc-400">
+            <li>{post.author?.name ?? post.author?.login ?? "Author"}</li>
+            <li className="flex items-center gap-x-[inherit]">
+              <span aria-hidden="true">·</span>
+              <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+            </li>
+            {companion && (
+              <li className="flex items-center gap-x-[inherit]">
                 <span aria-hidden="true">·</span>
-                <a
-                  href="#followups"
-                  className="text-zinc-600 underline underline-offset-4 hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-zinc-400 dark:hover:text-white"
-                >
+                <Link href={companion.href} className={metadataLinkClassName}>
+                  See the illustrated story
+                </Link>
+              </li>
+            )}
+            {comments.length > 0 && (
+              <li className="flex items-center gap-x-[inherit]">
+                <span aria-hidden="true">·</span>
+                <a href="#followups" className={metadataLinkClassName}>
                   {comments.length} {comments.length === 1 ? "followup" : "followups"}{" "}
                   <span aria-hidden="true">↓</span>
                 </a>
-              </>
+              </li>
             )}
-          </div>
+          </ul>
           {formatLabels(post.labels).length > 0 && (
             <div className="mt-4 flex flex-wrap gap-2">
               {formatLabels(post.labels).map((label) => (
@@ -259,11 +269,6 @@ export default async function PostPage({ params }: PageProps) {
                 </span>
               ))}
             </div>
-          )}
-          {companion && (
-            <Link href={companion.href} className="mt-5 inline-block text-sm underline underline-offset-4">
-              Illustrated story · {companion.title}
-            </Link>
           )}
         </div>
       </section>

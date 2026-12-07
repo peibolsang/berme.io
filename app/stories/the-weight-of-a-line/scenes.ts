@@ -80,4 +80,4 @@ export const scenes = [
     body: "He updates the map, marking the crossing “Low water only.” What would the map tell a stranger standing where your daughter turned back?",
     alt: "An adult and a child study a map together at a bend in the river. Evening light catches the tops of the stones.",
   },
-];
+] as const;

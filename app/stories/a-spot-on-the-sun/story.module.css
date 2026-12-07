@@ -1,0 +1,163 @@
+.book {
+  --cream: #f0f3e9;
+  --charcoal: #152b36;
+}
+.book [data-print] {
+  --left: 5.6%;
+  /* Keep the type inside the unprinted margin when a tablet crops the wide plate. */
+  --measure: min(31%, calc(38.4vw - 10.5svh - .75rem));
+  --focal: 44% 50%;
+  --letterpress: var(--charcoal);
+}
+.book :is([data-print="projection"], [data-print="nights"], [data-print="return"], [data-print="distance"]) {
+  --letterpress: var(--cream);
+}
+.book [data-print="distance"] { --measure: min(36%, calc(40vw - 5svh - .75rem)); }
+.book header {
+  gap: .65rem;
+  padding-inline-end: calc(var(--gutter) + 44px + .35rem);
+  background: linear-gradient(to bottom, rgb(13 31 44 / .86), rgb(13 31 44 / .58) 52%, transparent);
+}
+.book header :is(a, button) { white-space: nowrap; }
+.book footer {
+  background: linear-gradient(to top, rgb(13 31 44 / .86), rgb(13 31 44 / .58) 52%, transparent);
+}
+
+.book footer nav { align-items: center; }
+.book footer nav::before, .book footer nav::after { display: none; }
+.book footer nav a { justify-items: center; }
+.book footer nav a::after {
+  content: "";
+  width: 1px;
+  height: .6rem;
+  background: var(--cream);
+}
+.book footer nav a[aria-current="step"]::after {
+  width: .56rem;
+  height: .56rem;
+  border: 1px solid var(--cream);
+  border-radius: 50%;
+  background: var(--cream);
+  box-shadow: inset 0 0 0 2px var(--charcoal);
+}
+
+.book [data-dateline] {
+  display: block;
+  margin-bottom: clamp(.85rem, 2svh, 1.4rem);
+  font-family: var(--font-essay-display), Georgia, serif;
+  font-size: clamp(.85rem, 1vw, 1.02rem);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: .025em;
+}
+.book [data-copy] h1 {
+  max-width: 8ch;
+  font-size: clamp(3.4rem, min(7.5vw, 11svh), 8rem);
+  line-height: .96;
+  letter-spacing: -.055em;
+}
+.book [data-copy] h2 {
+  max-width: 27ch;
+  font-size: clamp(1.3rem, min(2.4vw, 4.7svh), 3.15rem);
+  font-weight: 520;
+  line-height: 1.18;
+  letter-spacing: -.023em;
+  text-wrap: pretty;
+}
+.book [data-copy] p {
+  max-width: 34ch;
+  margin-top: 1.1rem;
+  font-weight: 450;
+  font-size: clamp(1.02rem, 1.32vw, 1.42rem);
+  line-height: 1.49;
+}
+.book [data-kind="cover"] p {
+  max-width: 32ch;
+  font-size: clamp(1.1rem, 1.52vw, 1.65rem);
+}
+.book [data-kind="cover"] [data-copy] div {
+  font-family: var(--font-geist-sans), sans-serif;
+  font-size: .79rem;
+  font-weight: 500;
+}
+.book [data-copy] a { background: var(--cream); color: var(--charcoal); }
+.book[data-film="true"] [data-copy] {
+  /* Hold the next caption until its material has landed on the page. */
+  opacity: clamp(0, calc(var(--reading-opacity, 1) * 2.8 - 1.8), 1);
+}
+
+.impression {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focal);
+  pointer-events: none;
+  opacity: 0;
+}
+.impression[data-presented="true"] { opacity: var(--hold-opacity, 0); }
+:global([data-theme="dark"]) .impression { filter: brightness(.87) saturate(.92); }
+@media (prefers-reduced-motion: reduce) {
+  .impression { display: none; }
+}
+
+@media (min-aspect-ratio: 1.001/1) {
+  .book [data-kind="cover"] [data-copy] { container-type: inline-size; }
+  .book [data-copy] h1 { font-size: clamp(2.35rem, min(23cqw, 11svh), 8rem); }
+}
+@media (max-aspect-ratio: 1/1) {
+  .book [data-print][id] {
+    --v-align: flex-start;
+    --headroom: max(calc(var(--mast) + 1.15rem), 12.5svh);
+    --footroom: var(--foot);
+    --left: var(--gutter);
+    --measure: calc(100% - var(--gutter) * 2);
+    --letterpress: var(--charcoal);
+    --focal: 50% 77%;
+  }
+  .book [data-kind="cover"][id] { --headroom: max(calc(var(--mast) + .5rem), 10svh); }
+  .book :is([data-print="projection"], [data-print="nights"], [data-print="return"], [data-print="distance"])[id] { --letterpress: var(--cream); }
+  .book [data-dateline] { margin-bottom: .8rem; }
+  .book [data-copy] h1 { max-width: 9ch; font-size: clamp(3rem, min(14.5vw, 8.7svh), 6.8rem); }
+  .book [data-copy] h2 { max-width: 34ch; font-size: clamp(1.35rem, min(6.4vw, 3.8svh), 2.2rem); }
+  .book [data-copy] p { max-width: 35ch; margin-top: .75rem; font-size: clamp(1rem, 2.45vw, 1.35rem); }
+  .book [data-kind="cover"] p { font-size: clamp(1.08rem, 3.8vw, 1.42rem); }
+  .book [data-copy] a { margin-top: 1rem; }
+}
+@media (min-aspect-ratio: 3/4) and (max-aspect-ratio: 1/1) {
+  .book [data-copy] h1 { max-width: none; font-size: clamp(2.6rem, 8vw, 4.5rem); }
+  .book [data-kind="cover"] p { max-width: 55ch; font-size: clamp(1.05rem, 2.4vw, 1.24rem); }
+  .book [data-kind="cover"] [data-copy] div { margin-top: .8rem; }
+}
+@media (max-width: 365px) {
+  .book header > a { min-width: 44px; }
+  .book header > a > span { display: none; }
+  .book footer > a { min-width: 44px; justify-content: center; }
+  .book footer > a > span { display: none; }
+  .book [data-copy] a { padding-inline: .8rem; gap: .45rem; font-size: .85rem; }
+}
+@media (max-aspect-ratio: 1/1) and (max-height: 730px) {
+  .book [data-print][id] { --headroom: calc(var(--mast) + .5rem); }
+  .book [data-dateline] { margin-bottom: .4rem; }
+  .book [data-copy] h1 { max-width: none; font-size: clamp(1.95rem, 8.6vw, 2.8rem); }
+  .book [data-copy] h2 { font-size: clamp(1.25rem, 5.8vw, 1.55rem); }
+  .book [data-kind="cover"] p { margin-top: .55rem; line-height: 1.37; font-size: clamp(1rem, 3.9vw, 1.12rem); }
+  .book [data-print="distance"] h2 { font-size: clamp(1.16rem, 5.5vw, 1.45rem); }
+  .book [data-kind="cover"] [data-copy] div { margin-top: .55rem; }
+  .book [data-copy] a { margin-top: .65rem; }
+  /* Keep the same framing on the poster, the held film and the scroll transition. */
+  .book :is(picture img, canvas), .book .impression {
+    transform: scale(1.045);
+    transform-origin: 50% 0;
+  }
+}
+@media (min-aspect-ratio: 1.001/1) and (max-height: 540px) {
+  .book [data-print][id] { --left: 4.5%; --headroom: var(--mast); --footroom: var(--foot); --measure: 30%; }
+  .book [data-dateline] { margin-bottom: .45rem; }
+  .book [data-copy] h1 { font-size: clamp(2.6rem, 11svh, 3.5rem); }
+  .book [data-copy] h2 { font-size: clamp(1.13rem, 2.4vw, 1.4rem); }
+  .book [data-copy] p { margin-top: .5rem; font-size: 1rem; line-height: 1.35; }
+  .book [data-copy] a { margin-top: .5rem; }
+}

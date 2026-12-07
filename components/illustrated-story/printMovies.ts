@@ -3,6 +3,7 @@
 export function mountPrintMovies(sections: readonly HTMLElement[], wake: () => void) {
   const movies = sections.map((section) => section.querySelector<HTMLVideoElement>("video[data-print-film]"));
   if (!movies.some(Boolean)) return;
+  const portrait = matchMedia("(max-aspect-ratio: 1/1)");
 
   let current: HTMLVideoElement | null = null;
   let running = false;
@@ -31,10 +32,11 @@ export function mountPrintMovies(sections: readonly HTMLElement[], wake: () => v
     present(index: number, strength: number, animate: boolean) {
       const movie = movies[index];
       if (!movie) return false;
-      if (current !== movie) {
+      const src = (portrait.matches && movie.dataset.portraitFilm) || movie.dataset.printFilm;
+      if (current !== movie || movie.getAttribute("src") !== src) {
         stop();
         current = movie;
-        if (!movie.hasAttribute("src") && movie.dataset.printFilm) movie.src = movie.dataset.printFilm;
+        if (src && movie.getAttribute("src") !== src) movie.src = src;
         movie.currentTime = 0;
         // Keep the adjacent films available for a backward scroll.
         movies.forEach((previous, i) => {

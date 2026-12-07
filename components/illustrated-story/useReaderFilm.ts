@@ -8,11 +8,15 @@ export type FilmShot = { index: number; portrait: boolean };
 type Viewport = { w: number; h: number };
 export type StoryFilm<Shot extends FilmShot> = {
   connections: readonly string[];
+  /** All movement in a held illustration comes from its native video. */
+  nativeHolds?: boolean;
+  /** Duration of an adjacent scene link's scroll through the match. */
+  turnMs?: number;
   loadShot: (index: number, portrait: boolean) => Promise<Shot>;
   createProjection: (canvas: HTMLCanvasElement) => {
     maxSize: ArrayLike<number>;
     paint(view: Viewport, a: Shot, b: Shot, join: number, clock: number, ending: number, gesture: number): void;
-    forget(shot: Shot): void;
+    forget?(shot: Shot): void;
     dispose(): void;
   } | null;
 };
@@ -22,6 +26,16 @@ type Reader = RefObject<HTMLElement | null>;
 type Captions = readonly { text: string; body?: string }[];
 const transitionStart = 0.28;
 const transitionMs = 3200;
+const scrollStops = [0, transitionStart, .93, 1];
+const turnStops = [0, .07, .94, 1];
+
+// A reader who taps Continue has already read the hold. Spend the time on
+// the moving print, in either direction, without jumping over any scroll positions.
+function mapStops(position: number, from: number[], to: number[]) {
+  const scene = Math.floor(position), local = position - scene;
+  const i = local < from[1] ? 0 : local < from[2] ? 1 : 2;
+  return scene + to[i] + (to[i + 1] - to[i]) * (local - from[i]) / (from[i + 1] - from[i]);
+}
 
 export function useReaderFilm<Shot extends FilmShot>(
   reader: Reader,
@@ -33,20 +47,27 @@ export function useReaderFilm<Shot extends FilmShot>(
   source: StoryFilm<Shot>,
 ) {
   const [playing, setPlaying] = useState(false);
+  const [artPaused, setArtPaused] = useState(false);
+  const pauseArt = useRef(false);
   const transport = useRef<ReturnType<typeof mountFilm> | null>(null);
 
   useEffect(() => {
     const root = reader.current,
       screen = canvas.current;
     if (!root || !screen) return;
-    const film = mountFilm(root, screen, pinned, reducedMotion, select, setPlaying, plates, source);
+    const film = mountFilm(root, screen, pinned, reducedMotion, select, setPlaying, plates, source, pauseArt);
     transport.current = film;
     return () => {
       transport.current = null;
       film.dispose();
     };
   }, [reader, canvas, pinned, reducedMotion, select, plates, source]);
-  return { playing, togglePlayback: () => transport.current?.toggle() };
+  function toggleArt() {
+    pauseArt.current = !pauseArt.current;
+    setArtPaused(pauseArt.current);
+    transport.current?.wake();
+  }
+  return { playing, togglePlayback: () => transport.current?.toggle(), artPaused, toggleArt };
 }
 
 function mountFilm<Shot extends FilmShot>(
@@ -57,7 +78,8 @@ function mountFilm<Shot extends FilmShot>(
   select: (index: number) => void,
   playbackChanged: (playing: boolean) => void,
   plates: Captions,
-  { loadShot, createProjection, connections }: StoryFilm<Shot>,
+  { loadShot, createProjection, connections, nativeHolds, turnMs }: StoryFilm<Shot>,
+  pauseArt: RefObject<boolean>,
 ) {
   const lastScene = plates.length - 1;
   const readingMs = plates.map(({ text, body }) =>
@@ -84,6 +106,7 @@ function mountFilm<Shot extends FilmShot>(
     destroyed = false,
     ready = false;
   let playing = false;
+  let turn: { start: number; end: number; elapsed: number; duration: number } | null = null;
   let frozen = false;
   // Keep fractional travel independently of the browser's rounded scroll pixels.
   let playhead = 0;
@@ -150,14 +173,14 @@ function mountFilm<Shot extends FilmShot>(
   function track() {
     let i = 0;
     const y = scrollY;
-    if (playing && Math.abs(y - writtenY) <= 1) return;
+    if ((playing || turn) && Math.abs(y - writtenY) <= 1) return;
     // A scroll event for the last painted frame can arrive after Pause.
     // Keep its exact progress instead of reading back rounded screen pixels.
     if (frozen && y === writtenY) {
       wake();
       return;
     }
-    if (playing) interrupt();
+    if (playing || turn) interrupt();
     if (y !== writtenY) writtenY = NaN;
     while (i + 1 < offsets.length && y >= offsets[i + 1] - 0.5) i++;
     const span = (offsets[i + 1] ?? offsets[i] + h) - offsets[i];
@@ -180,6 +203,7 @@ function mountFilm<Shot extends FilmShot>(
     wake();
   }
   function interrupt() {
+    turn = null;
     halt(false);
   }
   function toggle() {
@@ -191,6 +215,7 @@ function mountFilm<Shot extends FilmShot>(
     }
     if (!pinned) return;
     if (playing) return halt(true);
+    if (turn) { playhead = target; turn = null; }
     movies?.retryPlayback();
     track();
     if (target >= lastScene - 0.001) {
@@ -236,12 +261,29 @@ function mountFilm<Shot extends FilmShot>(
     // time at every frame rate. Visibility and pause reset the time origin.
     const dt = previous ? now - previous : 0;
     previous = now;
+    if (turn) {
+      const { start, end, duration } = turn;
+      fetchShot(end);
+      const destination = key(end);
+      if (failed.has(destination) || lost || unavailable) {
+        playhead = end;
+        seek(playhead);
+        turn = null;
+      } else if (loaded.has(destination)) {
+        turn.elapsed += Math.min(dt, 120);
+        const fraction = Math.min(1, turn.elapsed / duration);
+        playhead = fraction === 1 ? end : mapStops(start + (end - start) * fraction, turnStops, scrollStops);
+        seek(playhead);
+        if (fraction === 1) turn = null;
+        else wake();
+      }
+    }
     if (playing) {
       advance(dt);
       if (playing) wake();
     }
     const showPoster = !pinned || reducedMotion || unavailable || lost;
-    if (!Number.isFinite(position) || playing || showPoster || Math.abs(target - position) > 1.7) position = target;
+    if (!Number.isFinite(position) || playing || turn || showPoster || Math.abs(target - position) > 1.7) position = target;
     else position += (target - position) * (1 - Math.exp(-dt / 65));
     if (Math.abs(target - position) < 0.00015) position = target;
     const i = Math.floor(position),
@@ -258,7 +300,8 @@ function mountFilm<Shot extends FilmShot>(
     // Let a held shot keep moving through the time given to reading its words.
     // Register the original paper briefly on either side of the ink morph.
     const hold = join === 0 ? 1 - between(local, 0.25, transitionStart) : between(local, 0.93, 0.975);
-    const presented = !reducedMotion && movies?.present(selected, showPoster ? 1 : hold, !frozen);
+    const animateArt = nativeHolds && pinned ? !pauseArt.current : !frozen;
+    const presented = !reducedMotion && movies?.present(selected, showPoster ? 1 : hold, animateArt);
     if (showPoster) {
       filmReady(false);
       displayed = position;
@@ -312,15 +355,15 @@ function mountFilm<Shot extends FilmShot>(
       if (screen.dataset.connection !== connection) screen.dataset.connection = connection;
       for (const [id, shot] of loaded) {
         if (shot.portrait !== media.matches || Math.abs(shot.index - position) > 3) {
-          projection.forget(shot);
+          projection.forget?.(shot);
           loaded.delete(id);
         }
       }
     }
     displayed = position;
     filmReady(true);
-    if (position !== target || (!frozen && !(presented && hold === 1))) wake();
-    else if (!playing) previous = 0;
+    if (position !== target || (!nativeHolds && animateArt && !(presented && hold === 1))) wake();
+    else if (!playing && !turn) previous = 0;
   }
   function contextLost(event: Event) {
     event.preventDefault();
@@ -354,7 +397,28 @@ function mountFilm<Shot extends FilmShot>(
     if ([" ", "ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown", "Escape"].includes(event.key)) interrupt();
   }
   function onLink(event: MouseEvent) {
-    if (event.target instanceof Element && event.target.closest("a")) interrupt();
+    const link = event.target instanceof Element ? event.target.closest("a") : null;
+    if (!link) return;
+    interrupt();
+    if (!turnMs || !pinned || reducedMotion || lost || unavailable || event.defaultPrevented ||
+      event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const href = link.getAttribute("href");
+    const end = sections.findIndex(section => href === "#" + section.id);
+    const distance = Math.abs(end - position);
+    if (end < 0 || !Number.isFinite(distance) || distance > 1.01 || distance < .001) return;
+    event.preventDefault();
+    sections[end].focus({ preventScroll: true });
+    if (href !== location.hash) {
+      if (link.closest("nav")) history.pushState(null, "", href);
+      else history.replaceState(null, "", href);
+    }
+    const start = mapStops(position, scrollStops, turnStops);
+    playhead = position;
+    fetchShot(end);
+    turn = { start, end, duration: Math.max(100, Math.abs(end - start) * turnMs), elapsed: 0 };
+    frozen = false;
+    previous = 0;
+    wake();
   }
   measurement();
   const dimensions = new ResizeObserver(measurement);
@@ -367,12 +431,13 @@ function mountFilm<Shot extends FilmShot>(
   window.addEventListener("wheel", interrupt, { passive: true });
   window.addEventListener("touchmove", interrupt, { passive: true });
   window.addEventListener("keydown", onKey);
-  root.addEventListener("click", onLink);
+  root.addEventListener("click", onLink, Boolean(turnMs));
   window.addEventListener("pagehide", interrupt);
   window.addEventListener("online", retry);
   document.addEventListener("visibilitychange", visibility);
   return {
     toggle,
+    wake,
     dispose() {
       destroyed = true;
       interrupt();
@@ -391,7 +456,7 @@ function mountFilm<Shot extends FilmShot>(
       window.removeEventListener("wheel", interrupt);
       window.removeEventListener("touchmove", interrupt);
       window.removeEventListener("keydown", onKey);
-      root.removeEventListener("click", onLink);
+      root.removeEventListener("click", onLink, Boolean(turnMs));
       window.removeEventListener("pagehide", interrupt);
       window.removeEventListener("online", retry);
       media.removeEventListener("change", measurement);

@@ -1,5 +1,7 @@
 import { between } from "@/components/illustrated-story/progress";
+import { linkPrintProgram } from "@/components/illustrated-story/printProgram";
 import { scenes } from "./scenes";
+import { portraitFrames } from "./portrait-frames";
 import { cuts, fragment, stamps, vertex } from "./river-ink";
 import register from "./art/ink-register.webp";
 
@@ -22,36 +24,6 @@ const cutsByScene = {
 
 function hasDetail(id: string): id is DetailId {
   return Object.hasOwn(cutsByScene, id);
-}
-
-function linkProgram(gl: WebGLRenderingContext) {
-  const program = gl.createProgram();
-  if (!program) return null;
-  const shaders: WebGLShader[] = [];
-  try {
-    for (const [type, source] of [
-      [gl.VERTEX_SHADER, vertex],
-      [gl.FRAGMENT_SHADER, fragment],
-    ] as const) {
-      const shader = gl.createShader(type);
-      if (!shader) throw Error("Shader unavailable");
-      shaders.push(shader);
-      gl.shaderSource(shader, source);
-      gl.compileShader(shader);
-      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS))
-        throw Error(gl.getShaderInfoLog(shader) ?? "Shader failed");
-      gl.attachShader(program, shader);
-    }
-    gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error("Unable to link river film");
-    return program;
-  } catch (error) {
-    console.warn("River story is using still prints.", error);
-    gl.deleteProgram(program);
-    return null;
-  } finally {
-    shaders.forEach((shader) => gl.deleteShader(shader));
-  }
 }
 
 type RiverShot = {
@@ -95,7 +67,7 @@ function createProjection(canvas: HTMLCanvasElement) {
   });
   if (!context) return null;
   const gl = context;
-  const program = linkProgram(gl);
+  const program = linkPrintProgram(gl, vertex, fragment);
   if (!program) return null;
   gl.useProgram(program);
   const buffer = gl.createBuffer();
@@ -166,7 +138,14 @@ function createProjection(canvas: HTMLCanvasElement) {
       const toFocus = scenes[to.index].focus;
       const x = (fromFocus[0] + (toFocus[0] - fromFocus[0]) * t) / 100;
       const y = (fromFocus[1] + (toFocus[1] - fromFocus[1]) * t) / 100;
-      gl.uniform4f(crop, (1 - w) * x, (1 - h) * y, w, h);
+      if (a.portrait) {
+        const start = portraitFrames[scenes[from.index].id];
+        const end = portraitFrames[scenes[to.index].id];
+        const at = (i: number) => start[i] + (end[i] - start[i]) * t;
+        gl.uniform4f(crop, at(0) / 768, at(1) / 512, at(2) / 768, at(3) / 512);
+      } else {
+        gl.uniform4f(crop, (1 - w) * x, (1 - h) * y, w, h);
+      }
       gl.uniform1f(scene, a.index);
       gl.uniform1f(time, clock);
       gl.uniform1f(turn, crossing ? t : 0);
