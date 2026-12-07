@@ -21,13 +21,16 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const description =
+  "Writing and videos by Pablo Bermejo on technological change in software and what it means for the people doing the work.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: "Pablo Bermejo",
     template: "%s | Pablo Bermejo",
   },
-  description: "Notes and essays.",
+  description,
   applicationName: "Pablo Bermejo",
   authors: [{ name: "Pablo Bermejo", url: siteUrl }],
   creator: "Pablo Bermejo",
@@ -53,7 +56,7 @@ export const metadata: Metadata = {
     type: "website",
     url: "/",
     title: "Pablo Bermejo",
-    description: "Notes and essays.",
+    description,
     siteName: "Pablo Bermejo",
     images: [
       {
@@ -67,7 +70,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Pablo Bermejo",
-    description: "Notes and essays.",
+    description,
     images: ["/og-image.png"],
   },
   icons: {

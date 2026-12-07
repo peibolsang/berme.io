@@ -1,0 +1,306 @@
+.reader {
+  --gutter: clamp(1.25rem, 4.7vw, 6rem);
+  --mast: clamp(3.5rem, 7.5svh, 5rem);
+  --foot: clamp(3.5rem, 7.5svh, 5rem);
+  --cream: #fff7e6;
+  --charcoal: #241e19;
+  color: var(--cream);
+  background: var(--berme-color-canvas);
+}
+
+.sheet {
+  --left: 5.6%;
+  --measure: 36%;
+  --v-align: center;
+  --headroom: var(--mast);
+  --footroom: var(--foot);
+  --letterpress: var(--charcoal);
+  position: relative;
+  min-height: 100svh;
+  outline: 0;
+}
+.frame {
+  position: relative;
+  display: grid;
+  isolation: isolate;
+  overflow: clip;
+  min-height: 100svh;
+}
+.artwork, .artwork picture, .artwork img, .frame::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.artwork { z-index: -2; background: var(--berme-color-canvas); }
+.artwork img { display: block; object-fit: cover; object-position: var(--focal, 50% 50%); }
+.frame::after {
+  content: "";
+  z-index: -1;
+  background: var(--wash, transparent);
+}
+:global(.dark) :is(.artwork, .film) { filter: brightness(.87) saturate(.92); }
+
+.composition {
+  display: flex;
+  flex-direction: column;
+  justify-content: var(--v-align);
+  min-height: 100svh;
+  margin-left: var(--left);
+  width: var(--measure);
+  padding-block: var(--headroom) var(--footroom);
+  color: var(--letterpress);
+}
+.copy { min-width: 0; }
+.reader :is(.title, .heading, .quote, .body, .byline) {
+  font-family: var(--font-essay-display), Georgia, serif;
+  font-weight: 600;
+}
+.title, .heading, .quote { margin: 0; text-wrap: balance; }
+.reader .title {
+  font-size: clamp(3.4rem, min(6.75vw, 11svh), 8rem);
+  line-height: .99;
+  letter-spacing: -.061em;
+}
+.reader .heading, .reader .quote {
+  font-size: clamp(2.2rem, min(4.05vw, 7.2svh), 5.5rem);
+  letter-spacing: -.025em;
+  line-height: 1.1;
+}
+.quote q { quotes: "“" "”"; }
+.reader .body {
+  max-width: 35ch;
+  margin: clamp(.85rem, 1.5vw, 1.5rem) 0 0;
+  font-size: clamp(1rem, 1.36vw, 1.4rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.sheet[data-kind="cover"] .body { max-width: 29ch; }
+.byline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .85rem;
+  margin-top: clamp(1.2rem, 3svh, 2.5rem);
+  font-size: .83rem;
+}
+
+.sheet[data-print="threshold"] { --measure: 34%; --focal: 65% 50%; }
+.sheet[data-print="beside"] { --left: 74%; --measure: 23%; --focal: 50% 50%; --footroom: 16svh; }
+.sheet[data-print="pattern"] { --left: 19%; --measure: 33%; --footroom: 12svh; }
+.sheet:is([data-print="effort"], [data-print="choice"]) {
+  --left: 61.5%; --measure: 33.5%; --footroom: 37svh; --desk-focus: 15%;
+}
+
+.sheet[data-print="waiting"] {
+  --left: 5%; --measure: 46%; --v-align: flex-end; --footroom: calc(var(--foot) + 2.4svh); --letterpress: var(--cream);
+  --wash: linear-gradient(22deg, rgb(46 20 12 / .65), transparent 52%);
+}
+.sheet[data-print="satchel"] { --focal: 91% 50%; --left: 4.6%; --measure: 34%; --footroom: 28svh; }
+.sheet[data-print="carry-on"] { --focal: 72% 50%; --left: 6%; --measure: 32%; --letterpress: var(--cream); }
+
+.fullEssay {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  min-height: 44px;
+  margin-top: clamp(1.25rem, 3svh, 2rem);
+  padding: .65rem 1.15rem;
+  border-radius: var(--berme-chip-radius, 9999px);
+  color: var(--charcoal);
+  background: var(--cream);
+  font-size: .94rem;
+  font-weight: 600;
+}
+.reader[data-pinned="true"] .sheet[data-current="false"] .fullEssay { visibility: hidden; }
+
+.reader[data-pinned="true"] .frame {
+  position: fixed;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.reader[data-pinned="true"] .sheet[data-current="true"] .frame {
+  z-index: 1;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.film {
+  display: block;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  visibility: hidden;
+}
+.reader[data-film="true"] .film { visibility: visible; }
+.reader[data-film="true"] .artwork {
+  /* The poster descriptions stay in the document for assistive technology. */
+  opacity: 0;
+}
+.reader[data-film="true"] .sheet[data-current] .frame {
+  z-index: 1;
+  opacity: var(--reading-opacity, 0);
+  pointer-events: none;
+}
+.reader[data-film="true"] .sheet[data-current="true"] .copy { pointer-events: auto; }
+.reader[data-pinned="true"] .sheet:not(:last-of-type) { min-height: 122svh; }
+
+.masthead, .footer {
+  position: fixed;
+  z-index: 4;
+  inset-inline: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--gutter);
+  color: var(--cream);
+  pointer-events: none;
+}
+.masthead a, .masthead button, .footer a { pointer-events: auto; }
+.masthead {
+  top: 0;
+  height: calc(var(--mast) + 1.25rem);
+  padding-right: calc(var(--gutter) + 2.5rem);
+  padding-bottom: 1.25rem;
+  background: linear-gradient(to bottom, rgb(30 24 20 / .79), rgb(30 24 20 / .52) 54%, transparent);
+}
+.footer {
+  bottom: 0;
+  height: calc(var(--foot) + .85rem);
+  padding-top: .85rem;
+  background: linear-gradient(to top, rgb(30 24 20 / .79), rgb(30 24 20 / .54) 52%, transparent);
+}
+.wordmark, .tools, .source, .advance, .pagination, .marks {
+  display: flex;
+  align-items: center;
+}
+.wordmark { gap: .5rem; min-height: 44px; font-size: 1.13rem; font-weight: 600; letter-spacing: -.045em; }
+.wordmark img { width: 1.7rem; height: 1.7rem; object-fit: contain; }
+.tools { gap: .9rem; }
+.source, .advance { gap: .45rem; min-height: 44px; font-size: .83rem; font-weight: 550; }
+.source svg, .advance svg { width: 1rem; height: 1rem; }
+.motionControl {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+.reader[data-pinned="false"] .motionControl { visibility: hidden; }
+.motionControl svg { width: 1.1rem; height: 1.1rem; }
+:global(body):has(.reader) :global(.theme-toggle) {
+  top: calc((clamp(3.5rem, 7.5svh, 5rem) - 44px) / 2);
+  right: clamp(1.25rem, 4.7vw, 6rem);
+  width: 44px;
+  height: 44px;
+  color: #fff7e6;
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+}
+.pagination { gap: 1rem; }
+.count { font: .76rem var(--font-geist-mono), monospace; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.marks { position: relative; }
+.marks::before, .marks::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: 2px;
+  pointer-events: none;
+  background: rgb(255 247 230 / .35);
+}
+.marks::after { background: var(--cream); transform-origin: left; transform: scaleX(var(--progress, 0)); }
+.marks a { position: relative; display: grid; width: clamp(1.5rem, 2.35vw, 2.75rem); height: 44px; align-items: center; }
+.reader :is(a, button):focus-visible { outline: 2px solid #fcd34d; outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .source:hover, .advance:hover, .fullEssay:hover { text-decoration: underline; text-underline-offset: .25em; }
+  .marks a:hover::after, .marks a:focus-visible::after { content: ""; height: 4px; background: var(--cream); }
+}
+
+@media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 4/3) {
+  .sheet[data-print="threshold"] { --focal: 82% 50%; --measure: 41%; }
+  .sheet[data-print="beside"] { --focal: 56% 50%; --left: 76%; --measure: 21%; }
+  .sheet[data-print="satchel"] { --measure: 36%; }
+  .sheet[data-print="carry-on"] { --measure: 31%; }
+}
+
+@media (min-aspect-ratio: 1.001/1) and (max-aspect-ratio: 1.55/1) {
+  .sheet:is([data-print="effort"], [data-print="choice"]) { --left: 66%; --measure: 31%; --desk-focus: 36%; --v-align: flex-start; --headroom: calc(var(--mast) + 4svh); }
+}
+
+@media (min-aspect-ratio: 1.001/1) {
+  .sheet:is([data-print="effort"], [data-print="choice"]) .artwork { container-type: size; }
+  .sheet:is([data-print="effort"], [data-print="choice"]) .artwork picture {
+    display: block;
+    inset: 50% auto auto var(--desk-focus);
+    width: max(100cqw, calc(100cqh * 16 / 9));
+    height: auto;
+    aspect-ratio: 16 / 9;
+    transform: translate(calc(-1 * var(--desk-focus)), -50%);
+  }
+  .sheet:is([data-print="effort"], [data-print="choice"]) .artwork picture::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--desk-inset);
+    background: url("/illustrations/after-the-engineer-leaves/ink/studio-margin.webp") center / 100% 100%;
+  }
+  .sheet:is([data-print="effort"], [data-print="choice"]) .artwork img {
+    transform: translateX(var(--desk-inset));
+    object-fit: fill;
+  }
+  .sheet[data-print="beside"] .heading { font-size: clamp(1.7rem, min(3.35vw, 6.2svh), 4.7rem); }
+}
+
+/* The vertical editions have their own physical surfaces for type. */
+@media (max-aspect-ratio: 1/1) {
+  .reader { --gutter: clamp(1.15rem, 5.8vw, 3.5rem); }
+  .sheet[data-print] {
+    --left: var(--gutter); --measure: calc(100% - var(--gutter) * 2);
+    --focal: 50% 50%; --v-align: flex-end;
+    --headroom: var(--mast); --footroom: calc(var(--foot) + 2.4svh);
+    --letterpress: var(--cream); --wash: none;
+  }
+  .sheet:is([data-print="threshold"], [data-print="effort"], [data-print="choice"], [data-print="satchel"]) {
+    --v-align: flex-start; --headroom: calc(var(--mast) + 3.8svh); --letterpress: var(--charcoal);
+  }
+  .sheet:is([data-print="effort"], [data-print="choice"]) { --focal: 35% 50%; }
+  .sheet[data-print="effort"] { --left: 10%; --measure: 84%; }
+  .sheet[data-print="pattern"] {
+    --v-align: center; --left: 12%; --measure: 76%; --letterpress: var(--charcoal); --footroom: 15svh;
+  }
+  .sheet[data-print="carry-on"] { --focal: 72% 50%; }
+  .sheet[data-print="satchel"] { --focal: 32% 50%; --left: 20%; --measure: 74%; --headroom: 16svh; --footroom: 14svh; }
+  .reader .title { max-width: 12ch; font-size: clamp(3rem, min(13.5vw, 8.5svh), 6.8rem); }
+  .reader .heading, .reader .quote { font-size: clamp(2.15rem, min(9.2vw, 5.5svh), 4.6rem); }
+  .reader .body { font-size: clamp(1rem, 2.8vw, 1.4rem); line-height: 1.43; margin-top: .85rem; }
+  .byline { margin-top: 1.15rem; }
+  .sheet[data-print="waiting"], .sheet[data-print="carry-on"], .sheet[data-print="beside"] {
+    --wash: linear-gradient(to top, rgb(24 20 17 / .46), transparent 56%);
+  }
+}
+/* Keep the hand that carries the action inside a short portrait crop. */
+@media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 1/1) {
+  .sheet[data-print="threshold"] { --focal: 50% 83%; }
+  .sheet[data-print="pattern"] { --focal: 50% 24%; }
+  .sheet[data-print="beside"] { --focal: 50% 12%; }
+  .sheet:is([data-print="effort"], [data-print="choice"]) { --focal: 35% 80%; --left: 15%; --measure: 77%; }
+  .sheet[data-print="effort"] { --left: 20%; --measure: 73%; }
+  .sheet[data-print="waiting"] { --focal: 50% 21%; }
+  .sheet[data-print="satchel"] { --focal: 32% 72%; }
+  .sheet[data-print="carry-on"] { --focal: 72% 28%; }
+}
+@media (max-width: 660px) {
+  .tools { gap: .25rem; }
+  .wordmark { font-size: 1rem; }
+  .wordmark img { width: 1.5rem; height: 1.5rem; }
+  .source, .advance { font-size: .77rem; }
+  .footer { justify-content: flex-end; gap: .9rem; }
+  .count { display: none; }
+}
+@media (max-width: 350px) {
+  .footer { gap: .35rem; padding-inline: .8rem; }
+}

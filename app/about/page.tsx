@@ -4,7 +4,7 @@ import { ContentIndexShell } from "../../components/ContentIndexShell";
 import styles from "./page.module.css";
 
 const description =
-  "A letter from Pablo Bermejo on technology, people, and exploring agency as the software industry transitions to AI.";
+  "Pablo Bermejo on taking a humanist view of technological change in software and what it means for how we work together.";
 
 export const metadata: Metadata = {
   title: "About me",
@@ -32,31 +32,34 @@ export default function AboutPage() {
         <p className={styles.greeting}>Hi, I’m Pablo.</p>
 
         <p>
-          I make sense of technological change and explain what it means
-          for people and the way we work. Fifteen years leading platform products
-          in vertical SaaS have shaped how I approach those questions.
+          I’ve spent fifteen years leading platform products in vertical SaaS.
+          That work has made me curious about what happens when new technology
+          meets the people, habits, and constraints of a real team.
         </p>
 
         <p>
-          Curiosity, rigor, and the pursuit of excellence guide my work. I study
-          new technologies from first principles, connect ideas, and test them in
-          practice. Software architecture leads me into organizational design, and
-          AI sends me back to the economics of building products.
+          I study new technologies from first principles, connect ideas, and
+          test them in practice. Software architecture leads me into organizational
+          design, and AI sends me back to the economics of building products.
         </p>
 
         <p>
-          Writing helps me develop my own perspective and explain it in my own words.
-          Here I <Link href="/posts">share what I’m learning</Link> and the
-          questions I’m still working through, looking for ideas that remain
-          useful as the technology changes.
+          That’s what’s drawing me toward a more humanist view of technology.
+          I want better tools to give us more room to exercise judgment, develop
+          taste, and build the trust that lets people do good work together.
         </p>
 
         <p>
-          If you’re facing a technological change and could use a thoughtful
-          partner to work through its implications, write me on{" "}
+          Writing helps me develop my own perspective. Here I{" "}
+          <Link href="/posts">share what I’m learning</Link> as the technology
+          changes.
+        </p>
+
+        <p>
+          If you’re working through a technological change, I’d like to hear
+          from you on{" "}
           <a href="https://x.com/peibolsang">X</a> or{" "}
-          <a href="https://www.linkedin.com/in/pablobermejo/">LinkedIn</a>
-          . I’d like to hear what you’re trying to figure out.
+          <a href="https://www.linkedin.com/in/pablobermejo/">LinkedIn</a>.
         </p>
       </article>
     </ContentIndexShell>

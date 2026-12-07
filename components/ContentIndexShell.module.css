@@ -119,6 +119,23 @@
   right: clamp(2rem, 4vw, 4.5rem);
 }
 
+@media (min-width: 921px) {
+  .page[data-view="about"] {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding-bottom: 0;
+  }
+
+  .page[data-view="about"] .footer {
+    position: static;
+    padding: 1.5rem 0 3rem;
+  }
+
+  .page[data-view="about"] .footer::before {
+    content: none;
+  }
+}
+
 @media (max-width: 920px) {
   .readingPaths {
     top: -2.75rem;

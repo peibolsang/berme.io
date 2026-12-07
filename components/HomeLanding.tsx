@@ -62,10 +62,9 @@ export function HomeLanding({ featuredPosts }: { featuredPosts: FeaturedWriting[
           <p className={styles.kicker}>Product Leader and Builder</p>
           <HomeHeadline />
           <p className={styles.lead}>
-            I make sense of technological change in the software industry by
-            starting from first principles, connecting ideas, and testing them in
-            practice. Here I share what I learn and what it means for teams
-            building impactful products.
+            I make sense of technological change in software. When our tools
+            help us do more, I’m interested in what we choose to build and how
+            we bring taste, judgment, and care to that work.
           </p>
         </div>
         <div className={styles.featureColumn}>
