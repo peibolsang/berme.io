@@ -13,6 +13,16 @@ const drawingWidth = 440, drawingHeight = 320;
 const width = side * 2 + drawingWidth, height = sky + drawingHeight + foreground;
 const paperEdges = new Set(["low-water", "second-reader", "november", "memory"]);
 const clamp = (n: number, max: number) => Math.min(max, Math.max(0, n));
+const foregroundArt = join(process.cwd(), "scripts/illustrated-essay/art/river-foregrounds");
+
+// These painted continuations use the same 440 × 288 lower panel as the
+// border image. Carry the outermost pigment into the narrow side gutters.
+async function loadForeground(id: string) {
+  if (id === "cover" || id === "measure") return;
+  return sharp(join(foregroundArt, id + ".webp"))
+    .extend({ left: side, right: side, top: 0, bottom: 0, extendWith: "copy" })
+    .removeAlpha().raw().toBuffer();
+}
 
 async function generate() {
   await mkdir(output, { recursive: true });
@@ -22,6 +32,7 @@ async function generate() {
 
   for (const [id, [left, top, w, h]] of Object.entries(portraitFrames)) {
     const print = await sharp(join(art, id + ".webp")).resize(768, 512).removeAlpha().raw().toBuffer();
+    const continuation = await loadForeground(id);
     const paint = Buffer.alloc(width * height * 3);
     const distances = new Float32Array(width * height);
     for (let y = 0; y < height; y++) {
@@ -36,8 +47,9 @@ async function generate() {
         // deckled edge, where the underlying page is already visible.
         const bend = v > 1 ? .09 * distance * distance : 0;
         const px = Math.round(left + (u + bend) * w), py = Math.round(top + v * h);
-        const sx = clamp(px, 767), sy = clamp(py, 511);
-        const outsideSheet = (sx !== px || sy !== py) && paperEdges.has(id);
+        const belowPrint = continuation && v >= 1;
+        const sx = clamp(px, 767), sy = clamp(py, belowPrint ? top + h - 1 : 511);
+        const outsideSheet = !belowPrint && paperEdges.has(id) && (sx !== px || sy !== py);
         const src = 3 * (sy * 768 + sx);
         for (let c = 0; c < 3; c++) paint[i * 3 + c] = outsideSheet ? stock[c] : print[src + c];
       }
@@ -54,9 +66,22 @@ async function generate() {
       const fade = t * t * (3 - 2 * t);
       const soften = Math.min(1, distance * 8);
       const fibre = 3 * ((Math.floor(i / width) % 256) * 256 + i % width % 256);
+      const lowerPixel = i - (sky + drawingHeight) * width;
+      const depth = Math.max(0, Math.floor(lowerPixel / width)) / foreground;
+      // Match the pigments at the seam, then release the correction over a
+      // few brush widths. The foreground keeps its own texture from row one.
+      const edgeMatch = Math.max(0, 1 - depth / .055) ** 2;
+      // Dilute the watercolor under the caption while retaining its shapes
+      // and the tooth of the original paper all the way down to the footer.
+      const wash = .63 * Math.min(1, depth / .22);
       for (let c = 0; c < 3; c++) {
         const pigment = paint[i * 3 + c] * (1 - soften) + soft[i * 3 + c] * soften;
-        const color = pigment + (stock[c] - pigment) * fade + (grain[fibre + c] - stock[c]) * soften;
+        let color = pigment + (stock[c] - pigment) * fade + (grain[fibre + c] - stock[c]) * soften;
+        if (continuation && lowerPixel >= 0) {
+          const firstRow = continuation[(i % width) * 3 + c];
+          const joined = continuation[lowerPixel * 3 + c] + (color - firstRow) * edgeMatch;
+          color = joined * (1 - wash) + grain[fibre + c] * wash;
+        }
         result[i * 4 + c] = Math.round(clamp(color, 255));
       }
       result[i * 4 + 3] = 255;
