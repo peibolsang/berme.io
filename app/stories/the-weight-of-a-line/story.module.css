@@ -64,7 +64,6 @@
     --print-height: min(calc(100vw * 8 / 11), 47svh);
     --print-width: calc(var(--print-height) * 11 / 8);
     --print-top: max(var(--mast), calc((100svh - var(--print-height)) * .25));
-    --print-side: max(0px, calc((100vw - var(--print-width)) / 2));
     background: #fae3bc url("./art/paper.webp") repeat center / 192px 192px;
   }
   :global(.dark) .river {
@@ -88,9 +87,13 @@
     position: absolute;
     inset: 0;
     border: solid transparent;
-    border-width: var(--print-top) var(--print-side) calc(100svh - var(--print-top) - var(--print-height));
+    border-width: 0;
     border-image-source: var(--edge-paint);
     border-image-slice: 160 96 288;
+    /* Percentages here follow the painted frame, which can grow taller than
+       100svh when mobile browser controls retract or a caption wraps. */
+    border-image-width: var(--print-top) max(0px, calc((100% - var(--print-width)) / 2))
+      calc(100% - var(--print-top) - var(--print-height));
   }
   :global(.dark) .margins { filter: brightness(.87) saturate(.92); }
   /* The captions disappear between scenes, but the painted sky and bank
