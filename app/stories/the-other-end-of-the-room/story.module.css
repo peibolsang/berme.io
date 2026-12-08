@@ -33,7 +33,6 @@
 .book [data-kind="cover"] [data-copy] div { font-family: var(--font-geist-sans), sans-serif; }
 .book [data-copy] a { color: var(--cream); background: var(--charcoal); }
 .book header {
-  padding-inline-end: calc(var(--gutter) + 44px + .35rem);
   background: linear-gradient(to bottom, rgb(27 37 52 / .89), rgb(27 37 52 / .58) 54%, transparent);
 }
 .book footer {
@@ -107,8 +106,4 @@
   }
   .book [data-print="another-hall"] [data-copy] :is(h2, p) { max-width: none; }
   .book [data-print="another-hall"] [data-copy] a { margin-top: .5rem; padding-inline: .85rem; }
-}
-@media (max-width: 365px) {
-  .book header > a { min-width: 44px; }
-  .book header > a > span { display: none; }
 }

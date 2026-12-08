@@ -180,7 +180,8 @@
 .masthead {
   top: 0;
   height: calc(var(--mast) + 1.25rem);
-  padding-right: calc(var(--gutter) + 2.5rem);
+  gap: .5rem;
+  padding-right: calc(var(--gutter) + 44px + .35rem);
   padding-bottom: 1.25rem;
   background: linear-gradient(to bottom, rgb(30 24 20 / .79), rgb(30 24 20 / .52) 54%, transparent);
 }
@@ -190,15 +191,24 @@
   padding-top: .85rem;
   background: linear-gradient(to top, rgb(30 24 20 / .79), rgb(30 24 20 / .54) 52%, transparent);
 }
-.wordmark, .tools, .source, .advance, .pagination, .marks {
+.storyNav, .wordmark, .storiesLink, .tools, .source, .advance, .pagination, .marks {
   display: flex;
   align-items: center;
 }
 .wordmark { gap: .5rem; min-height: 44px; font-size: 1.13rem; font-weight: 600; letter-spacing: -.045em; }
 .wordmark img { width: 1.7rem; height: 1.7rem; object-fit: contain; }
+.storyNav { gap: .75rem; }
+.storyNav::before {
+  content: "";
+  order: 1;
+  height: 1rem;
+  border-inline-start: 1px solid currentColor;
+  opacity: .5;
+}
+.storiesLink { order: 2; }
 .tools { gap: .9rem; }
-.source, .advance { gap: .45rem; min-height: 44px; font-size: .83rem; font-weight: 550; }
-.source svg, .advance svg { width: 1rem; height: 1rem; }
+.storiesLink, .source, .advance { gap: .45rem; min-height: 44px; font-size: .83rem; font-weight: 550; }
+.storiesLink svg, .source svg, .advance svg { width: 1rem; height: 1rem; flex-shrink: 0; }
 .motionControl {
   display: grid;
   place-items: center;
@@ -215,6 +225,7 @@
   font-weight: 550;
   cursor: pointer;
 }
+.compactSource, .compactArt { display: none; }
 @media (hover: hover) and (pointer: fine) {
   .artControl:hover { text-decoration: underline; text-underline-offset: .25em; }
 }
@@ -243,7 +254,7 @@
 .marks a { position: relative; display: grid; width: clamp(1.5rem, 2.35vw, 2.75rem); height: 44px; align-items: center; }
 .reader :is(a, button):focus-visible { outline: 2px solid #fcd34d; outline-offset: 3px; }
 @media (hover: hover) and (pointer: fine) {
-  .source:hover, .advance:hover, .fullEssay:hover { text-decoration: underline; text-underline-offset: .25em; }
+  .storiesLink:hover, .source:hover, .advance:hover, .fullEssay:hover { text-decoration: underline; text-underline-offset: .25em; }
   .marks a:hover::after, .marks a:focus-visible::after { content: ""; height: 4px; background: var(--cream); }
 }
 
@@ -321,13 +332,34 @@
   .sheet[data-print="carry-on"] { --focal: 72% 28%; }
 }
 @media (max-width: 660px) {
-  .tools { gap: .25rem; }
-  .wordmark { font-size: 1rem; }
+  .tools { gap: .25rem; flex-shrink: 0; }
+  .wordmark { font-size: 1rem; flex-shrink: 0; }
   .wordmark img { width: 1.5rem; height: 1.5rem; }
-  .source, .advance { font-size: .77rem; }
+  .storiesLink, .source, .advance { font-size: .77rem; }
+  .storiesLink span { white-space: normal; line-height: 1.15; }
   .footer { justify-content: flex-end; gap: .9rem; }
   .count { display: none; }
 }
+@media (max-width: 500px) {
+  .masthead { gap: .25rem; padding-inline: .5rem calc(.5rem + 44px); }
+  :global(body):has(.reader) :global(.theme-toggle) { right: .5rem; }
+  .storyNav { gap: .375rem; }
+  .storiesLink, .wordmark { gap: .2rem; }
+  .storiesLink { font-size: .75rem; letter-spacing: -.015em; }
+  .wordmark img { width: 1.3rem; height: 1.3rem; }
+  .tools { gap: 0; }
+  .source, .motionControl { width: 36px; justify-content: center; }
+  .sourceLabel, .source svg, .artLabel { display: none; }
+  .compactSource { display: inline; }
+  .artControl { padding-inline: .2rem; }
+  .compactArt { display: flex; align-items: center; gap: .15rem; }
+}
+@media (max-width: 374px) {
+  .wordmark img { display: none; }
+}
 @media (max-width: 350px) {
+  .masthead { padding-inline-start: .25rem; }
+  .storyNav { gap: .25rem; }
+  .wordmark { font-size: .9rem; }
   .footer { gap: .35rem; padding-inline: .8rem; }
 }

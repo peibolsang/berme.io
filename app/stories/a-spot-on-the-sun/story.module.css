@@ -14,8 +14,6 @@
 }
 .book [data-print="distance"] { --measure: min(36%, calc(40vw - 5svh - .75rem)); }
 .book header {
-  gap: .65rem;
-  padding-inline-end: calc(var(--gutter) + 44px + .35rem);
   background: linear-gradient(to bottom, rgb(13 31 44 / .86), rgb(13 31 44 / .58) 52%, transparent);
 }
 .book header :is(a, button) { white-space: nowrap; }
@@ -115,8 +113,6 @@
   .book [data-kind="cover"] [data-copy] div { margin-top: .8rem; }
 }
 @media (max-width: 365px) {
-  .book header > a { min-width: 44px; }
-  .book header > a > span { display: none; }
   .book footer > a { min-width: 44px; justify-content: center; }
   .book footer > a > span { display: none; }
   .book [data-copy] a { padding-inline: .8rem; gap: .45rem; font-size: .85rem; }

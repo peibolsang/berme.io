@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
-import { ArrowDownIcon, ArrowRightIcon, ArrowTopRightIcon, ArrowUpIcon, PauseIcon, PlayIcon } from "@radix-ui/react-icons";
+import { ArrowDownIcon, ArrowLeftIcon, ArrowRightIcon, ArrowTopRightIcon, ArrowUpIcon, PauseIcon, PlayIcon } from "@radix-ui/react-icons";
 import { useReaderFilm, type FilmShot, type StoryFilm } from "./useReaderFilm";
 import type { ReactNode } from "react";
 import styles from "./reader.module.css";
@@ -53,6 +53,7 @@ export function IllustratedReader<Plate extends ReaderPlate, Shot extends FilmSh
   const playbackLabel = canPin
     ? playing ? "Pause auto-scroll" : "Play story with auto-scroll"
     : playing ? "Pause scene animation" : "Play scene animation";
+  const artLabel = artPaused ? "Resume art" : "Pause art";
 
   useEffect(() => {
     const essay = sectionRef.current;
@@ -101,17 +102,28 @@ export function IllustratedReader<Plate extends ReaderPlate, Shot extends FilmSh
         <style>{`.${styles.footer}, .${styles.motionControl} { display: none; }`}</style>
       </noscript>
       <header className={styles.masthead}>
-        <Link href="/" className={styles.wordmark} aria-label="berme.io home">
-          <Image src="/pblogo.png" width={34} height={34} alt="" />
-          <span>berme.io</span>
-        </Link>
+        <nav className={styles.storyNav} aria-label="Story navigation">
+          <Link href="/" className={styles.wordmark} aria-label="berme.io home">
+            <Image src="/pblogo.png" width={34} height={34} alt="" />
+            <span>berme.io</span>
+          </Link>
+          <Link href="/stories" className={styles.storiesLink}>
+            <ArrowLeftIcon aria-hidden="true" />
+            <span>Illustrated stories</span>
+          </Link>
+        </nav>
         <div className={styles.tools}>
-          <Link href={originalArticle} className={styles.source}>
-            {sourceLabel} <ArrowTopRightIcon aria-hidden="true" />
+          <Link href={originalArticle} className={styles.source} title={sourceLabel}>
+            <span className={styles.sourceLabel}>{sourceLabel}</span>
+            <span className={styles.compactSource}>Essay</span>
+            <ArrowTopRightIcon aria-hidden="true" />
           </Link>
           {film.nativeHolds && canPin && !reducedMotion && (
-            <button type="button" className={styles.artControl} onClick={toggleArt}>
-              {artPaused ? "Resume art" : "Pause art"}
+            <button type="button" className={styles.artControl} onClick={toggleArt} aria-label={artLabel} title={artLabel}>
+              <span className={styles.artLabel}>{artLabel}</span>
+              <span className={styles.compactArt} aria-hidden="true">
+                {artPaused ? <PlayIcon /> : <PauseIcon />} Art
+              </span>
             </button>
           )}
           <button

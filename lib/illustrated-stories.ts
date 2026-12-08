@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { originalArticle, plates } from "../app/experiments/after-the-engineer-leaves/essay";
 import doorway from "../app/stories/after-the-engineer-leaves/cover.webp";
 import { scenes } from "../app/stories/the-weight-of-a-line/scenes";
@@ -42,3 +43,23 @@ export const theOtherEndOfTheRoom = {
 };
 
 export const illustratedStories = [theOtherEndOfTheRoom, aSpotOnTheSun, theWeightOfALine, afterTheEngineerLeaves];
+
+export function illustratedStoryMetadata(
+  story: (typeof illustratedStories)[number],
+  description = story.subtitle,
+): Metadata {
+  // The JPEG includes the title set over the artwork on the /stories card.
+  const image = { url: `${story.href}/share-cover.jpg`, alt: `${story.title}. ${story.coverAlt}` };
+  return {
+    title: story.title,
+    description,
+    alternates: { canonical: story.href },
+    openGraph: {
+      title: story.title,
+      description,
+      url: story.href,
+      images: [{ ...image, type: "image/jpeg", width: 1200, height: 630 }],
+    },
+    twitter: { card: "summary_large_image", title: story.title, description, images: [image] },
+  };
+}
