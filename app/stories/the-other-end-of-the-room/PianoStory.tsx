@@ -16,7 +16,6 @@ export function PianoStory({ fontClass, article }: { fontClass: string; article:
       fontClass={fontClass}
       plates={scenes}
       originalArticle={article}
-      sourceLabel="Essay"
       date={{ iso: "2026-12-07", label: "December 2026" }}
       film={film}
       renderPoster={(scene, index) => {

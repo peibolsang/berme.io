@@ -13,7 +13,6 @@ export function SolarStory({ fontClass, article }: { fontClass: string; article:
       fontClass={fontClass}
       plates={scenes}
       originalArticle={article}
-      sourceLabel="Essay"
       essayLinkLabel="Read Own the Deterministic Core"
       date={{ iso: "2026-12-07", label: "December 2026" }}
       film={solarFilm}

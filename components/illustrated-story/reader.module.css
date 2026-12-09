@@ -218,17 +218,6 @@
 }
 .reader[data-pinned="false"]:not([data-ambient="true"]) .motionControl { visibility: hidden; }
 .motionControl svg { width: 1.1rem; height: 1.1rem; }
-.artControl {
-  min-height: 44px;
-  padding-inline: .35rem;
-  font-size: .8rem;
-  font-weight: 550;
-  cursor: pointer;
-}
-.compactSource, .compactArt { display: none; }
-@media (hover: hover) and (pointer: fine) {
-  .artControl:hover { text-decoration: underline; text-underline-offset: .25em; }
-}
 :global(body):has(.reader) :global(.theme-toggle) {
   top: calc((clamp(3.5rem, 7.5svh, 5rem) - 44px) / 2);
   right: clamp(1.25rem, 4.7vw, 6rem);
@@ -349,10 +338,7 @@
   .wordmark img { width: 1.3rem; height: 1.3rem; }
   .tools { gap: 0; }
   .source, .motionControl { width: 36px; justify-content: center; }
-  .sourceLabel, .source svg, .artLabel { display: none; }
-  .compactSource { display: inline; }
-  .artControl { padding-inline: .2rem; }
-  .compactArt { display: flex; align-items: center; gap: .15rem; }
+  .source svg { display: none; }
 }
 @media (max-width: 374px) {
   .wordmark img { display: none; }

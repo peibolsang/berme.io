@@ -47,27 +47,20 @@ export function useReaderFilm<Shot extends FilmShot>(
   source: StoryFilm<Shot>,
 ) {
   const [playing, setPlaying] = useState(false);
-  const [artPaused, setArtPaused] = useState(false);
-  const pauseArt = useRef(false);
   const transport = useRef<ReturnType<typeof mountFilm> | null>(null);
 
   useEffect(() => {
     const root = reader.current,
       screen = canvas.current;
     if (!root || !screen) return;
-    const film = mountFilm(root, screen, pinned, reducedMotion, select, setPlaying, plates, source, pauseArt);
+    const film = mountFilm(root, screen, pinned, reducedMotion, select, setPlaying, plates, source);
     transport.current = film;
     return () => {
       transport.current = null;
       film.dispose();
     };
   }, [reader, canvas, pinned, reducedMotion, select, plates, source]);
-  function toggleArt() {
-    pauseArt.current = !pauseArt.current;
-    setArtPaused(pauseArt.current);
-    transport.current?.wake();
-  }
-  return { playing, togglePlayback: () => transport.current?.toggle(), artPaused, toggleArt };
+  return { playing, togglePlayback: () => transport.current?.toggle() };
 }
 
 function mountFilm<Shot extends FilmShot>(
@@ -79,7 +72,6 @@ function mountFilm<Shot extends FilmShot>(
   playbackChanged: (playing: boolean) => void,
   plates: Captions,
   { loadShot, createProjection, connections, nativeHolds, turnMs }: StoryFilm<Shot>,
-  pauseArt: RefObject<boolean>,
 ) {
   const lastScene = plates.length - 1;
   const readingMs = plates.map(({ text, body }) =>
@@ -300,8 +292,7 @@ function mountFilm<Shot extends FilmShot>(
     // Let a held shot keep moving through the time given to reading its words.
     // Register the original paper briefly on either side of the ink morph.
     const hold = join === 0 ? 1 - between(local, 0.25, transitionStart) : between(local, 0.93, 0.975);
-    const animateArt = nativeHolds && pinned ? !pauseArt.current : !frozen;
-    const presented = !reducedMotion && movies?.present(selected, showPoster ? 1 : hold, animateArt);
+    const presented = !reducedMotion && movies?.present(selected, showPoster ? 1 : hold, !frozen);
     if (showPoster) {
       filmReady(false);
       displayed = position;
@@ -362,7 +353,7 @@ function mountFilm<Shot extends FilmShot>(
     }
     displayed = position;
     filmReady(true);
-    if (position !== target || (!nativeHolds && animateArt && !(presented && hold === 1))) wake();
+    if (position !== target || (!nativeHolds && !frozen && !(presented && hold === 1))) wake();
     else if (!playing && !turn) previous = 0;
   }
   function contextLost(event: Event) {
@@ -437,7 +428,6 @@ function mountFilm<Shot extends FilmShot>(
   document.addEventListener("visibilitychange", visibility);
   return {
     toggle,
-    wake,
     dispose() {
       destroyed = true;
       interrupt();

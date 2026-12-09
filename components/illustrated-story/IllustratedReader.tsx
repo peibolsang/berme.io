@@ -27,14 +27,13 @@ type ReaderPlate = {
 };
 
 export function IllustratedReader<Plate extends ReaderPlate, Shot extends FilmShot>({
-  fontClass, plates, originalArticle, date, film, renderPoster, className = "", essayLinkLabel = "Read the full essay", sourceLabel = "Read original",
+  fontClass, plates, originalArticle, date, film, renderPoster, className = "", essayLinkLabel = "Read the full essay",
 }: {
   fontClass: string;
   className?: string;
   plates: readonly Plate[];
   originalArticle: string;
   essayLinkLabel?: string;
-  sourceLabel?: string;
   date: { iso: string; label: string };
   film: StoryFilm<Shot>;
   renderPoster: (plate: Plate, index: number) => ReactNode;
@@ -49,11 +48,10 @@ export function IllustratedReader<Plate extends ReaderPlate, Shot extends FilmSh
     () => matchMedia(motionMedia).matches,
     () => true,
   );
-  const { playing, togglePlayback, artPaused, toggleArt } = useReaderFilm(sectionRef, screenRef, reducedMotion, canPin, setActiveIndex, plates, film);
+  const { playing, togglePlayback } = useReaderFilm(sectionRef, screenRef, reducedMotion, canPin, setActiveIndex, plates, film);
   const playbackLabel = canPin
     ? playing ? "Pause auto-scroll" : "Play story with auto-scroll"
     : playing ? "Pause scene animation" : "Play scene animation";
-  const artLabel = artPaused ? "Resume art" : "Pause art";
 
   useEffect(() => {
     const essay = sectionRef.current;
@@ -113,19 +111,10 @@ export function IllustratedReader<Plate extends ReaderPlate, Shot extends FilmSh
           </Link>
         </nav>
         <div className={styles.tools}>
-          <Link href={originalArticle} className={styles.source} title={sourceLabel}>
-            <span className={styles.sourceLabel}>{sourceLabel}</span>
-            <span className={styles.compactSource}>Essay</span>
+          <Link href={originalArticle} className={styles.source} title="Read the full essay">
+            Essay
             <ArrowTopRightIcon aria-hidden="true" />
           </Link>
-          {film.nativeHolds && canPin && !reducedMotion && (
-            <button type="button" className={styles.artControl} onClick={toggleArt} aria-label={artLabel} title={artLabel}>
-              <span className={styles.artLabel}>{artLabel}</span>
-              <span className={styles.compactArt} aria-hidden="true">
-                {artPaused ? <PlayIcon /> : <PauseIcon />} Art
-              </span>
-            </button>
-          )}
           <button
             type="button"
             className={styles.motionControl}
