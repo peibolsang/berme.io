@@ -1,9 +1,9 @@
 // Split the two existing printed poses and their chairs from the fixed studio.
 // Run with node --import tsx scripts/illustrated-essay/desk-arrival.ts.
 import sharp from "sharp";
-import objects from "../../app/experiments/after-the-engineer-leaves/objects.json";
+import objects from "../../app/stories/after-the-engineer-leaves/objects.json";
 import { join } from "node:path";
-import { deskStage } from "../../app/experiments/after-the-engineer-leaves/desk-arrival";
+import { deskStage } from "../../app/stories/after-the-engineer-leaves/desk-arrival";
 import { registerForeground } from "./register-foreground";
 
 const root = join(

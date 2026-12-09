@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ChevronDownIcon } from "@radix-ui/react-icons";
 import type { Book, Conference, Post, View } from "../types";
 import { DraftBadge } from "./DraftBadge";
-import type { ContentView } from "./ExploreNav";
+import type { ContentView } from "./ExploreHeader";
 import { PostsIndex } from "./PostsIndex";
 import { VideosIndex } from "./VideosIndex";
 

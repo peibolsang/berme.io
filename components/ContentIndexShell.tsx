@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { ExploreNav, type ExploreView } from "./ExploreNav";
-import { HomeIdentity } from "./HomeLanding";
+import { ExploreHeader, type ExploreView } from "./ExploreHeader";
+import { HomeIdentity } from "./HomeIdentity";
 import styles from "./ContentIndexShell.module.css";
 
 const titles: Record<ExploreView, string> = {
@@ -23,9 +23,9 @@ export function ContentIndexShell({
 }) {
   return (
     <div className={styles.page} id="content-index" data-view={activeView}>
-      <header className={styles.header}>
+      <ExploreHeader className={styles.header} activeView={activeView}>
         <HomeIdentity />
-      </header>
+      </ExploreHeader>
 
       <main className={styles.main}>
         {activeView === "posts" ? (
@@ -37,10 +37,6 @@ export function ContentIndexShell({
         <h1>{titles[activeView]}</h1>
         <div className={styles.content}>{children}</div>
       </main>
-
-      <footer className={styles.footer}>
-        <ExploreNav activeView={activeView} showPrompt={false} />
-      </footer>
     </div>
   );
 }

@@ -1,0 +1,69 @@
+:global(body):has(.header) {
+  --masthead-inset: max(clamp(1.25rem, 4vw, 4.5rem), calc((100% - 86rem) / 2));
+  --masthead-top: calc(env(safe-area-inset-top) + clamp(1.25rem, 3vw, 2.5rem));
+  --masthead-brand-row: clamp(4rem, 5.6vw, 5rem);
+}
+
+.header {
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block-start: var(--masthead-top);
+  padding-inline: var(--masthead-inset);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+.nav, .nav a { display: inline-flex; align-items: center; }
+.nav {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  column-gap: clamp(.85rem, 1.65vw, 1.85rem);
+  padding-right: calc(44px + .65rem);
+  font-size: 1.0625rem;
+  line-height: 1.2;
+}
+.nav a { min-height: 44px; white-space: nowrap; }
+.nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-color: var(--berme-color-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .3em;
+}
+@media (hover: hover) {
+  .nav a:not([aria-current]):hover {
+    text-decoration: underline;
+    text-decoration-thickness: .055em;
+    text-underline-offset: .19em;
+  }
+}
+
+:global(body):has(.header) :global(.theme-toggle) {
+  top: calc(var(--masthead-top) + (var(--masthead-brand-row) - 44px) / 2);
+  right: var(--masthead-inset);
+  width: 44px;
+  height: 44px;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+:global(body):has(.header) :global(.theme-toggle):focus-visible {
+  outline: 2px solid var(--berme-color-accent);
+  outline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  .header { flex-direction: column; align-items: stretch; gap: 0; }
+  .nav { justify-content: space-between; padding-right: 0; column-gap: .7rem; }
+}
+@media (max-width: 640px) {
+  :global(body):has(.header) { --masthead-inset: 1.25rem; --masthead-brand-row: 4.35rem; }
+  .nav { font-size: 1rem; }
+}
+@media (max-width: 480px) {
+  .nav { column-gap: .2rem; font-size: clamp(.875rem, 3.75vw, 1rem); }
+}
+@media (max-width: 350px) {
+  .nav { margin-inline: -.75rem; font-size: clamp(.8125rem, 4vw, .875rem); }
+}

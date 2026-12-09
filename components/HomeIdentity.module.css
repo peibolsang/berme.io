@@ -1,0 +1,53 @@
+.identity {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 1.1rem;
+  color: var(--landing-ink);
+  text-decoration: none;
+}
+
+.logoFrame {
+  position: relative;
+  display: inline-block;
+  width: clamp(4rem, 5.6vw, 5rem);
+  height: clamp(4rem, 5.6vw, 5rem);
+  flex: none;
+}
+
+.logoImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.logoDark {
+  display: none;
+}
+
+:global(.dark) .logoLight {
+  display: none;
+}
+
+:global(.dark) .logoDark {
+  display: block;
+}
+
+.name {
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(1.15rem, 1.5vw, 1.35rem);
+  font-weight: 720;
+  letter-spacing: -0.035em;
+  line-height: 0.86;
+  text-transform: uppercase;
+}
+
+@media (max-width: 900px) {
+  .identity {
+    min-height: var(--masthead-brand-row);
+    align-self: flex-start;
+  }
+}

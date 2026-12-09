@@ -4,10 +4,20 @@ export type Point = readonly [number, number];
 export type Row = readonly Point[];
 export type Grid = readonly Row[];
 export type Camera = [number, number, number];
-export type MeshEdition = { from: Grid; to: Grid; camera: Camera };
+/** The same point of interest in a wide shot and its painted close-up. */
+export type PushIn = {
+  from: Point;
+  to: Point;
+  magnification: number;
+  /** Ground line on each plate, in the same thousandths as the landmarks. */
+  horizon?: readonly [number, number];
+};
+export type MeshEdition = { from: Grid; to: Grid; camera: Camera | PushIn };
 export type Segment = readonly [Point, Point];
-export type Edition = MeshEdition | { marks: { from: Segment; to: Segment }; camera: Camera };
-export type PrintMatch = { name: string; material: number; wide: Edition; tall: Edition };
+export type Edition = MeshEdition
+  | { marks: { from: Segment; to: Segment }; camera: Camera }
+  | { opening: readonly [Point, Point, Point, Point]; camera: PushIn };
+export type PrintMatch = { name: string; material: number; wide: Edition; tall: Edition; layered?: boolean };
 
 function interpolate(a: Point, b: Point, fraction: number): Point {
   return [a[0] + (b[0] - a[0]) * fraction, a[1] + (b[1] - a[1]) * fraction];
@@ -25,12 +35,13 @@ type Vertex = { a: Point; b: Point; u: number; v: number; focus: number };
 
 // Extend each guide out to the paper edges. Corner registration keeps the
 // frame covered while the grain beside a moving object follows its contour.
-function lattice(a: Grid, b: Grid, bleed: number): Vertex[][] {
+function lattice(a: Grid, b: Grid, bleed: number, layered: boolean): Vertex[][] {
   const rows = a.map((row, j) => {
     const v = j / (a.length - 1);
     const inner: Vertex[] = row.map((point, i) => ({
       a: point, b: b[j][i], u: i / (row.length - 1), v, focus: 1,
     }));
+    if (layered) return inner;
     function margin(point: Vertex, x: number): Vertex {
       return { ...point, a: [x, point.a[1]], b: [x, point.b[1]], focus: 0 };
     }
@@ -41,7 +52,7 @@ function lattice(a: Grid, b: Grid, bleed: number): Vertex[][] {
       ...point, a: [point.a[0], y], b: [point.b[0], y], focus: 0,
     }));
   }
-  return [edge(rows[0], -bleed), ...rows, edge(rows[rows.length - 1], 1000 + bleed)];
+  return layered ? rows : [edge(rows[0], -bleed), ...rows, edge(rows[rows.length - 1], 1000 + bleed)];
 }
 
 function mixVertex(a: Vertex, b: Vertex, t: number): Vertex {
@@ -52,8 +63,8 @@ function mixVertex(a: Vertex, b: Vertex, t: number): Vertex {
   };
 }
 
-export function registration({ from, to }: MeshEdition, bleed: number): Float32Array {
-  const grid = lattice(from, to, bleed);
+export function registration({ from, to }: MeshEdition, bleed: number, layered = false): Float32Array {
+  const grid = lattice(from, to, bleed, layered);
   const vertices: number[] = [];
   function emit({ a, b, u, v, focus }: Vertex) {
     vertices.push(a[0]/1000, a[1]/1000, b[0]/1000, b[1]/1000, u, v, focus);

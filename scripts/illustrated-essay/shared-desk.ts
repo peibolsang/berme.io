@@ -2,7 +2,7 @@
 // occludes the middle of the pencil and stays on the unbroken colour plate.
 import sharp from "sharp";
 import { join } from "node:path";
-import { deskPencilPrints } from "../../app/experiments/after-the-engineer-leaves/shared-desk";
+import { deskPencilPrints } from "../../app/stories/after-the-engineer-leaves/shared-desk";
 
 const root = join(
   process.cwd(),

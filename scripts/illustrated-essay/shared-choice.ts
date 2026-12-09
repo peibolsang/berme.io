@@ -5,7 +5,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 const root = join(process.cwd(), "public/illustrations/after-the-engineer-leaves");
-const registry = join(process.cwd(), "app/experiments/after-the-engineer-leaves/objects.json");
+const registry = join(process.cwd(), "app/stories/after-the-engineer-leaves/objects.json");
 const editions = [
   {
     name: "choice",

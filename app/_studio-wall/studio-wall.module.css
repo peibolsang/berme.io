@@ -1,0 +1,478 @@
+@font-face {
+  font-family: "Geist Mono";
+  src: url("./fonts/geist-mono-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* One reversible exposure drives the paper, the two discs and the last
+   light on the ridge, even while the scroll camera is between prints. */
+@property --studio-night {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+.wall {
+  --studio-night: 0;
+  --exposure-time: 0ms;
+  --ink-change: calc(var(--exposure-time) / 2);
+  --night-ink: clamp(0, (var(--studio-night) - .50) * 100, 1);
+  --gutter: var(--masthead-inset);
+  --mast: calc(var(--masthead-top) + var(--masthead-brand-row));
+  --wall-ink: var(--berme-color-ink, #18181b);
+  --wall-reading: var(--berme-color-reading-ink, #171717);
+  --word-pigment: url("/illustrations/studio-wall/daylight-sun.webp");
+  isolation: isolate;
+  background: var(--berme-color-canvas);
+  color: var(--wall-ink);
+  font-family: var(--font-geist-serif), Georgia, serif;
+  font-weight: 400;
+  transition: --studio-night var(--exposure-time) cubic-bezier(.77, 0, .175, 1),
+    color var(--ink-change) step-end;
+}
+.wall[data-sky-ready] { --exposure-time: 540ms; }
+:global([data-theme="dark"]) .wall {
+  --studio-night: 1;
+  --wall-ink: var(--berme-color-ink, #f4f4f5);
+  --wall-reading: var(--berme-color-reading-ink, #e2e8f0);
+  --word-pigment: url("/illustrations/studio-wall/sun-amber.webp");
+}
+
+.homeIdentity, .copy .lead { transition: color var(--ink-change) step-end; }
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  pointer-events: none;
+}
+
+.header a { pointer-events: auto; }
+.homeIdentity {
+  --landing-ink: #111827;
+}
+:global([data-theme="dark"]) .homeIdentity { --landing-ink: #f4f4f5; }
+.wall .homeIdentity img { display: block; }
+.homeIdentity img:first-child { opacity: calc(1 - var(--night-ink)); }
+.homeIdentity img:last-child { opacity: var(--night-ink); }
+.scrollCue {
+  display: inline-flex;
+  align-items: center;
+}
+.wall :is(a, button):focus-visible {
+  outline: 2px solid var(--berme-color-accent);
+  outline-offset: 4px;
+}
+.skip {
+  position: absolute;
+  top: var(--masthead-top);
+  left: var(--masthead-inset);
+  z-index: 1;
+  padding: .5rem .8rem;
+  background: var(--berme-color-canvas);
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+.skip:focus-visible { clip-path: none; pointer-events: auto; }
+.scene { position: relative; min-height: 100svh; outline: 0; }
+.frame {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: center;
+  min-height: 100svh;
+  padding: calc(var(--mast) + 1rem) var(--gutter) 23svh;
+}
+.scene[data-print="walkway"] .frame { padding-bottom: 28svh; }
+.poster, .film { pointer-events: none; width: 100%; height: 100%; }
+.poster {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--berme-color-canvas) var(--wide-light) 44% 50% / cover no-repeat;
+}
+.poster::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--wide-dark) no-repeat;
+  background-position: inherit;
+  background-size: inherit;
+  opacity: var(--studio-night);
+}
+.film {
+  position: fixed;
+  inset: 0;
+  visibility: hidden;
+}
+.wall[data-pinned="true"] .scene:not(:last-of-type) { min-height: 74svh; }
+.wall[data-pinned="true"] .frame {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.wall[data-pinned="true"] .scene[data-current="false"] .frame { visibility: hidden; }
+.wall[data-pinned="true"] .scene[data-current="true"] .copy { pointer-events: auto; }
+.wall[data-film="true"]:not([data-held-print]) .film { visibility: visible; }
+.wall[data-film="true"]:not([data-held-print]) .poster { visibility: hidden; }
+.wall[data-film="true"] .frame { opacity: var(--reading-opacity, 0); }
+
+/* Once inside the tent, the room and the walkway share the same sun and crop. */
+.marks {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  overflow: hidden;
+  pointer-events: none;
+  --through-door: 0;
+  --through-light: 0;
+  --facing: 1;
+  --pose-x: 0%;
+  --sun-x: 70.4%;
+  --sun-y: 30.8%;
+  --sun-size: 8.6%;
+  --door-sun-x: var(--wide-sun-x);
+  --door-sun-y: var(--wide-sun-y);
+  --door-sun-scale: .91;
+  --rest-x: var(--wide-feet-x);
+  --rest-y: var(--wide-feet-y);
+  --figure-height: 3.15%;
+}
+.scene:is([data-print="canopy"], [data-print="walkway"]) .marks { --through-door: 1; }
+.scene[data-print="canopy"] .marks { --facing: -1; }
+.scene[data-print="walkway"] .marks { --through-light: 1; }
+.movingMarks { position: fixed; display: none; }
+.wall[data-film="true"]:not([data-held-print]) .movingMarks { display: block; }
+.printArea {
+  --cover-x: calc(44% + (var(--walkway-position-x) - 44%) * var(--through-door));
+  position: absolute;
+  width: max(100cqw, calc(100cqh * 1672 / 941));
+  aspect-ratio: 1672 / 941;
+  left: var(--cover-x);
+  top: 50%;
+  transform: translate(calc(-1 * var(--cover-x)), -50%);
+}
+/* The same two clusters reappear as the far doorway clears the sky. */
+.skyMarks {
+  position: absolute;
+  inset: 0;
+  color: color-mix(in srgb, var(--berme-color-muted, #71717a) 83%, var(--berme-color-accent));
+  opacity: max(calc(1 - 2.8 * var(--through-door)), clamp(0, calc((var(--through-light) - .76) / .18), 1));
+  transform-origin: 74% 62%;
+  transform: translateY(calc(var(--far-sky-y, 0%) * var(--through-light)))
+    scale(calc(1 + .14 * var(--through-door) * (1 - var(--through-light))));
+}
+:global([data-theme="dark"]) .skyMarks {
+  color: color-mix(in srgb, var(--berme-color-muted, #a1a1aa) 86%, var(--berme-color-accent));
+}
+.nearSky, .farSky { position: absolute; }
+.nearSky::before, .farSky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: currentColor;
+  mask: var(--stars) center / contain no-repeat;
+  opacity: clamp(0, 2 * var(--studio-night) - 1, 1);
+}
+.birds {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: color-mix(in srgb, var(--wall-ink) 39%, var(--berme-color-muted, #71717a));
+  opacity: clamp(0, 1 - 2 * var(--studio-night), 1);
+  transition: fill var(--ink-change) step-end;
+}
+.nearSky {
+  --stars: url("/illustrations/studio-wall/sky-marks.webp");
+  left: 39%;
+  top: 16.4%;
+  width: min(17%, 30cqh);
+  aspect-ratio: 280 / 80;
+}
+.farSky {
+  --stars: url("/illustrations/studio-wall/sky-pair.webp");
+  left: 81.6%;
+  top: 22.3%;
+  width: min(6%, 11cqh);
+  aspect-ratio: 98 / 59;
+}
+.skyWindow, .sunPath {
+  position: absolute;
+  inset: 0;
+}
+.skyWindow { clip-path: var(--wide-sky-window); }
+.sunPath {
+  transform: translate(calc((var(--door-sun-x) - var(--sun-x)) * var(--through-door)),
+    calc((var(--door-sun-y) - var(--sun-y)) * var(--through-door)));
+}
+/* A little of the gold pigment stays on the sky as the disc sets.
+   The afterglow stays outside when the camera enters the tent. */
+.skyWindow::before {
+  content: "";
+  position: absolute;
+  left: var(--sun-x);
+  top: calc(var(--sun-y) + 14%);
+  width: 110%;
+  height: 46%;
+  transform: translate(-50%, -50%);
+  background: url("/illustrations/studio-wall/sun-amber.webp") center / 155% auto no-repeat;
+  mask-image: radial-gradient(ellipse closest-side, black, transparent);
+  opacity: calc(.56 * min(var(--studio-night), 1 - var(--studio-night)) * (1 - var(--through-door)));
+}
+.sun {
+  position: absolute;
+  left: var(--sun-x);
+  top: var(--sun-y);
+  width: var(--sun-size);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) scale(calc(1 + (var(--door-sun-scale) - 1) * var(--through-door)));
+  /* The swing narrows as the camera enters the doorway. */
+  --swing: calc(15deg - 13deg * var(--through-door));
+  --drop: calc(225% - 45% * var(--through-door));
+}
+.dayDisc, .nightDisc {
+  position: absolute;
+  inset: 0;
+  transform: rotate(calc(var(--arc) * var(--below))) translateY(calc(var(--drop) * var(--below)));
+}
+.dayDisc {
+  --arc: calc(-1 * var(--swing));
+  --below: min(1, 2.3 * var(--studio-night));
+  background: url("/illustrations/studio-wall/daylight-sun.webp") center / 100% 100% no-repeat;
+}
+.nightDisc {
+  --arc: var(--swing);
+  --below: min(1, 2.3 * (1 - var(--studio-night)));
+  background: url("/illustrations/studio-wall/sun-amber.webp") center / 105% 105% no-repeat;
+  mask: url("/illustrations/studio-wall/daylight-sun.webp") center / 100% 100% no-repeat;
+  isolation: isolate;
+}
+.nightDisc::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--berme-color-accent-strong);
+  mix-blend-mode: multiply;
+  opacity: calc(.31 * var(--through-door));
+}
+.figure {
+  --ink: color-mix(in srgb, var(--wall-ink) calc(68% + 24% * var(--through-door) + 6% * var(--through-light)), var(--berme-color-quiet, #a1a1aa));
+  --shadow-ink: var(--wall-ink);
+  --shadow-strength: .6;
+  position: absolute;
+  left: var(--feet-x, var(--rest-x));
+  top: var(--feet-y, var(--rest-y));
+  height: calc(var(--figure-height) * (1 + .58 * var(--through-door) + .04 * var(--through-light)));
+  aspect-ratio: 5 / 8;
+  transform: translate(-50%, -97%);
+}
+:global([data-theme="dark"]) .figure {
+  --ink: color-mix(in srgb, var(--berme-color-content-band), var(--wall-reading) calc(96% * var(--through-light)));
+  --shadow-ink: var(--berme-color-canvas-deep);
+  --shadow-strength: .78;
+}
+.figure::before, .walkingFigure {
+  position: absolute;
+  inset: 0;
+  mask: url("/illustrations/studio-wall/traveler-poses.webp") var(--pose-x) bottom / 1000% 100% no-repeat;
+  transform-origin: 50% 97%;
+}
+.figure::before {
+  content: "";
+  background-color: var(--shadow-ink);
+  opacity: calc(var(--shadow-strength) + (.24 - var(--shadow-strength)) * var(--through-light));
+  transform: matrix(var(--facing), 0, calc(-.57 + 1.22 * var(--through-door) + .03 * var(--through-light)),
+    calc(-.23 - .05 * var(--through-door) + .04 * var(--through-light)), 0, 0);
+}
+.figure::after {
+  content: "";
+  position: absolute;
+  left: 32%;
+  bottom: 1%;
+  width: 39%;
+  height: 5%;
+  background: radial-gradient(ellipse, var(--shadow-ink), transparent 74%);
+  opacity: calc(.65 * (1 - var(--through-light)));
+}
+.walkingFigure {
+  background-color: var(--ink);
+  opacity: calc(.87 + .09 * var(--through-door) + .04 * var(--through-light));
+  transform: scaleX(var(--facing));
+}
+
+.copy { width: fit-content; max-width: 100%; }
+.copy h1, .copy h2 { margin: 0; font-weight: 400; letter-spacing: -.035em; }
+.copy h1 {
+  max-width: 58vw;
+  font-size: clamp(2.6rem, 5.15vw, 6.4rem);
+  line-height: 1.04;
+}
+.lastLine { display: block; }
+
+/* Every impression shares one baseline and the measure of the widest verb.
+   The bristles travel across that whole measure even when the words differ. */
+@property --studio-brush-x {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+.inkSlot {
+  display: inline-grid;
+  vertical-align: baseline;
+  text-align: left;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  white-space: nowrap;
+}
+button.inkSlot { cursor: pointer; }
+.verb {
+  grid-area: 1 / 1;
+  opacity: 0;
+  color: var(--berme-color-accent);
+  background-color: currentColor;
+  background-image: linear-gradient(color-mix(in srgb, currentColor 50%, transparent), color-mix(in srgb, currentColor 50%, transparent)), var(--word-pigment);
+  background-size: 100% 100%, 150% auto;
+  background-position: center;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: color var(--ink-change) step-end, background-image var(--ink-change) step-end allow-discrete;
+}
+.verb[data-stroke] { opacity: 1; }
+.verb[data-stroke="enter"], .verb[data-stroke="leave"] {
+  --bristles: var(--edge) -12%, calc(var(--edge) + .09em) 8%, var(--edge) 18%,
+    calc(var(--edge) + .16em) 29%, calc(var(--edge) + .035em) 38%, calc(var(--edge) + .10em) 53%,
+    calc(var(--edge) - .03em) 67%, calc(var(--edge) + .06em) 79%, calc(var(--edge) - .075em) 94%, var(--edge) 112%;
+  animation: inkPass 720ms cubic-bezier(.45, 0, .2, 1) both;
+}
+.verb[data-stroke="enter"] {
+  --edge: calc(var(--studio-brush-x) - .11em);
+  clip-path: polygon(-8% -12%, var(--bristles), -8% 112%);
+}
+.verb[data-stroke="leave"] {
+  --edge: var(--studio-brush-x);
+  clip-path: polygon(108% -12%, var(--bristles), 108% 112%);
+}
+@keyframes inkPass {
+  from { --studio-brush-x: -12%; }
+  to { --studio-brush-x: 112%; }
+}
+.scrollCue {
+  min-height: 44px;
+  gap: .5em;
+  margin-top: clamp(.9rem, 2.3svh, 1.7rem);
+  font-family: var(--berme-font-family-utility, "Geist Mono"), var(--font-geist-mono), monospace;
+  font-size: .85rem;
+}
+.scrollCue svg { width: 1.05em; height: 1.05em; }
+.copy .lead {
+  max-width: min(39vw, 31ch);
+  margin: 0;
+  font-size: clamp(1.38rem, 2.15vw, 2.55rem);
+  line-height: 1.35;
+  letter-spacing: -.008em;
+  color: var(--wall-reading);
+  text-wrap: pretty;
+}
+@media (aspect-ratio > 1/1) {
+  /* Hold the sky marks in view as the print pans beneath them. */
+  .skyMarks {
+    inset: auto;
+    width: 100cqw;
+    height: 100cqh;
+    left: var(--cover-x);
+    top: 50%;
+    translate: calc(-1 * var(--cover-x)) -50%;
+  }
+  .scene[data-print="canopy"] .frame { padding-bottom: 38svh; }
+  .scene:is([data-print="canopy"], [data-print="walkway"]) .poster { background-position-x: var(--walkway-position-x); }
+}
+.copy h2.lead { text-wrap: balance; }
+.wall[data-film="true"] .frame:has(:focus-visible) { opacity: 1; }
+.studioLink {
+  display: inline-block;
+  margin-top: clamp(.8rem, 2.2svh, 1.65rem);
+  min-height: 44px;
+  padding-block: max(.3em, calc((44px - 1.26em) / 2));
+  font-size: clamp(1rem, 1.25vw, 1.35rem);
+  line-height: 1.26;
+  letter-spacing: -.016em;
+  overflow-wrap: anywhere;
+}
+.studioLink svg {
+  display: inline-block;
+  width: .87em;
+  height: .87em;
+  vertical-align: -.035em;
+  opacity: .75;
+}
+@media (hover: hover) {
+  .studioLink:hover { text-decoration: underline; text-decoration-thickness: .055em; text-underline-offset: .19em; }
+}
+@media (max-width: 900px) {
+  .wall { --mast: calc(var(--masthead-top) + var(--masthead-brand-row) + 2.75rem); }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .marks {
+    --sun-x: 69.7%;
+    --sun-y: 56.2%;
+    --sun-size: 18.2%;
+    --door-sun-x: var(--tall-sun-x);
+    --door-sun-y: var(--tall-sun-y);
+    --rest-x: var(--tall-feet-x);
+    --rest-y: var(--tall-feet-y);
+    --figure-height: 2.55%;
+  }
+  .skyMarks { --far-sky-y: 10%; transform-origin: 73% 75%; }
+  .nearSky { left: 19.5%; top: 43.1%; width: 40.5%; }
+  .farSky { left: calc(80.5% - 5% * var(--through-light)); top: 44.4%; width: 16%; }
+  .printArea { width: max(100cqw, 50cqh); aspect-ratio: 1 / 2; left: 50%; top: 77%; transform: translate(-50%, -77%); }
+  .skyWindow { clip-path: var(--tall-sky-window); }
+  .poster { background-image: var(--tall-light); background-position: 50% 77%; }
+  .poster::before { background-image: var(--tall-dark); }
+  .frame { align-content: start; padding-top: max(calc(var(--mast) + 1rem), 15svh); padding-bottom: 4rem; }
+  .scene[data-print="walkway"] .frame { padding-bottom: max(9svh, 3rem); }
+  .copy h1 { max-width: min(15ch, 84vw); font-size: clamp(2.35rem, min(9.8vw, 6.3svh), 4.4rem); line-height: 1.04; text-wrap: balance; }
+  .lastLine { display: inline; }
+  .copy .lead { max-width: min(83vw, 30ch); font-size: clamp(1.2rem, min(5.15vw, 3.4svh), 2rem); }
+  .studioLink { font-size: clamp(.9375rem, min(4vw, 2.6svh), 1.2rem); }
+}
+@media (max-aspect-ratio: 1/1) and (max-height: 740px) {
+  .marks { --door-sun-scale: .80; }
+  .skyMarks { --far-sky-y: 21%; }
+  .nearSky { left: calc(19.5% - 15.5% * var(--through-light)); top: calc(53% - 5% * var(--through-light)); }
+  .farSky { left: calc(80.5% + 4% * var(--through-light)); top: calc(44.4% - 16% * var(--through-light)); }
+}
+@media (2/3 <= aspect-ratio <= 1/1) {
+  .marks { --door-sun-scale: .76; }
+  .skyMarks { --far-sky-y: 7%; }
+  .nearSky { left: 22%; top: calc(60% + 1% * var(--through-light)); width: 32%; }
+  .farSky { left: 82%; top: 50.5%; width: 13%; }
+  .studioLink { font-size: clamp(.9375rem, 2.2vw, 1.15rem); }
+}
+@media (min-aspect-ratio: 5/2), (min-aspect-ratio: 1/1) and (max-height: 520px) {
+  /* When the copy needs natural scroll, hang the complete print alongside
+     it. A full-bleed cover crop would cut the figure off at the feet. */
+  .wall[data-pinned="false"] .scene:is([data-print="canopy"], [data-print="walkway"]) .poster {
+    inset: calc(var(--mast) + 1rem) 0 auto auto;
+    width: min(54vw, calc(max(12rem, 100svh - var(--mast) - 1rem) * 1672 / 941));
+    height: auto;
+    aspect-ratio: 1672 / 941;
+    mask-image: linear-gradient(to right, transparent, black 12%);
+  }
+  .wall[data-pinned="false"] .scene:is([data-print="canopy"], [data-print="walkway"]) .marks { --figure-height: 4.3%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wall .film { display: none; }
+  .wall[data-sky-ready] { --exposure-time: 140ms; }
+  .skyWindow::before { content: none; }
+  .dayDisc, .nightDisc { transform: none; }
+  .dayDisc { opacity: calc(1 - var(--studio-night)); }
+  .nightDisc { opacity: var(--studio-night); }
+  .verb[data-stroke] { animation: none; clip-path: none; opacity: 0; }
+  .verb:first-child { opacity: 1; }
+}
+@media (forced-colors: active) {
+  .verb { background: none; -webkit-text-fill-color: CanvasText; }
+}

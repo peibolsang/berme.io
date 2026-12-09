@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { CommandPalette } from "./CommandPalette";
 import { ContentIndexShell } from "./ContentIndexShell";
-import type { ContentView } from "./ExploreNav";
+import type { ContentView } from "./ExploreHeader";
 import { LandingViews } from "./LandingViews";
 import { getBooks } from "../lib/books";
 import { getConferences } from "../lib/conferences";

@@ -8,10 +8,10 @@ For publication and other content changes, the signed GitHub webhook at `/api/re
 
 Invalidation is on demand: the next request regenerates the page using fresh data; the webhook does not eagerly build every page. Existing browser sessions can retain previously prefetched content until refresh or client-cache expiry.
 
-Index generation lets CMS errors propagate so failed regeneration cannot replace a successful cached page with a rendered error message. The landing page retains its existing fallback featured links.
+Index generation lets CMS errors propagate so failed regeneration cannot replace a successful cached page with a rendered error message. The Studio Wall homepage renders from local artwork independently of the CMS.
 
 ## Verification
 
-Run `npm run lint` and `npm run build`. The build should list all five routes as static (`○`), with a revalidation interval inherited from their cached data. With `npm run start`, request each route and check `x-nextjs-cache: HIT` and a shared-cache `Cache-Control` policy; development mode does not demonstrate production caching. On Vercel, inspect `x-vercel-cache` instead.
+Run `npm run lint` and `npm run build`. The build should list all five routes as static (`○`). The four content indexes inherit their revalidation interval from cached data. With `npm run start`, request each route and check `x-nextjs-cache: HIT` and a shared-cache `Cache-Control` policy. On Vercel, inspect `x-vercel-cache` instead.
 
 To test webhook invalidation locally, send a correctly signed GitHub `issues` event to `/api/revalidate`, confirm that `/posts`, `/views`, `/books`, and `/talks` are included in the response, and request the indexes again. Never use an unsigned request or change production CMS content solely for this test.

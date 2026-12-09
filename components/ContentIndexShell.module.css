@@ -5,12 +5,9 @@
   --index-muted: #71717a;
   --index-border: #d4d4d8;
   --index-accent: var(--berme-color-accent);
-  --explore-ink: var(--index-ink);
-  --explore-muted: var(--index-muted);
-  --explore-border: var(--index-border);
   min-height: 100vh;
   min-height: 100svh;
-  padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1.25rem, 4vw, 4.5rem) 12rem;
+  padding-bottom: max(3rem, env(safe-area-inset-bottom));
   color: var(--index-ink);
   background: var(--index-canvas);
 }
@@ -36,8 +33,10 @@
 }
 
 .header {
-  width: min(100%, 86rem);
-  margin-inline: auto;
+  position: sticky;
+  top: 0;
+  padding-bottom: .5rem;
+  background: var(--index-canvas);
 }
 
 .main {
@@ -46,8 +45,7 @@
   grid-template-columns: clamp(12rem, 20vw, 18rem) minmax(0, 1fr);
   align-items: start;
   column-gap: clamp(3rem, 6vw, 6rem);
-  width: min(100%, 86rem);
-  margin: clamp(3rem, 5vw, 4.5rem) auto 0;
+  margin: clamp(3rem, 5vw, 4.5rem) var(--masthead-inset) 0;
 }
 
 .main > h1 {
@@ -66,7 +64,7 @@
 
 .readingPaths {
   position: absolute;
-  top: -4rem;
+  bottom: calc(100% + .5rem);
   grid-column: 2;
   display: inline-flex;
   align-items: center;
@@ -82,63 +80,8 @@
   color: var(--index-ink);
 }
 
-.footer {
-  position: fixed;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 40;
-  padding: 7rem clamp(1.25rem, 4vw, 4.5rem) 3rem;
-  isolation: isolate;
-}
-
-.footer::before {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    color-mix(in srgb, var(--index-canvas) 62%, transparent) 38%,
-    color-mix(in srgb, var(--index-canvas) 90%, transparent) 68%,
-    var(--index-canvas) 88%
-  );
-  -webkit-backdrop-filter: blur(22px) saturate(1.12);
-  backdrop-filter: blur(22px) saturate(1.12);
-  -webkit-mask-image: linear-gradient(to bottom, transparent, black 52%);
-  mask-image: linear-gradient(to bottom, transparent, black 52%);
-  pointer-events: none;
-  content: "";
-}
-
-:global(body:has(#content-index) > .theme-toggle) {
-  top: calc(
-    clamp(1.25rem, 3vw, 2.5rem) +
-    clamp(0.875rem, calc(2.8vw - 1.125rem), 1.375rem)
-  );
-  right: clamp(2rem, 4vw, 4.5rem);
-}
-
-@media (min-width: 921px) {
-  .page[data-view="about"] {
-    display: grid;
-    grid-template-rows: auto 1fr auto;
-    padding-bottom: 0;
-  }
-
-  .page[data-view="about"] .footer {
-    position: static;
-    padding: 1.5rem 0 3rem;
-  }
-
-  .page[data-view="about"] .footer::before {
-    content: none;
-  }
-}
-
 @media (max-width: 920px) {
   .readingPaths {
-    top: -2.75rem;
     grid-column: 1;
   }
 
@@ -155,19 +98,7 @@
 }
 
 @media (max-width: 640px) {
-  .page {
-    padding: 1.25rem 1.25rem 13rem;
-  }
-
-  .header {
-    padding-right: 3.2rem;
-  }
-
   .main {
     margin-top: 3rem;
-  }
-
-  .footer {
-    padding: 4rem 1.25rem max(1.25rem, env(safe-area-inset-bottom));
   }
 }

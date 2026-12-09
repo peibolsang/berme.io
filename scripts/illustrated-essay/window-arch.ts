@@ -7,7 +7,7 @@ import {
   landscapeArch,
   portraitArch,
   type ArchProof,
-} from "../../app/experiments/after-the-engineer-leaves/arch-proofs";
+} from "../../app/stories/after-the-engineer-leaves/arch-proofs";
 
 
 const root = join(process.cwd(), "public/illustrations/after-the-engineer-leaves");

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { originalArticle, plates } from "../app/experiments/after-the-engineer-leaves/essay";
+import { originalArticle, plates } from "../app/stories/after-the-engineer-leaves/essay";
 import doorway from "../app/stories/after-the-engineer-leaves/cover.webp";
 import { scenes } from "../app/stories/the-weight-of-a-line/scenes";
 import { coverScene as solarCover, solarDisc } from "../app/stories/a-spot-on-the-sun/scenes";

@@ -3,8 +3,8 @@
 import sharp from "sharp";
 import { subjects } from "./subjects";
 import { join } from "node:path";
-import { directions, type Cue } from "../../app/experiments/after-the-engineer-leaves/direction";
-import { plates } from "../../app/experiments/after-the-engineer-leaves/essay";
+import { directions, type Cue } from "../../app/stories/after-the-engineer-leaves/direction";
+import { plates } from "../../app/stories/after-the-engineer-leaves/essay";
 
 const root = join(process.cwd(), "public/illustrations/after-the-engineer-leaves");
 const clamp = (v: number) => Math.min(1, Math.max(0, v));

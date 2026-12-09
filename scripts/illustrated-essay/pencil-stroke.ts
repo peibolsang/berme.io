@@ -7,8 +7,8 @@ import {
   paperCoordinates,
   pencilPrints,
   type PaperPlane,
-} from "../../app/experiments/after-the-engineer-leaves/pencil-stroke";
-import type { Point } from "../../app/experiments/after-the-engineer-leaves/direction";
+} from "../../app/stories/after-the-engineer-leaves/pencil-stroke";
+import type { Point } from "../../app/stories/after-the-engineer-leaves/direction";
 
 const root = join(process.cwd(), "public/illustrations/after-the-engineer-leaves");
 const clamp = (n: number) => Math.min(1, Math.max(0, n));

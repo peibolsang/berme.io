@@ -32,7 +32,7 @@ No test framework is currently configured. If you add tests, document the runner
 
 ## Features Implemented
 - GitHub Issues CMS: posts are issues labeled `published` in `GITHUB_OWNER/GITHUB_REPO`.
-- Pinned posts: GitHub pinned issues (GraphQL) are surfaced as a Featured section on the homepage.
+- The Studio Wall homepage has three illustrated scenes. Pinned posts appear in the Markdown edition of the Writing index.
 - Permalinks: `/{year}/{month}/{day}/{slug}` with redirects for date-only routes.
 - Markdown rendering with GFM + sanitization + syntax highlighting.
 - Post labels rendered as chips (excluding `published`).
@@ -45,7 +45,7 @@ No test framework is currently configured. If you add tests, document the runner
 - Rendering model:
   - Post pages (`app/[year]/[month]/[day]/[slug]/page.tsx`) and view pages (`app/views/[slug]/page.tsx`) are statically generated (`dynamic = "force-static"` + `generateStaticParams`).
   - `/now` is also static (`dynamic = "force-static"`), but without params.
-  - Home (`app/page.tsx`) is server-rendered from cached data fetchers.
+  - Home (`app/page.tsx`) statically renders the Studio Wall using local artwork.
 - Data caches (`unstable_cache`, TTL = `REVALIDATE_SECONDS`, default `3600`):
   - `lib/github.ts`: `getAllBlogIssues`, `getPinnedIssueNumbers`, `getIssuesWithParents`, `getGithubUser`.
   - `lib/posts.ts`: `getAllPosts` (`tags: ["posts"]`).

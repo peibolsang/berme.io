@@ -2,7 +2,7 @@
 // Each matte has a few clear pixels around its photographed edge for the excursion.
 import sharp from "sharp";
 import { join } from "node:path";
-import { breezeCuts } from "../../app/experiments/after-the-engineer-leaves/breeze";
+import { breezeCuts } from "../../app/stories/after-the-engineer-leaves/breeze";
 
 const root = join(process.cwd(), "public/illustrations/after-the-engineer-leaves");
 const shapes: Record<string, string> = {
