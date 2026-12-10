@@ -16,9 +16,9 @@ export const scenes = [
     text: "I make sense of technological change in software. When our tools help us do more, I’m interested in what we choose to build and how we bring taste, judgment, and care to that work.",
   },
   {
-    art: "walkway", id: "selected-writing", label: "In the studio now",
+    art: "walkway", id: "selected-writing", label: "Stories",
     description: "Beyond the doorway, birds glide above a twisting blue walkway by day. Ink stars mark the night sky. The figure stands on the near edge of the walkway. The sun hangs inside the loop. Two graphite lines extend left from the counterweight and fade into the sky.",
-    text: "When building gets faster, how do we decide what deserves the time?",
+    text: "An idea that once took a week to try can now take an afternoon. Once we’ve seen what’s possible, how do we decide what deserves the time?",
   },
 ] as const;
 

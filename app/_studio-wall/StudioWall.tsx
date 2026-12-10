@@ -174,8 +174,8 @@ export function StudioWall() {
                 {i === 2 && (
                   <>
                     <h2 className={styles.lead}>{text}</h2>
-                    <Link className={styles.studioLink} href="/now" onNavigate={departTo("/now")}>
-                      In the studio now{"\u00a0"}<ArrowRightIcon aria-hidden="true" />
+                    <Link className={styles.studioLink} href="/stories" onNavigate={departTo("/stories")}>
+                      Explore the stories{"\u00a0"}<ArrowRightIcon aria-hidden="true" />
                     </Link>
                   </>
                 )}
