@@ -27,7 +27,7 @@ export const theWeightOfALine = {
 export const aSpotOnTheSun = {
   href: "/stories/a-spot-on-the-sun",
   title: solarCover.text,
-  subtitle: solarCover.body,
+  subtitle: "On standing on the shoulders of giants",
   cover: solarDisc.image,
   coverAlt: solarDisc.alt,
   originalArticle: "/2026/08/07/own-the-deterministic-core",

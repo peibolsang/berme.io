@@ -18,7 +18,7 @@ export const scenes = [
   {
     art: "walkway", id: "selected-writing", label: "Stories",
     description: "Beyond the doorway, birds glide above a twisting blue walkway by day. Ink stars mark the night sky. The figure stands on the near edge of the walkway. The sun hangs inside the loop. Two graphite lines extend left from the counterweight and fade into the sky.",
-    text: "An idea that once took a week to try can now take an afternoon. Once we’ve seen what’s possible, how do we decide what deserves the time?",
+    text: "I used to keep my ideas in a notebook. These days, it’s often easier to try one out than to put it into words. Once we’ve seen what’s possible, how do we decide what deserves our time?",
   },
 ] as const;
 
