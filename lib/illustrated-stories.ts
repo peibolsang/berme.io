@@ -4,6 +4,7 @@ import doorway from "../app/stories/after-the-engineer-leaves/cover.webp";
 import { scenes } from "../app/stories/the-weight-of-a-line/scenes";
 import { coverScene as solarCover, solarDisc } from "../app/stories/a-spot-on-the-sun/scenes";
 import { pianoCover } from "../app/stories/the-other-end-of-the-room/scenes";
+import { ferryCover } from "../app/stories/the-ferry-bell/scenes";
 
 const cover = plates[0];
 export const afterTheEngineerLeaves = {
@@ -42,7 +43,17 @@ export const theOtherEndOfTheRoom = {
   originalArticle: "/2026/04/16/hacking-the-learning-curve-with-coding-agents",
 };
 
-export const illustratedStories = [theOtherEndOfTheRoom, aSpotOnTheSun, theWeightOfALine, afterTheEngineerLeaves];
+export const theFerryBell = {
+  href: "/stories/the-ferry-bell",
+  title: ferryCover.text,
+  subtitle: "On making yourself unnecessary",
+  cover: ferryCover.image,
+  fullBleed: true,
+  coverAlt: ferryCover.alt,
+  originalArticle: "/2026/01/18/the-infinite-product-manager-principles-for-the-long-game",
+};
+
+export const illustratedStories = [theFerryBell, theOtherEndOfTheRoom, aSpotOnTheSun, theWeightOfALine, afterTheEngineerLeaves];
 
 export function illustratedStoryMetadata(
   story: (typeof illustratedStories)[number],

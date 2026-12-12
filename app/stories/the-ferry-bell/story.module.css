@@ -1,0 +1,136 @@
+.book {
+  container: ferry-story / inline-size;
+  --font-essay-display: var(--font-geist-serif);
+}
+.print { display: contents; --focal: var(--wide); }
+
+/* Pick up the violet shadows in the print. The wash follows the words
+   and lifts off with them, leaving just the paint during a turn. */
+.book [data-print] {
+  --left: var(--gutter);
+  --measure: 37%;
+  --letterpress: var(--cream);
+  --ink: 14 17 51;
+  --pool: 52%;
+  --wash: radial-gradient(ellipse var(--spread, 56%) 78% at 12% var(--pool),
+    rgb(var(--ink) / .81), rgb(var(--ink) / .64) 44%, transparent 90%);
+}
+.book [data-print]:is([data-print="drawing"], [data-print="council"], [data-print="water"], [data-print="cart"]) {
+  --ink: 44 12 35;
+}
+.book :is([data-kind="cover"], [data-print="bend"], [data-print="loaves"], [data-print="queue"], [data-print="bridge"]) {
+  --v-align: flex-end;
+  --footroom: max(calc(var(--foot) + 1.5rem), 13svh);
+  --pool: 78%;
+}
+.book [data-kind="cover"] { --measure: 52%; --spread: 63%; }
+.book :is([data-print="timber"], [id="summer"], [data-print="cart"]) {
+  --v-align: flex-start;
+  --headroom: max(calc(var(--mast) + 1.5rem), 17svh);
+  --pool: 28%;
+}
+.book [id="summer"] { --measure: 47%; --ink: 48 10 32; }
+.book [data-copy] {
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 5px rgb(var(--ink) / .36);
+}
+.book [data-copy] h1 {
+  font-size: clamp(3.35rem, min(7.7vw, 12.5svh), 10rem);
+  letter-spacing: -.055em;
+}
+.book [data-copy] h2 {
+  max-width: 24ch;
+  font-size: clamp(1.55rem, min(3.3vw, 5.7svh), 4.5rem);
+  font-weight: 550;
+  line-height: 1.1;
+}
+.book [data-copy] p {
+  max-width: 34ch;
+  font-size: clamp(1.05rem, 1.54vw, 1.65rem);
+  font-weight: 475;
+  line-height: 1.45;
+}
+.book [data-print="council"] [data-copy] p { margin-top: .75em; }
+.book [data-copy] a { text-shadow: none; }
+
+@media (min-aspect-ratio: 1.001/1) and (max-aspect-ratio: 1.4/1) {
+  .book [data-print="council"], .book [data-print="drawing"] { --measure: 34%; }
+  .book [data-print="timber"] { --headroom: 12svh; }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .print { --focal: var(--tall); }
+  .book [data-print][id] {
+    --left: var(--gutter);
+    --measure: calc(100% - 2 * var(--gutter));
+    --headroom: max(calc(var(--mast) + 1.35rem), 12svh);
+    --footroom: 45svh;
+    --v-align: flex-start;
+    --wash: linear-gradient(to bottom, rgb(var(--ink) / .43), rgb(var(--ink) / .7) 25%,
+      rgb(var(--ink) / .59) 38%, transparent 56%);
+  }
+  .book[data-pinned="false"] [data-print][id] {
+    --wash: linear-gradient(rgb(var(--ink) / .65) calc(100% - 44svh), transparent calc(100% - 29svh));
+  }
+  .book [data-copy] h1 {
+    max-width: none;
+    font-size: clamp(2.8rem, min(13.7vw, 8svh), 6.6rem);
+  }
+  .book [data-copy] h2 {
+    max-width: 31ch;
+    font-size: clamp(1.4rem, min(7.45vw, 4svh), 2.85rem);
+  }
+  .book [data-copy] p {
+    max-width: 38ch;
+    font-size: clamp(1rem, 2.8vw, 1.4rem);
+    line-height: 1.4;
+    margin-top: .75rem;
+  }
+  .book [data-copy] a { margin-top: .9rem; }
+}
+@media (max-aspect-ratio: 1/1) and (max-height: 740px) {
+  .book [data-print][id] { --headroom: calc(var(--mast) + .75rem); }
+  .book [data-copy] h1 { font-size: min(12vw, 7svh); }
+  .book [data-copy] h2 { font-size: 1.35rem; }
+  .book [data-print] [data-copy] p { margin-top: .55rem; }
+  .book [data-kind="cover"] [data-copy] div { margin-top: .75rem; }
+  .book [data-copy] a { margin-top: .6rem; }
+}
+@media (min-aspect-ratio: 3/4) and (max-aspect-ratio: 1/1) {
+  .book [data-copy] :is(h1, h2, p) { max-width: none; }
+}
+@media (max-aspect-ratio: 1/1) and (max-height: 650px) {
+  .book [data-print="council"][id] { --wash: linear-gradient(rgb(var(--ink) / .65) 47%, transparent 60%); }
+  .book [data-print="council"] [data-copy] p { line-height: 1.3; margin-top: .45rem; }
+}
+@media (min-aspect-ratio: 1.001/1) and (max-height: 540px) {
+  .book [data-print][id] {
+    --measure: 40%;
+    --left: 4%;
+    --headroom: calc(var(--mast) + .5rem);
+    --footroom: calc(var(--foot) + .5rem);
+  }
+  .book [data-copy] h1 { font-size: clamp(1.9rem, 9.5svh, 3.2rem); }
+  .book [data-copy] h2 { font-size: clamp(1.12rem, 4.8svh, 1.6rem); }
+  .book [data-print] [data-copy] p { font-size: 1rem; line-height: 1.3; margin-top: .5rem; }
+  .book [data-copy] a, .book [data-kind="cover"] [data-copy] div { margin-top: .6rem; }
+  .book [data-copy] a { font-size: .875rem; gap: .45rem; padding-inline: .8rem; }
+}
+@media (max-width: 660px) {
+  .book footer nav a { width: clamp(16px, 8vw - 12px, 28px); }
+}
+@container ferry-story (max-width: 19.5rem) {
+  .book header nav img { display: block; }
+  .book header nav a:first-child span,
+  .book footer > a span { display: none; }
+  .book header nav a:last-child span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .book header nav a,
+  .book footer > a { min-width: 44px; justify-content: center; }
+  .book header > div > a { width: auto; padding-inline: .35rem; }
+}
