@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import type { ContentIndexDocument, ContentIndexItem } from "../lib/content-index";
+import { searchContent } from "../lib/content-search";
+import type { ContentIndexDocument } from "../lib/content-index";
 
 type WebMcpTool = {
   name: string;
@@ -55,7 +56,8 @@ const getContentIndex = async () => {
         }
         return (await response.json()) as ContentIndexDocument;
       })
-      .catch(() => null);
+      .catch(() => null)
+      .finally(() => { contentIndexPromise = null; });
   }
 
   return contentIndexPromise;
@@ -84,18 +86,12 @@ const navigateTo = (path: string) => {
 const normalizeQuery = (value: unknown) =>
   typeof value === "string" ? value.trim().toLowerCase() : "";
 
-const buildSearchText = (item: ContentIndexItem) =>
-  [item.title, item.summary, item.excerpt, item.event, item.location, ...(item.labels ?? [])]
-    .filter((value): value is string => typeof value === "string" && value.trim().length > 0)
-    .join(" ")
-    .toLowerCase();
-
 const createTools = (): WebMcpTool[] => [
   {
     name: "berme.search_content",
     title: "Search berme.io content",
     description:
-      "Search posts, views, and conference entries on berme.io using the site's structured content index. Returns matching canonical URLs without navigating.",
+      "Search pages, stories, posts, views and talks on berme.io using the site's structured content index. Returns matching canonical URLs without navigating.",
     annotations: {
       readOnlyHint: true,
     },
@@ -109,7 +105,7 @@ const createTools = (): WebMcpTool[] => [
         },
         kind: {
           type: "string",
-          enum: ["all", "post", "view", "conference"],
+          enum: ["all", "post", "view", "conference", "story", "page"],
           description: "Optional content type filter.",
           default: "all",
         },
@@ -127,7 +123,8 @@ const createTools = (): WebMcpTool[] => [
     async execute(input) {
       const query = normalizeQuery(input.query);
       const kind =
-        input.kind === "post" || input.kind === "view" || input.kind === "conference"
+        input.kind === "post" || input.kind === "view" || input.kind === "conference" ||
+        input.kind === "story" || input.kind === "page"
           ? input.kind
           : "all";
       const limit =
@@ -150,30 +147,17 @@ const createTools = (): WebMcpTool[] => [
         };
       }
 
-      const filtered = contentIndex.items
-        .filter((item) => kind === "all" || item.type === kind)
-        .map((item) => ({
-          item,
-          score: buildSearchText(item).includes(query)
-            ? (item.title.toLowerCase().includes(query) ? 2 : 1)
-            : 0,
-        }))
-        .filter((entry) => entry.score > 0)
-        .sort((left, right) => {
-          if (right.score !== left.score) {
-            return right.score - left.score;
-          }
-          return left.item.title.localeCompare(right.item.title);
-        })
-        .slice(0, limit)
-        .map(({ item }) => ({
-          id: item.id,
-          type: item.type,
-          title: item.title,
-          url: relativePathFromUrl(item.htmlUrl) ?? item.htmlUrl,
-          summary: item.summary ?? item.excerpt ?? null,
-          labels: item.labels,
-        }));
+      const candidates = contentIndex.items.filter((item) => kind === "all" || item.type === kind);
+      const filtered = searchContent(candidates, query, limit).map((item) => ({
+        id: item.id,
+        type: item.type,
+        title: item.title,
+        url: relativePathFromUrl(item.htmlUrl) ?? item.htmlUrl,
+        markdownUrl: item.markdownUrl,
+        originalArticle: item.originalArticle,
+        summary: item.summary ?? item.excerpt ?? null,
+        labels: item.labels,
+      }));
 
       return {
         ok: true,

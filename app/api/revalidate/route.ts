@@ -148,6 +148,7 @@ const aggregatePaths = [
   "/books",
   "/videos",
   "/talks",
+  "/graph",
   "/feed.xml",
   "/sitemap.xml",
   "/sitemap.md",
@@ -172,14 +173,18 @@ const revalidateNow = async () => {
   await Promise.all([
     revalidatePath("/"),
     revalidatePath("/now"),
-    revalidateTag("now", "max"),
+    revalidatePath("/now.md"),
+    revalidatePath("/api/content-markdown/now"),
+    revalidateTag("now", { expire: 0 }),
   ]);
 };
 
 const revalidateCurrentlyWriting = async () => {
   await Promise.all([
     revalidatePath("/now"),
-    revalidateTag("now-writing", "max"),
+    revalidatePath("/now.md"),
+    revalidatePath("/api/content-markdown/now"),
+    revalidateTag("now-writing", { expire: 0 }),
   ]);
 };
 
@@ -203,8 +208,9 @@ export async function POST(request: Request) {
     // Invalidate on every default-branch push, including force pushes and truncated
     // commit lists where GitHub may omit changes to the videos directory.
     revalidateTag("videos", { expire: 0 });
-    revalidatePath("/videos");
-    return Response.json({ revalidated: ["/videos"] });
+    const paths = ["/videos", "/videos.md", "/sitemap.json", "/sitemap.xml", "/sitemap.md"];
+    paths.forEach((path) => revalidatePath(path));
+    return Response.json({ revalidated: paths });
   }
   const revalidated: string[] = [];
   let posts: Awaited<ReturnType<typeof getAllPosts>> | null = null;
@@ -339,7 +345,7 @@ export async function POST(request: Request) {
           payload.issue?.labels,
         );
         const issueCachedAsContent = await issueExistsInContentCaches(issueNumber);
-        if (issueShouldBeContent || issueCachedAsContent) {
+        if (label === "published" || issueShouldBeContent || issueCachedAsContent) {
           await revalidateIssueContent(issueNumber, payload.issue);
         }
       }

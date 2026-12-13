@@ -1,13 +1,8 @@
 import { getContentIndex } from "../../lib/content-index";
 
-export const revalidate = 3600;
-
 export async function GET() {
-  const index = await getContentIndex();
-
-  return Response.json(index, {
-    headers: {
-      "Cache-Control": `public, s-maxage=${revalidate}, stale-while-revalidate=${revalidate}`,
-    },
+  // The underlying CMS reads are tag-cached. Avoid a second stale copy at the edge.
+  return Response.json(await getContentIndex(), {
+    headers: { "Cache-Control": "no-store" },
   });
 }

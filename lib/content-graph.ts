@@ -244,7 +244,7 @@ const fetchContentGraph = async (): Promise<CachedContentGraph> => {
   return buildGraphIndex(snapshots);
 };
 
-const getCachedContentGraph = unstable_cache(
+export const getCachedContentGraph = unstable_cache(
   fetchContentGraph,
   ["content-graph-v2", contentVisibilityCacheKey],
   {

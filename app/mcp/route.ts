@@ -3,7 +3,7 @@ export async function GET() {
     {
       error: "MCP transport not enabled",
       message:
-        "This endpoint is reserved for a future MCP streamable HTTP server. Discovery metadata is available at /.well-known/mcp/server-card.json.",
+        "Use /.well-known/api-catalog for public search and content discovery.",
     },
     {
       status: 501,

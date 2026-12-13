@@ -1,3 +1,4 @@
+import { searchDiscovery } from "../lib/agent-discovery";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
@@ -26,6 +27,9 @@ const description =
   "Writing and videos by Pablo Bermejo on technological change in software and what it means for the people doing the work.";
 
 export const metadata: Metadata = {
+  other: Object.fromEntries(
+    Object.entries(searchDiscovery).map(([key, value]) => [`agent:${key}`, value]),
+  ),
   metadataBase: new URL(siteUrl),
   title: {
     default: "Pablo Bermejo",

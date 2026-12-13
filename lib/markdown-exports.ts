@@ -1,3 +1,4 @@
+import { searchFrontMatter } from "./agent-discovery";
 import type { Book, Conference, Post, View } from "../types";
 import type { GitHubComment } from "./github";
 
@@ -42,14 +43,17 @@ export const createMarkdownResponse = (
   markdown: string,
   init?: Omit<ResponseInit, "headers"> & {
     headers?: HeadersInit;
+    includeDiscovery?: boolean;
   },
 ) => {
-  const headers = new Headers(init?.headers);
+  const { includeDiscovery = true, ...options } = init ?? {};
+  if (includeDiscovery) markdown = searchFrontMatter + markdown;
+  const headers = new Headers(options.headers);
   headers.set("Content-Type", MARKDOWN_CONTENT_TYPE);
   headers.set("Vary", mergeVaryHeader(headers.get("Vary"), "Accept"));
   headers.set("x-markdown-tokens", String(estimateMarkdownTokens(markdown)));
   return new Response(markdown, {
-    ...init,
+    ...options,
     headers,
   });
 };
@@ -66,7 +70,8 @@ const buildLinkList = (entries: Array<{ title: string; url: string; detail?: str
     : "_None._";
 
 export const toMarkdownUrl = (url: string) => {
-  if (!url || url === "/" || url.endsWith(".md")) {
+  if (url === "/") return "/index.md";
+  if (!url || url.endsWith(".md")) {
     return url;
   }
   return `${url.replace(/\/$/, "")}.md`;
@@ -235,6 +240,10 @@ export const buildHomeMarkdownDocument = ({
     "- [Views](/views)",
     "- [Books](/books)",
     "- [Conferences](/talks)",
+    "- [Illustrated stories](/stories)",
+    "- [Videos](/videos)",
+    "- [About](/about)",
+    "- [Content graph](/graph)",
     activeView === "posts"
       ? joinSections([
           pinned.length > 0 ? "## Featured Posts" : null,

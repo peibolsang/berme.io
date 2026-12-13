@@ -34,8 +34,10 @@ Use this skill to orient yourself quickly on berme.io and retrieve the best mach
 
 ## Recommended discovery order
 
+For a specific topic, use \`GET /.well-known/search?q={query}\` with URL-encoded keywords. Each result links to the HTML and Markdown editions. Story results also link to the original article.
+
 1. Start with \`/llms.txt\` for a compact summary of the major public surfaces.
-2. Fetch \`/sitemap.json\` when you need a structured inventory of posts, views, and conferences with canonical HTML URLs.
+2. Fetch \`/sitemap.json\` when you need a structured inventory of posts, views, conferences, stories and pages with canonical HTML URLs.
 3. Use \`/sitemap.xml\` when you need canonical crawl-friendly URLs only.
 4. Open \`/now\` for the author's current focus.
 5. Use the content index routes when the request is category-oriented:
@@ -57,6 +59,7 @@ The site supports Markdown negotiation for:
 - post URLs
 - view URLs
 - conference URLs
+- illustrated stories and all other pages listed in the JSON index
 
 The response should use \`Content-Type: text/markdown\`.
 
@@ -133,7 +136,7 @@ Use this skill when the task is not just about facts from berme.io, but about so
 
 const postResearchSkillContent = `---
 name: berme-post-research
-description: Research berme.io posts, views, and conferences to answer topical questions or assemble reading lists. Use when asked to find site content on a theme, summarize relevant material, or connect related writing across the site.
+description: Research berme.io posts, views, conferences, stories and pages to answer topical questions or assemble reading lists. Use when asked to find site content on a theme, summarize relevant material, or connect related writing across the site.
 license: CC-BY-4.0
 compatibility: Works best with agents that can fetch JSON, HTML, and text/markdown from berme.io.
 metadata:
@@ -147,14 +150,14 @@ Use this skill to research the site's published content before answering questio
 
 ## Primary sources on the site
 
-- \`/sitemap.json\`: best machine-readable inventory of posts, views, and conferences
+- \`/sitemap.json\`: best machine-readable inventory of posts, views, conferences, stories and pages
 - \`/sitemap.xml\`: canonical URL list
 - \`/llms.txt\`: quick site overview
 - canonical post, view, conference, and \`/now\` URLs
 
 ## Research workflow
 
-1. Start with \`/sitemap.json\`.
+1. Search with \`GET /.well-known/search?q={query}\` or fetch \`/sitemap.json\` for the whole inventory.
 2. Filter entries by title, summary, labels, event, and related content.
 3. Open the most relevant canonical URLs.
 4. Prefer \`Accept: text/markdown\` when you need clean reading and quoting context.
@@ -169,7 +172,7 @@ Use this skill to research the site's published content before answering questio
 
 ## Useful patterns
 
-- For topic lookup: search \`/sitemap.json\` first, then open the top 2-5 matching entries.
+- For topic lookup: use \`/.well-known/search?q={query}\` first, then open the top 2-5 matching entries.
 - For thematic synthesis: check whether a relevant \`/views/<slug>\` page already organizes the idea.
 - For recent context: inspect \`/now\`.
 - For talks or presentations: inspect \`conference\` entries.
@@ -199,7 +202,7 @@ const publishedSkills: PublishedSkill[] = [
   {
     name: "berme-post-research",
     description:
-      "Research berme.io posts, views, and conferences to answer topical questions or assemble reading lists. Use when asked to find site content on a theme, summarize relevant material, or connect related writing across the site.",
+      "Research berme.io posts, views, conferences, stories and pages to answer topical questions or assemble reading lists. Use when asked to find site content on a theme, summarize relevant material, or connect related writing across the site.",
     path: "/.well-known/agent-skills/skills/berme-post-research/SKILL.md",
     content: postResearchSkillContent,
   },

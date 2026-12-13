@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import { originalArticle, plates } from "../app/stories/after-the-engineer-leaves/essay";
 import doorway from "../app/stories/after-the-engineer-leaves/cover.webp";
 import { scenes } from "../app/stories/the-weight-of-a-line/scenes";
-import { coverScene as solarCover, solarDisc } from "../app/stories/a-spot-on-the-sun/scenes";
-import { pianoCover } from "../app/stories/the-other-end-of-the-room/scenes";
-import { ferryCover } from "../app/stories/the-ferry-bell/scenes";
+import { coverScene as solarCover, solarDisc, scenes as solarScenes } from "../app/stories/a-spot-on-the-sun/scenes";
+import { pianoCover, scenes as pianoScenes } from "../app/stories/the-other-end-of-the-room/scenes";
+import { ferryCover, scenes as ferryScenes } from "../app/stories/the-ferry-bell/scenes";
 
 const cover = plates[0];
 export const afterTheEngineerLeaves = {
+  scenes: plates,
   href: "/stories/after-the-engineer-leaves",
   title: cover.text,
   subtitle: cover.body,
@@ -17,6 +18,7 @@ export const afterTheEngineerLeaves = {
 };
 
 export const theWeightOfALine = {
+  scenes: scenes,
   href: "/stories/the-weight-of-a-line",
   title: scenes[0].text,
   subtitle: scenes[0].body!,
@@ -26,6 +28,7 @@ export const theWeightOfALine = {
 };
 
 export const aSpotOnTheSun = {
+  scenes: solarScenes,
   href: "/stories/a-spot-on-the-sun",
   title: solarCover.text,
   subtitle: "On standing on the shoulders of giants",
@@ -35,6 +38,7 @@ export const aSpotOnTheSun = {
 };
 
 export const theOtherEndOfTheRoom = {
+  scenes: pianoScenes,
   href: "/stories/the-other-end-of-the-room",
   title: pianoCover.text,
   subtitle: "On writing a first piece before a first piano lesson",
@@ -44,6 +48,7 @@ export const theOtherEndOfTheRoom = {
 };
 
 export const theFerryBell = {
+  scenes: ferryScenes,
   href: "/stories/the-ferry-bell",
   title: ferryCover.text,
   subtitle: "On making yourself unnecessary",

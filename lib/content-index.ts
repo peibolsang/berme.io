@@ -1,10 +1,14 @@
+import { getBooks } from "./books";
+import { illustratedStories } from "./illustrated-stories";
+import { getNowPost } from "./now";
+import { getVideos } from "./videos";
 import { getConferences } from "./conferences";
 import { toMarkdownUrl } from "./markdown-exports";
 import { getAllPosts } from "./posts";
 import { getBaseUrl } from "./site";
 import { getAllViews } from "./views";
 
-type ContentIndexItemType = "post" | "view" | "conference";
+type ContentIndexItemType = "post" | "view" | "conference" | "story" | "page";
 
 type RelatedContentLink = {
   id: string;
@@ -26,12 +30,14 @@ export type ContentIndexItem = {
   excerpt?: string;
   view?: RelatedContentLink | null;
   posts?: RelatedContentLink[];
+  originalArticle?: string;
+  keywords?: string[];
   event?: string;
   location?: string | null;
 };
 
 export type ContentIndexDocument = {
-  schemaVersion: "1.0";
+  schemaVersion: "2.0";
   generatedAt: string;
   baseUrl: string;
   site: {
@@ -102,17 +108,67 @@ const typeSortOrder: Record<ContentIndexItemType, number> = {
   post: 0,
   view: 1,
   conference: 2,
+  story: 3,
+  page: 4,
 };
 
 export const getContentIndex = async (): Promise<ContentIndexDocument> => {
-  const [baseUrl, posts, views, conferences] = await Promise.all([
+  const [baseUrl, posts, views, conferences, now, videos] = await Promise.all([
     getBaseUrl(),
     getAllPosts(),
     getAllViews(),
     getConferences(),
+    getNowPost(),
+    getVideos(),
   ]);
 
+  const lastChange = [
+    ...posts.map((post) => post.updatedAt ?? post.publishedAt),
+    ...views.map((view) => view.updatedAt),
+    ...conferences.map((talk) => talk.date),
+    ...videos.map((video) => video.publicationDate),
+    now?.updatedAt ?? now?.publishedAt,
+  ].map(toIsoDate).filter((date): date is string => !!date).sort().at(-1);
+
+  const page = (path: string, title: string, extra?: Partial<ContentIndexItem>): ContentIndexItem => ({
+    id: "page:" + (path.slice(1) || "home"),
+    type: "page",
+    title,
+    htmlUrl: baseUrl + path,
+    markdownUrl: baseUrl + toMarkdownUrl(path),
+    labels: [],
+    relatedLabels: [],
+    ...extra,
+  });
+
   const items: ContentIndexItem[] = [
+    page("/", "Pablo Bermejo", { summary: siteDescription, updatedAt: lastChange }),
+    page("/posts", "Posts"),
+    page("/views", "Views"),
+    page("/books", "Books", { keywords: getBooks().map((book) => book.title) }),
+    page("/talks", "Conference talks"),
+    page("/videos", "Videos", {
+      keywords: videos.map((video) => video.title),
+      updatedAt: toIsoDate(videos[0]?.publicationDate),
+    }),
+    page("/about", "About Pablo Bermejo", { summary: siteDescription }),
+    page("/graph", "Content graph", { updatedAt: lastChange }),
+    page("/stories", "Illustrated stories"),
+    ...(now ? [page("/now", "Now", {
+      summary: now.title,
+      updatedAt: toIsoDate(now.updatedAt ?? now.publishedAt),
+    })] : []),
+    ...illustratedStories.map((story) => {
+      const article = posts.find((post) => post.url === story.originalArticle);
+      return page(story.href, story.title, {
+        id: "story:" + story.href.slice("/stories/".length),
+        type: "story",
+        summary: story.subtitle,
+        originalArticle: baseUrl + story.originalArticle,
+        relatedLabels: article ? visiblePostLabels(article.labels) : [],
+        keywords: article ? [article.title] : [],
+      });
+    }),
     ...posts.map((post) => {
       const labels = visiblePostLabels(post.labels);
       const view =
@@ -185,7 +241,7 @@ export const getContentIndex = async (): Promise<ContentIndexDocument> => {
   });
 
   return {
-    schemaVersion: "1.0",
+    schemaVersion: "2.0",
     generatedAt: new Date().toISOString(),
     baseUrl,
     site: {
