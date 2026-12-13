@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Playfair_Display } from "next/font/google";
+import { GeistSerif } from "geist/font/serif/variable";
 import { BackLink } from "../../../components/BackLink";
 import { CommandActionsPalette } from "../../../components/CommandActionsPalette";
 import { ConferencePdfViewerClient } from "../../../components/ConferencePdfViewerClient";
@@ -51,11 +51,6 @@ const toViewerPdfPath = (pdfPath: string) => {
   }
   return pdfPath;
 };
-
-const playfairDisplay = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-playfair-display",
-});
 
 export const dynamic = "force-static";
 
@@ -180,7 +175,7 @@ export default async function ConferenceDetailPage({ params }: PageProps) {
           <h1
             className={`${
               conference.draft ? "mt-3" : "mt-6"
-            } text-4xl font-semibold sm:text-6xl ${playfairDisplay.className}`}
+            } text-4xl font-semibold sm:text-6xl ${GeistSerif.variable} font-editorial`}
           >
             {conference.title}
           </h1>

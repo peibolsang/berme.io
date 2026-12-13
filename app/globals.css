@@ -32,6 +32,10 @@
   --foreground: #e2e8f0;
 }
 
+.font-editorial {
+  font-family: var(--font-geist-serif), Georgia, serif;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);

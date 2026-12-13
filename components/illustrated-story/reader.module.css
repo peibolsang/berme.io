@@ -1,6 +1,8 @@
-.reader {
+.reader, .articleMasthead {
   --gutter: clamp(1.25rem, 4.7vw, 6rem);
   --mast: clamp(3.5rem, 7.5svh, 5rem);
+}
+.reader {
   --foot: clamp(3.5rem, 7.5svh, 5rem);
   --cream: #fff7e6;
   --charcoal: #241e19;
@@ -71,7 +73,7 @@
 }
 .copy { min-width: 0; }
 .reader :is(.title, .heading, .quote, .body, .byline) {
-  font-family: var(--font-essay-display), Georgia, serif;
+  font-family: var(--font-geist-serif), Georgia, serif;
   font-weight: 600;
 }
 .title, .heading, .quote { margin: 0; text-wrap: balance; }
@@ -185,6 +187,12 @@
   padding-bottom: 1.25rem;
   background: linear-gradient(to bottom, rgb(30 24 20 / .79), rgb(30 24 20 / .52) 54%, transparent);
 }
+.articleMasthead {
+  color: var(--foreground);
+  background: transparent;
+}
+:global(html[data-theme="light"]) .articleMasthead img { filter: invert(1); }
+.articleMasthead a:focus-visible { outline: 2px solid var(--berme-color-accent); outline-offset: 3px; }
 .footer {
   bottom: 0;
   height: calc(var(--foot) + .85rem);
@@ -284,7 +292,7 @@
 
 /* The vertical editions have their own physical surfaces for type. */
 @media (max-aspect-ratio: 1/1) {
-  .reader { --gutter: clamp(1.15rem, 5.8vw, 3.5rem); }
+  .reader, .articleMasthead { --gutter: clamp(1.15rem, 5.8vw, 3.5rem); }
   .sheet[data-print] {
     --left: var(--gutter); --measure: calc(100% - var(--gutter) * 2);
     --focal: 50% 50%; --v-align: flex-end;

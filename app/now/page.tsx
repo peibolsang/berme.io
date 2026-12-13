@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { Playfair_Display } from "next/font/google";
+import { GeistSerif } from "geist/font/serif/variable";
 import { getCurrentlyWritingIssues, getNowPost } from "../../lib/now";
 import { getIssueComments } from "../../lib/comments";
 import type { GitHubComment } from "../../lib/github";
@@ -18,11 +18,6 @@ const formatDate = (iso: string) => {
     timeZone: "UTC",
   });
 };
-
-const playfairDisplay = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-playfair-display",
-});
 
 const formatLabels = (labels: string[]) =>
   labels.filter(
@@ -123,7 +118,7 @@ export default async function NowPage() {
           <div className="mx-auto w-full max-w-2xl">
             <BackLink />
             <h1
-              className={`mt-6 text-4xl font-semibold sm:text-6xl ${playfairDisplay.className}`}
+              className={`mt-6 text-4xl font-semibold sm:text-6xl ${GeistSerif.variable} font-editorial`}
             >
               {post.title}
             </h1>

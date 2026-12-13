@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
+import { ReaderMasthead } from "../ReaderMasthead";
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
-import { ArrowDownIcon, ArrowLeftIcon, ArrowRightIcon, ArrowTopRightIcon, ArrowUpIcon, PauseIcon, PlayIcon } from "@radix-ui/react-icons";
+import { ArrowDownIcon, ArrowRightIcon, ArrowTopRightIcon, ArrowUpIcon, PauseIcon, PlayIcon } from "@radix-ui/react-icons";
 import { useReaderFilm, type FilmShot, type StoryFilm } from "./useReaderFilm";
 import type { ReactNode } from "react";
 import styles from "./reader.module.css";
@@ -99,17 +99,7 @@ export function IllustratedReader<Plate extends ReaderPlate, Shot extends FilmSh
       <noscript>
         <style>{`.${styles.footer}, .${styles.motionControl} { display: none; }`}</style>
       </noscript>
-      <header className={styles.masthead}>
-        <nav className={styles.storyNav} aria-label="Story navigation">
-          <Link href="/" className={styles.wordmark} aria-label="berme.io home">
-            <Image src="/pblogo.png" width={34} height={34} alt="" />
-            <span>berme.io</span>
-          </Link>
-          <Link href="/stories" className={styles.storiesLink}>
-            <ArrowLeftIcon aria-hidden="true" />
-            <span>Illustrated stories</span>
-          </Link>
-        </nav>
+      <ReaderMasthead>
         <div className={styles.tools}>
           <Link href={originalArticle} className={styles.source} title="Read the full essay">
             Essay
@@ -125,7 +115,7 @@ export function IllustratedReader<Plate extends ReaderPlate, Shot extends FilmSh
             {playing ? <PauseIcon /> : <PlayIcon />}
           </button>
         </div>
-      </header>
+      </ReaderMasthead>
 
       <canvas className={styles.film} ref={screenRef} aria-hidden="true" />
       {plates.map((plate, index) => (

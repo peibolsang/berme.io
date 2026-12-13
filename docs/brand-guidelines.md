@@ -96,7 +96,7 @@ Avoid amber gradients, large amber backgrounds, decorative glows, and several co
 
 ### Families
 
-- **Editorial display:** Playfair Display, weight `600`. Use for detail-page titles only.
+- **Editorial display:** Geist Serif, weight `600`. Use for detail-page titles only.
 - **Interface and reading:** Geist Sans. Use for navigation, body copy, lists, metadata, controls, and most headings.
 - **Utility and instruments:** Geist Mono. Use for diagrams, counters, code, technical labels, and compact data. Use it with restraint.
 
@@ -106,7 +106,7 @@ Do not introduce another font family without an explicit identity decision.
 
 | Role | Recommended treatment |
 | --- | --- |
-| Detail-page title | Playfair Display, `text-4xl sm:text-6xl`, `font-semibold` |
+| Detail-page title | Geist Serif, `text-4xl sm:text-6xl`, `font-semibold` |
 | Special route hero | Geist Sans, `text-4xl sm:text-5xl`, `font-semibold`, `tracking-tight` |
 | Site identity | Geist Sans, `text-2xl`, `font-semibold`, `tracking-tight` |
 | Markdown `h1` | `text-3xl`, `font-semibold` |
@@ -118,7 +118,7 @@ Do not introduce another font family without an explicit identity decision.
 | Metadata | `text-xs`, `zinc-400` |
 | Utility label | `10–12px`, `font-semibold`, uppercase, tracking `0.16–0.2em` |
 
-Headings use approximately `-0.02em` letter spacing. Playfair titles keep their natural serif rhythm. Utility labels may use wider tracking because they function as compact signposts.
+Headings use approximately `-0.02em` letter spacing. Geist Serif titles keep their natural serif rhythm. Utility labels may use wider tracking because they function as compact signposts.
 
 Uppercase belongs to short interface labels such as “Now,” “Links,” “Reading map,” and metadata categories. Avoid uppercase sentences and paragraph-length labels.
 

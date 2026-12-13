@@ -42,7 +42,7 @@
 .book [data-dateline] {
   display: block;
   margin-bottom: clamp(.85rem, 2svh, 1.4rem);
-  font-family: var(--font-essay-display), Georgia, serif;
+  font-family: var(--font-geist-serif), Georgia, serif;
   font-size: clamp(.85rem, 1vw, 1.02rem);
   font-weight: 500;
   line-height: 1.35;

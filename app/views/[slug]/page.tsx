@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { Playfair_Display } from "next/font/google";
+import { GeistSerif } from "geist/font/serif/variable";
 import { getAllViews, getViewBySlug } from "../../../lib/views";
 import { Markdown } from "../../../components/Markdown";
 import { BackLink } from "../../../components/BackLink";
@@ -29,11 +29,6 @@ const formatDate = (iso: string) => {
     timeZone: "UTC",
   });
 };
-
-const playfairDisplay = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-playfair-display",
-});
 
 export const generateMetadata = async ({
   params,
@@ -114,7 +109,7 @@ export default async function ViewPage({ params }: PageProps) {
           <h1
             className={`${
               view.draft ? "mt-3" : "mt-6"
-            } text-4xl font-semibold sm:text-6xl ${playfairDisplay.className}`}
+            } text-4xl font-semibold sm:text-6xl ${GeistSerif.variable} font-editorial`}
           >
             {view.title}
           </h1>

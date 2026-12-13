@@ -2,13 +2,13 @@ import coverStyles from "@/components/PostCover.module.css";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { Playfair_Display } from "next/font/google";
+import { GeistSerif } from "geist/font/serif/variable";
 import { getAllPosts, getPostByPermalink } from "../../../../../lib/posts";
 import { getIssueComments } from "../../../../../lib/comments";
 import type { GitHubComment } from "../../../../../lib/github";
 import { Markdown } from "../../../../../components/Markdown";
 import { config } from "../../../../../lib/config";
-import { BackLink } from "../../../../../components/BackLink";
+import { ReaderMasthead } from "@/components/ReaderMasthead";
 import { CommandActionsPalette } from "../../../../../components/CommandActionsPalette";
 import {
   extractMarkdownOutline,
@@ -37,11 +37,6 @@ const formatDate = (iso: string) => {
     timeZone: "UTC",
   });
 };
-
-const playfairDisplay = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-playfair-display",
-});
 
 const formatLabels = (labels: string[]) =>
   labels.filter((label) => label.toLowerCase() !== "published");
@@ -164,13 +159,8 @@ export default async function PostPage({ params }: PageProps) {
 
     return (
       <div className="min-h-screen px-6 py-16">
+        <ReaderMasthead article />
         <main className="mx-auto w-full max-w-2xl dark:bg-slate-800">
-          <Link
-            href="/posts"
-            className="text-xs text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
-          >
-            ← Back to writing
-          </Link>
           <h1 className="mt-6 text-2xl font-semibold">Pablo</h1>
           <p className="mt-4 text-sm text-zinc-600 dark:text-zinc-400">
             {isDev
@@ -186,6 +176,7 @@ export default async function PostPage({ params }: PageProps) {
   const companion = illustratedStories.find((story) => story.originalArticle === post.url);
   return (
     <div className="min-h-screen">
+      <ReaderMasthead article />
       <CommandActionsPalette
         title={post.title}
         url={post.url}
@@ -207,7 +198,7 @@ export default async function PostPage({ params }: PageProps) {
       />
       <section
         className={`bg-[var(--berme-color-canvas)] px-6 pb-6 ${
-          post.image ? "pt-0" : "pt-12"
+          post.image ? "pt-0" : "pt-[clamp(3.5rem,7.5svh,5rem)]"
         }`}
       >
         {post.image && (
@@ -221,7 +212,6 @@ export default async function PostPage({ params }: PageProps) {
           </div>
         )}
         <div className="relative mx-auto w-full max-w-2xl lg:max-w-[50rem]">
-          <BackLink href="/posts" label="Back to writing" />
           {post.draft ? (
             <div className="mt-6">
               <DraftBadge prominent />
@@ -230,7 +220,7 @@ export default async function PostPage({ params }: PageProps) {
           <h1
             className={`${
               post.draft ? "mt-3" : "mt-6"
-            } text-4xl font-semibold sm:text-6xl ${playfairDisplay.className}`}
+            } text-4xl font-semibold sm:text-6xl ${GeistSerif.variable} font-editorial`}
           >
             {post.title}
           </h1>

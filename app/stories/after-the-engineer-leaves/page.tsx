@@ -1,14 +1,9 @@
-import { Playfair_Display } from "next/font/google";
+import { GeistSerif } from "geist/font/serif/variable";
 import { IllustratedEssay } from "./IllustratedEssay";
 import { afterTheEngineerLeaves as story, illustratedStoryMetadata } from "../../../lib/illustrated-stories";
-
-const display = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-essay-display",
-});
 
 export const metadata = illustratedStoryMetadata(story);
 
 export default function StoryPage() {
-  return <IllustratedEssay fontClass={display.variable} />;
+  return <IllustratedEssay fontClass={GeistSerif.variable} />;
 }
