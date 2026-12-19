@@ -63,7 +63,7 @@ export const theBucketBrigade = {
   scenes: brigadeScenes,
   href: "/stories/the-bucket-brigade",
   title: brigadeScenes[0].text,
-  subtitle: "On knowing where to lend a hand",
+  subtitle: "On finding and elevating the constraint",
   cover: brigadeScenes[0].image,
   coverAlt: brigadeScenes[0].alt,
   originalArticle: "/2026/01/05/the-holiday-when-software-engineering-changed-forever",

@@ -21,7 +21,6 @@ export const scenes = [
   {
     id: "cover",
     caption: "The last drop",
-    dateline: "West Virginia",
     text: "The Bucket Brigade",
     body: "The pipe from the spring broke overnight. Soon the sheep will come up for a drink, and their trough is dry.",
     image: cover,
