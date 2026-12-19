@@ -3,17 +3,18 @@ import styles from "./reader.module.css";
 
 type PlateArt = { image: StaticImageData; portrait: StaticImageData; alt: string };
 
-export function PrintedPlate({ art, cover, movie, portraitMovie }: {
+export function PrintedPlate({ art, cover, movie, portraitMovie, portraitQuery = "(max-aspect-ratio: 1/1)" }: {
   art: PlateArt;
   cover: boolean;
   movie: string;
   portraitMovie: string;
+  portraitQuery?: string;
 }) {
   return (
     <>
       <div className={styles.artwork}>
         <picture>
-          <source media="(max-aspect-ratio: 1/1)" srcSet={art.portrait.src} />
+          <source media={portraitQuery} srcSet={art.portrait.src} />
           <Image
             src={art.image} alt={art.alt} fill sizes="100vw" unoptimized
             loading={cover ? "eager" : "lazy"} fetchPriority={cover ? "high" : undefined}

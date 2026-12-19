@@ -5,6 +5,7 @@ import { scenes } from "../app/stories/the-weight-of-a-line/scenes";
 import { coverScene as solarCover, solarDisc, scenes as solarScenes } from "../app/stories/a-spot-on-the-sun/scenes";
 import { pianoCover, scenes as pianoScenes } from "../app/stories/the-other-end-of-the-room/scenes";
 import { ferryCover, scenes as ferryScenes } from "../app/stories/the-ferry-bell/scenes";
+import { scenes as brigadeScenes } from "../app/stories/the-bucket-brigade/scenes";
 
 const cover = plates[0];
 export const afterTheEngineerLeaves = {
@@ -58,7 +59,17 @@ export const theFerryBell = {
   originalArticle: "/2026/01/18/the-infinite-product-manager-principles-for-the-long-game",
 };
 
-export const illustratedStories = [theFerryBell, theOtherEndOfTheRoom, aSpotOnTheSun, theWeightOfALine, afterTheEngineerLeaves];
+export const theBucketBrigade = {
+  scenes: brigadeScenes,
+  href: "/stories/the-bucket-brigade",
+  title: brigadeScenes[0].text,
+  subtitle: "On knowing where to lend a hand",
+  cover: brigadeScenes[0].image,
+  coverAlt: brigadeScenes[0].alt,
+  originalArticle: "/2026/01/05/the-holiday-when-software-engineering-changed-forever",
+};
+
+export const illustratedStories = [theBucketBrigade, theFerryBell, theOtherEndOfTheRoom, aSpotOnTheSun, theWeightOfALine, afterTheEngineerLeaves];
 
 export function illustratedStoryMetadata(
   story: (typeof illustratedStories)[number],

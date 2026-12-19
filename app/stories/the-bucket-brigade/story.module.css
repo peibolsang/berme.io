@@ -1,0 +1,212 @@
+.book {
+  --paper: #fdac88;
+  background: var(--paper);
+  isolation: isolate;
+}
+
+/* The paper and the twelve exposures in each loop were printed together.
+   Preserve that paper in both themes, including during a page turn. */
+.book[data-pinned] canvas, .book .print > :is(div, video) { filter: none; }
+.book > header {
+  color: var(--charcoal);
+  background: none;
+}
+.book > header img { content: url("/pblogoblack.png"); }
+.book > header :is(a, button):focus-visible { outline-color: currentColor; }
+:global(body):has(.book) :global(.theme-toggle) { color: var(--foreground); }
+:global(body):has(.book) :global(.theme-toggle) svg { color: #241e19; }
+
+/* Keep the controls clear of June at the top of the hill. */
+@media (min-aspect-ratio: 23/20) and (max-width: 1140px) {
+  .book > header { justify-content: flex-start; gap: clamp(.8rem, 3vw, 2.5rem); }
+}
+
+.print {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -2;
+}
+.book .print :is(img, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+/* Keep both landings on screen. On squarer pages continue the same
+   unprinted sky above the drawing instead of cropping the well or trough. */
+@media (min-aspect-ratio: 801/1000) and (max-aspect-ratio: 20/13),
+  (min-aspect-ratio: 23/20) and (max-width: 720px) and (max-height: 430px) {
+  .book::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--paper) url("./art/hill.webp") left top / max(430vw,460vh) auto;
+  }
+  .book canvas, .print {
+    top: auto;
+    bottom: 0;
+    height: min(var(--art-height, 100%), 65vw);
+    mask-image: linear-gradient(transparent, black 3.5%);
+  }
+}
+
+.book section[data-print] {
+  --left: 5.55%;
+  --measure: 36.5%;
+  --headroom: max(calc(var(--mast) + 1rem), 15svh);
+  --footroom: var(--foot);
+  --v-align: flex-start;
+  --letterpress: var(--charcoal);
+  --size: min(3.14vw, 5.72svh);
+  --body-size: clamp(1.05rem, min(1.59vw, 2.98svh), 2rem);
+  --wash: none;
+}
+.book [data-copy] { overflow-wrap: anywhere; }
+.book [data-copy] :is(h1, h2, p), .book [data-dateline] {
+  font-family: var(--font-geist-serif), Georgia, serif;
+  font-weight: 600;
+}
+.book [data-copy] h1 {
+  font-size: min(6.34vw, 10.7svh);
+  line-height: .97;
+  letter-spacing: -.058em;
+  max-width: 10ch;
+}
+.book [data-copy] h2 {
+  font-size: max(1.36rem, var(--size));
+  line-height: 1.045;
+  letter-spacing: -.042em;
+  text-wrap: balance;
+}
+.book [data-copy] p, .book [data-dateline] {
+  max-width: 38ch;
+  font-size: var(--body-size);
+  font-weight: 500;
+  line-height: 1.39;
+  text-wrap: pretty;
+  margin-top: .87em;
+}
+.book [data-copy] p + p { margin-top: .52em; }
+.book [data-dateline] { display: block; margin: 0 0 .58em; }
+.book [data-print][id="cover"] { --measure: 42%; }
+.book [data-print][id="cover"] [data-dateline] {
+  font: 550 clamp(.75rem, .94vw, 1rem)/1.4 var(--font-geist-mono), monospace;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  margin-bottom: 1.4em;
+}
+.book [data-print][id="cover"] [data-copy] p { max-width: 35ch; }
+
+.book [data-print]:is([id="nail"], [id="ewe"]) {
+  --v-align: flex-end;
+  --letterpress: var(--cream);
+  --measure: 34%;
+  --size: min(2.84vw, 5.2svh);
+  --headroom: var(--mast);
+  --footroom: max(16svh, var(--foot));
+  --wash: radial-gradient(ellipse 32% 29% at 20% 73%, rgb(8 28 41 / .51) 12%, transparent 92%);
+  text-shadow: 0 1px 5px rgb(8 28 41 / 38%);
+}
+
+.book [data-print][id="ewe"] { --footroom: max(10svh, var(--foot)); }
+.book [data-print][id="ewe"] a { text-shadow: none; }
+
+.book [data-print][id="halfway"] { --measure: 32%; --size: min(2.94vw, 5.4svh); }
+.book [data-print]:is([id="hill"], [id="rhythm"], [id="together"]) {
+  --measure: 26.5%;
+  --size: min(2.76vw, 5svh);
+  --headroom: max(calc(var(--mast) + .55rem), 12svh);
+}
+.book [data-print][id="pause"] { --measure: 39%; --size: min(2.95vw, 5.38svh); }
+.book [data-print][id="together"] { --measure: 34%; --size: min(2.64vw, 4.7svh); }
+.book [data-print][id="question"] { --measure: 34%; --size: min(4.55vw, 8.2svh); }
+
+@media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 3/2) {
+  .book [data-print][id] { --body-size: clamp(1rem, 1.76vw, 1.65rem); }
+}
+@media (min-aspect-ratio: 801/1000) and (max-aspect-ratio: 23/20) {
+  .book [data-print][id] {
+    --left: 5.55%;
+    --measure: 48%;
+    --headroom: max(calc(var(--mast) + 1rem), 11svh);
+    --footroom: var(--foot);
+    --v-align: flex-start;
+    --letterpress: var(--charcoal);
+    --size: 3.85vw;
+    --body-size: clamp(1rem, 2.1vw, 1.65rem);
+    --wash: none;
+    text-shadow: none;
+  }
+  .book [data-print][id="cover"] { --measure: 54%; }
+  .book [data-copy] h1 { font-size: 8vw; }
+}
+@media (max-aspect-ratio: 4/5) {
+  .book [data-print][id] {
+    --headroom: max(calc(var(--mast) + .75rem), 9.8svh);
+    --footroom: var(--foot);
+    --measure: calc(100% - 2 * var(--gutter));
+    --left: var(--gutter);
+    --letterpress: var(--charcoal);
+    --v-align: flex-start;
+    --body-size: clamp(1rem, min(4.62vw, 2.42svh), 1.7rem);
+    --size: min(7.7vw, 4svh);
+    --wash: none;
+    text-shadow: none;
+  }
+  .book [data-copy] h1 { max-width: none; font-size: min(12vw, 6.1svh); }
+  .book [data-copy] h2 { max-width: 22ch; }
+  .book [data-copy] p { margin-top: .59em; line-height: 1.32; }
+  .book [data-copy] p + p { margin-top: .28em; }
+  .book [data-print][id="cover"] [data-dateline] { margin-bottom: .8em; }
+  .book [data-kind="cover"] [data-copy] div { margin-top: .8rem; }
+  .book [data-print][id="question"] [data-copy] h2 { font-size: min(10.3vw, 5.4svh); max-width: 13ch; }
+}
+@media (min-aspect-ratio: 3/5) and (max-aspect-ratio: 4/5) and (min-height: 681px) {
+  .book canvas, .print { height: 110%; top: auto; bottom: 0; }
+  .book [data-print][id] { --size: 3.72svh; --body-size: 2.24svh; --headroom: calc(var(--mast) + .5rem); }
+  .book [data-copy] h1 { font-size: 5.7svh; }
+  .book [data-copy] p { max-width: 43ch; }
+}
+@media (max-height: 680px) and (max-aspect-ratio: 4/5) {
+  .book [data-print][id] { --headroom: calc(var(--mast) + .25rem); --body-size: max(.94rem, 2.4svh); }
+  .book [data-copy] h2 { font-size: max(1.25rem, 3.65svh); }
+  .book [data-copy] p { margin-top: .42em; line-height: 1.26; }
+  .book [data-print][id="cover"] [data-dateline] { margin-bottom: .45em; }
+}
+@media (max-height: 560px) and (min-aspect-ratio: 801/1000) {
+  .book [data-print][id] { --headroom: var(--mast); --body-size: max(.9rem, min(1.76vw, 3.64svh)); }
+  .book [data-copy] h2 { font-size: max(1.1rem, min(2.94vw, 5.68svh)); }
+  .book [data-copy] p { line-height: 1.24; margin-top: .4em; }
+  .book [data-print][id="cover"] [data-dateline] { margin-bottom: .35em; }
+  .book [data-kind="cover"] [data-copy] div { margin-top: .5rem; }
+  .book [data-print][id="ewe"] a { margin-top: .75rem; }
+}
+@media (max-width: 720px) and (min-aspect-ratio: 23/20) {
+  .book [data-print][id="halfway"] { --measure: 38%; }
+  .book [data-print]:is([id="hill"], [id="rhythm"]) { --left: 4%; --measure: 27%; }
+  .book [data-print][id="ewe"] { --measure: 42%; }
+  .book [data-print][id="ewe"] a { font-size: .875rem; gap: .4rem; padding-inline: .85rem; }
+}
+@media (min-aspect-ratio: 23/20) and (max-height: 430px) {
+  .book [data-print][id] { --headroom: 3.25rem; }
+  .book [data-print]:is([id="nail"], [id="ewe"]) {
+    --wash: radial-gradient(ellipse 54% 62% at 14% 64%, rgb(8 28 41 / .72) 12%, transparent 85%);
+  }
+}
+@media (min-aspect-ratio: 23/20) and (max-width: 720px) and (max-height: 430px) {
+  .book { --art-height: 88%; }
+  .book [data-print][id] { --body-size: clamp(.82rem, 2.15vw, .9rem); }
+  .book [data-print][id="together"] { --measure: 35%; }
+}
+@media (max-width: 660px) {
+  .book > footer { justify-content: space-between; }
+  .book > footer nav a { width: clamp(24px, 6.25vw, 36px); }
+}
+@media (max-width: 390px) {
+  .book > footer > a { justify-content: center; min-width: 44px; }
+  .book > footer > a span { display: none; }
+}

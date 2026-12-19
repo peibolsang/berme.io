@@ -4,7 +4,7 @@ import { ReaderMasthead } from "../ReaderMasthead";
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowDownIcon, ArrowRightIcon, ArrowTopRightIcon, ArrowUpIcon, PauseIcon, PlayIcon } from "@radix-ui/react-icons";
-import { useReaderFilm, type FilmShot, type StoryFilm } from "./useReaderFilm";
+import { useReaderFilm, type FilmShot, type StoryCaption, type StoryFilm } from "./useReaderFilm";
 import type { ReactNode } from "react";
 import styles from "./reader.module.css";
 
@@ -16,12 +16,10 @@ function subscribeToMotion(callback: () => void) {
   return () => media.removeEventListener("change", callback);
 }
 
-type ReaderPlate = {
+type ReaderPlate = StoryCaption & {
   id: string;
   caption: string;
   dateline?: string;
-  text: string;
-  body?: string;
   art?: string;
   kind?: "cover" | "scene" | "quotation";
 };

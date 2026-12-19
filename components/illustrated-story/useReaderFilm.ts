@@ -8,6 +8,8 @@ export type FilmShot = { index: number; portrait: boolean };
 type Viewport = { w: number; h: number };
 export type StoryFilm<Shot extends FilmShot> = {
   connections: readonly string[];
+  /** Match the breakpoint used by the printed poster and the native loop. */
+  portraitQuery?: string;
   /** All movement in a held illustration comes from its native video. */
   nativeHolds?: boolean;
   /** Duration of an adjacent scene link's scroll through the match. */
@@ -23,7 +25,13 @@ export type StoryFilm<Shot extends FilmShot> = {
 
 const portraitQuery = "(max-aspect-ratio: 1/1)";
 type Reader = RefObject<HTMLElement | null>;
-type Captions = readonly { text: string; body?: string }[];
+export type StoryCaption = {
+  text: string;
+  body?: string;
+  /** Stop auto-scroll here and let the reader decide when to turn the page. */
+  pauseOnArrival?: boolean;
+};
+type Captions = readonly StoryCaption[];
 const transitionStart = 0.28;
 const transitionMs = 3200;
 const scrollStops = [0, transitionStart, .93, 1];
@@ -71,7 +79,7 @@ function mountFilm<Shot extends FilmShot>(
   select: (index: number) => void,
   playbackChanged: (playing: boolean) => void,
   plates: Captions,
-  { loadShot, createProjection, connections, nativeHolds, turnMs }: StoryFilm<Shot>,
+  { loadShot, createProjection, connections, nativeHolds, turnMs, portraitQuery: edition = portraitQuery }: StoryFilm<Shot>,
 ) {
   const lastScene = plates.length - 1;
   const readingMs = plates.map(({ text, body }) =>
@@ -82,13 +90,13 @@ function mountFilm<Shot extends FilmShot>(
     return Math.min(lastScene, scene + Number(position - scene > 0.61));
   }
   const sections = Array.from(root.querySelectorAll<HTMLElement>("section[data-print]"));
-  const movies = mountPrintMovies(sections, wake);
+  const media = matchMedia(edition);
+  const movies = mountPrintMovies(sections, wake, media);
   const ambientOnly = Boolean(movies && !pinned && !reducedMotion);
   if (ambientOnly) {
     root.dataset.ambient = "true";
     playbackChanged(true);
   }
-  const media = matchMedia(portraitQuery);
   const loaded = new Map<string, Shot>();
   const pending = new Set<string>();
   const failed = new Set<string>();
@@ -239,7 +247,7 @@ function mountFilm<Shot extends FilmShot>(
     if (!stills || Math.floor(playhead) !== i || playhead === lastScene) {
       seek(stills ? Math.floor(playhead) : playhead);
     }
-    if (playhead === lastScene) halt(false);
+    if (playhead === next && (next === lastScene || plates[next].pauseOnArrival)) halt(false);
   }
   function filmReady(value: boolean) {
     if (ready === value) return;

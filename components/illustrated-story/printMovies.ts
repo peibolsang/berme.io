@@ -1,9 +1,8 @@
 // Some illustrated stories have silent, camera-locked holds. The browser
 // presents those frames natively while the reader handles the joins and text.
-export function mountPrintMovies(sections: readonly HTMLElement[], wake: () => void) {
+export function mountPrintMovies(sections: readonly HTMLElement[], wake: () => void, portrait: MediaQueryList) {
   const movies = sections.map((section) => section.querySelector<HTMLVideoElement>("video[data-print-film]"));
   if (!movies.some(Boolean)) return;
-  const portrait = matchMedia("(max-aspect-ratio: 1/1)");
 
   let current: HTMLVideoElement | null = null;
   let running = false;
